@@ -46,6 +46,8 @@ const DIVES = [
 const T_MONTH = 32.5, T_FACT = 34.7, T_FORK = 40.0;
 const OPT_T = [41.4, 43.4, 45.4, 47.4, 49.4];
 const E = OPT_T[4], T_COM = E + .9, T_SUB = E + 2.2;
+EP.end = { ask: '¿QUÉ HACES?', tCom: T_COM, tFirst: T_COM + 1.0, tSub: T_SUB };
+EP.musicDips = [[14.6, 17.0], [19.3, 21.1]];
 const END = 54.6;
 const SECTIONS = [[0, 'EL VOTO'], [D1, 'ABRES TU TIENDA'], [D2, 'DÍA 1'], [D2 + DAY2, 'DÍA 2'], [D2 + IDEA, 'LA IDEA LOCA'], [D3, '¡SE LLENA!'], [T_MONTH, 'FIN DE MES'], [T_FACT, 'DATO REAL'], [T_FORK, 'CRUCE 6: TÚ DECIDES']];
 // Guion: cada bloque es una tirada de voz; cada frase [inicio en la historia, subtítulo, (texto para la voz si lleva números)]
@@ -68,7 +70,7 @@ const BLOCKS = [
   { e: END - .6, c: [[T_SUB, 'y suscríbete para votar en el próximo capítulo.']] },
 ];
 // Comentarios REALES del Cap. 5, en el orden en que llegaron (los primeros en votar)
-const VOTES = [['@HolaXD-n7g', 'La A', K.blue], ['@OsvaldoBurdiles-j6w', 'Yo digo que la primera', K.pink], ['@iansalas7085', 'Yo también… la A', K.green], ['@uhh_ahh', 'La A', K.orange], ['@Abdiel-q3u', 'A SI O SI', K.purple], ['@tomategamesYT', 'La A', '#21c4c4']];
+const VOTES = [['@HolaXD-n7g', 'La A', K.blue], ['@OsvaldoBurdiles-j6w', 'Yo digo que la primera', K.pink], ['@iansalas7085', 'Yo también como del arriba la A', K.green], ['@uhh_ahh', 'La A', K.orange], ['@Abdiel-q3u', 'A SI O SI', K.purple], ['@tomategamesYT', 'La A', '#21c4c4']];
 
 // ----- iconos -----
 function containerIcon() { rr(-70, -44, 140, 88, 6); fillStroke('#e8742c', 6, K.ink); for (let k = -50; k <= 50; k += 20) { ctx.beginPath(); ctx.moveTo(k, -36); ctx.lineTo(k, 36); ctx.lineWidth = 4; ctx.strokeStyle = '#a84a12'; ctx.stroke(); } txt('x3000', 0, 4, 30, '#fff', 'center', { stroke: 8, strokeColor: K.ink }); }
@@ -275,7 +277,7 @@ function overlays(t) {
   factPanel(t, T_FACT, T_FORK - .1, 'DATO REAL', 600, () => factFixed(t));
   if (t > T_FORK + .4 && t < OPT_T[0] + .1) burst(540, 600, pop(t, T_FORK + .4) * (1 - seg(t, OPT_T[0] - .2, OPT_T[0] + .1)), -.05, '¡NUEVO CRUCE!', 80, K.blue, '#fff', 6);
   optionCards(t, BR6, optIcon);
-  endScreen(t, E, BR6, { ask: '¿QUÉ HACES?', tCom: T_COM, tFirst: T_COM + .01, tSub: T_SUB });
+  endScreen(t, E, BR6, EP.end);
 }
 
 // ----- miniatura -----
@@ -292,3 +294,19 @@ function drawThumb() {
   withT(540, 1790, 1, () => { rr(-380, -70, 760, 140, 70); fillStroke('#1d2b3a', 9, K.gold); txt('$25.000', -200, 4, 70, '#fff'); txt('→', -10, 0, 74, K.gold); txt('$45.000', 205, 4, 80, K.green, 'center', { stroke: 12, strokeColor: K.ink }); });
   vignette(.3);
 }
+
+// ----- efectos de sonido propios del capítulo (tiempo de historia; los saltos, inmersiones, dinero, opciones y final los pone el motor) -----
+const SFX = [
+  [0, 'boom', .3], [0, 'popbig', .4], [.2, 'cricket2', .05], [1.0, 'whoosh', .15], [2.3, 'thump', .5], [2.32, 'womp', .25], [2.35, 'popbig', .35],
+  [4.0, 'popbig', .45], [4.05, 'tada', .25], ...VOTES.map((_, i) => [4.5 + i * .13, 'pop', .22]), [5.3, 'thump', .4], [5.3, 'crash', .1],
+  [8.1, 'pop', .3], [8.5, 'popbig', .4], [8.55, 'tada', .25], [8.6, 'ting', .12], [8.75, 'ting', .1], [10.1, 'popbig', .3], [10.75, 'popbig', .3], [11.4, 'popbig', .3],
+  [12.3, 'thump', .45], [12.35, 'swish', .2], [12.5, 'swish', .15],
+  [15.5, 'thump', .5], [15.5, 'womp', .2], [15.0, 'cricket2', .06], [17.1, 'whoosh', .25], [17.2, 'boing', .2], [17.6, 'popbig', .3], [17.65, 'ting', .1],
+  [19.4, 'popbig', .35], [19.45, 'womp', .25], [20.3, 'thump', .4],
+  [21.2, 'whoosh', .3], [21.25, 'popbig', .35], [21.65, 'popbig', .4], [21.7, 'tada', .2], [23.5, 'pop', .3], [23.75, 'pop', .3], [24.0, 'pop', .3], [23.5, 'crowd', .12],
+  [26.8, 'crowd', .16], [26.85, 'popbig', .35], ...Array.from({ length: 12 }, (_, i) => [27.6 + i * .27, 'swish', .08]),
+  ...Array.from({ length: 16 }, (_, i) => [28.8 + i * .085, 'tok', .12]), [30.4, 'thump', .5], [30.45, 'tada', .25], [30.4, 'applause', .18],
+  [32.6, 'popbig', .45], [32.62, 'tada', .3], [32.65, 'applause', .2], [33.2, 'pop', .3],
+  [34.7, 'popbig', .4], [35.0, 'ting', .14], [35.6, 'pop', .3], [36.3, 'pop', .3], [36.9, 'swish', .2], [37.2, 'pop', .25], [38.0, 'thump', .4], [38.02, 'tada', .2],
+  [40.4, 'whoosh', .3], [40.5, 'chord', .3], [40.45, 'popbig', .35],
+];
