@@ -4,16 +4,16 @@
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
-  - Caps 1 a 5 publicados. Cap 5: https://youtube.com/shorts/_F6ZO9J7IUE
+  - Caps 1 a 6 publicados. Cap 5: https://youtube.com/shorts/_F6ZO9J7IUE · Cap 6: https://youtube.com/shorts/ycgYJr2ZO30 (9 nov, con miniatura)
   - Cruce 5 (votado): **ganó la A, Tu propia tienda, 6 a 0**. Primeros votantes (salen en el Cap 6): @HolaXD-n7g, @OsvaldoBurdiles-j6w, @iansalas7085, @uhh_ahh, @Abdiel-q3u, @tomategamesYT.
-  - **Cap 6 listo para subir** (`cap6/`, paquete en `cap6/SUBIDA.md`): tienda vacía → disfraz de zapato gigante → vende 500 pares → $45.000. Dato real: costo fijo.
+  - **Cap 6** (`cap6/`, paquete en `cap6/SUBIDA.md`): tienda vacía → disfraz de zapato gigante → vende 500 pares → $45.000. Dato real: costo fijo.
   - Cruce 6: A Segunda tienda · B Tu propia marca · C Vender por internet · D Tu propia fábrica. Contar todos los votos antes del Cap 7.
 - **Inglés: Majority Rules** (@TheMajorityRules, UCsmOthGF16HjeTTTsuDS3xA). Serie "Can the comments turn $100 into $1,000,000?". Historia propia: la deciden solo los votos en inglés.
-  - Ep 1 publicado: https://youtube.com/shorts/0AKMq2ef2kg
+  - Ep 1: https://youtube.com/shorts/0AKMq2ef2kg · Ep 2: https://youtube.com/shorts/LN_3XpwygkY (9 nov, con miniatura)
   - Move 1 (votado): **ganó la C, Candy resale, 3 a 0**. Primeros votantes (salen en el Ep 2): @austin-r1e, @Kayvan.S123, @Jbearwiky007.
-  - **Ep 2 listo para subir** (`en2/`, paquete en `en2/UPLOAD.md`): 200 caramelos a 50 ¢ → vende a $1 → el hermanito se come 20 → $180. Real fact: markup.
+  - **Ep 2** (`en2/`, paquete en `en2/UPLOAD.md`): 200 caramelos a 50 ¢ → vende a $1 → el hermanito se come 20 → $180. Real fact: markup.
   - Move 2: A Used vending machine · B Hire your best friend · C Giant order for the school party.
-  - Pendiente: miniatura (requiere verificar el teléfono), foto de perfil y banner, descripción del canal.
+  - Pendiente: foto de perfil y banner, descripción del canal. Borrador privado viejo "en2" (con el audio defectuoso): borrarlo si el dueño lo confirma.
 - **Facebook**: página "La Mayoria Manda" creada; portada hecha. No se sube "Tu camino al millón": esperar a la próxima serie para publicar ahí (decidido el 9 nov).
 
 ## Formato que funciona (no cambiar sin datos)
@@ -61,6 +61,8 @@ Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** 
 - Publicar rápido y constante, no perfecto: una sola toma de voz salvo errores; meta de 1 capítulo cada 1–2 días.
 - Ajustes del canal pendientes en ambos: palabras clave, descripción y etiquetas predeterminadas de subida.
 - Desde el 1 feb 2027: 20 M de vistas de Shorts en 90 días para entrar al Programa de Socios (nuevos) y 10 M cada 90 días para cobrar anuncios en Shorts. Concentrar vistas en los 2 canales; TikTok, Instagram y Facebook como vitrina.
+- **Voz (9 nov): nunca partir la voz dentro de un bloque.** El primer Cap 6 publicado se borró porque el alineador cortaba frase por frase y metía pausas: donde dos frases iban pegadas se comía o repetía sílabas. Ahora cada bloque es un trozo continuo e idéntico de la toma original, cortado solo en el silencio entre bloques, y `motor/align.py` comprueba que lo descartado sea silencio (< −40 dB) y que no haya solapes.
+- Subida (9 nov): Claude sube el video desde Chrome (Studio → archivo traído de una rama temporal del repositorio), con miniatura (campo "Subir archivo" de Detalles), video relacionado = capítulo anterior. Revisar el video publicado antes de dar por terminada la subida.
 - Sonido (9 nov): el primer render del Cap 6 saturaba al codificarse en AAC (pico real de +4 dB; el audio arrancaba con un golpe en la primera muestra). Ahora arranca con un fundido de 8 ms y el motor deja el pico real bajo −1,5 dB a −14 LUFS.
 - Revisión de cuadros del Cap 6 / Ep 2 (9 nov): el subtítulo se mezclaba con las fichas del tablero durante el "Dato real" (ahora el tablero se oscurece detrás del panel); el cartel "LOS PRIMEROS SALEN…" duraba 0,3 s al final (quitado); el trofeo del millón asomaba cortado en el borde superior del Ep 2 (subido fuera de cuadro).
 

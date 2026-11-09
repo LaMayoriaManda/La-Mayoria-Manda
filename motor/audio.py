@@ -241,13 +241,16 @@ def limit(x, c):
     """limitador con anticipación: baja el volumen unos ms antes de cada pico y lo suelta suave"""
     g = np.minimum(1, c / (maximum_filter1d(np.abs(x), int(.006 * SR)) + 1e-9))
     g = uniform_filter1d(minimum_filter1d(g, int(.012 * SR)), int(.012 * SR))
+    GR[0] = GR[0] * g
     return x * g
 def truepeak(x): return np.abs(resample_poly(x, 4, 1)).max()
+GR = [np.ones(len(mix))]
 try:
     import pyloudnorm                         # pip install --break-system-packages pyloudnorm
     meter = pyloudnorm.Meter(SR)
     for _ in range(6):                        # sube/baja hasta −14 LUFS; el limitador se come los picos
         mix = limit(mix * 10 ** ((-14 - meter.integrated_loudness(np.stack([mix, mix], 1))) / 20), CEIL * .88)   # se mide en estéreo, como YouTube; .88 deja margen para los picos entre muestras
+    gr = -20 * np.log10(GR[0].min()); print(f'limitador: máx {gr:.1f} dB · más de 3 dB el {100 * np.mean(GR[0] < 10 ** (-3 / 20)):.1f} % del tiempo')
 except ImportError:
     print('(sin pyloudnorm: solo se ajusta el pico)')
 mix *= min(1, CEIL / truepeak(mix))           # techo final −1,5 dBTP: el video no satura al decodificarlo

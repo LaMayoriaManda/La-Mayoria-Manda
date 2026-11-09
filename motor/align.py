@@ -3,12 +3,12 @@
 
 Uso (desde la carpeta del capítulo):  python3 ../motor/align.py
 Lee story.json (lo escribe `node ../motor/render.js dump`) y voice/mako.wav (44,1 kHz mono).
-Escribe voice/voice.json y voice/pNN.wav (un trozo por bloque, con los silencios largos recortados).
+Escribe voice/voice.json y voice/pNN.wav (un trozo CONTINUO de la toma por bloque: la voz nunca se corta por dentro).
 
-Cómo funciona: si la voz se grabó con <long pause> entre frases (lo normal), corta exactamente en esas
-pausas y las cambia por una pausa natural según la puntuación. Si no, reparte el guion por letras y
-ajusta cada frontera al silencio más cercano (programación dinámica). Imprime una tabla para revisar; si algo quedara
-mal, voice/override.json puede fijar tiempos a mano: {"<nº de frase>": [inicio, fin]}.
+Cómo funciona: alineación forzada palabra por palabra (motor/fa.py) para saber cuándo empieza cada frase; si no
+está, reparte el guion por letras ajustado a los silencios. Cada bloque se corta solo en el punto más silencioso
+entre bloques, y al final comprueba que lo descartado sea silencio. Si algo quedara mal, voice/override.json puede
+fijar tiempos a mano: {"<nº de frase>": [inicio, fin]}.
 """
 import json, re, sys, os
 import numpy as np
@@ -174,24 +174,46 @@ def main():
     if os.path.exists('voice/override.json'):
         for k, (a, b) in json.load(open('voice/override.json')).items(): times[int(k)] = (a, b)
     cap = lambda s: ' '.join(w.split('~')[0] for w in s.split())
-    out = {}; vm_all = np.convolve(voiced.astype(float), np.ones(9) / 9, mode='same') > 0.01
+    # ---- la voz NO se corta dentro de un bloque: cada bloque es un trozo continuo de la toma original ----
+    # (antes se partía frase por frase y se metían pausas: donde dos frases iban pegadas se comía o repetía sílabas)
+    hopd = .01; env = np.array([np.sqrt(np.mean(r[i * hop:(i + 1) * hop] ** 2)) for i in range(len(r) // hop)])
+    db = 20 * np.log10(np.convolve(env, np.ones(5) / 5, mode='same') + 1e-9); dmax = db.max()
+    talk = db > dmax - 40                                   # cualquier sonido de voz, también consonantes suaves
+    nb = len(story['blocks']); bidx = [[i for i, (x, _) in enumerate(flat) if x == bi] for bi in range(nb)]
+    cuts = [0.0]
+    for bi in range(nb - 1):                                # frontera entre bloques: el punto más silencioso del hueco
+        e0, s1 = times[bidx[bi][-1]][1], times[bidx[bi + 1][0]][0]
+        for pad in (.1, .3, .6):
+            lo, hi = int(max(0, min(e0, s1) - pad) / hopd), int(min(len(db) - 1, max(e0, s1) + pad) / hopd) + 1
+            k = lo + int(np.argmin(db[lo:hi]))
+            if db[k] < dmax - 40: break
+        if db[k] >= dmax - 40: print(f'  OJO: entre los bloques {bi + 1} y {bi + 2} no hay silencio claro ({db[k] - dmax:.0f} dB)')
+        cuts.append(max(cuts[-1], k * hopd))
+    cuts.append(len(r) / sr)
+    out = {}; spans = []
     for bi, b in enumerate(story['blocks']):
-        idx = [i for i, (x, _) in enumerate(flat) if x == bi]
-        parts, caps, pos = [], [], 0.0
-        for n, i in enumerate(idx):
-            s, e = times[i]; c = flat[i][1]; text = cap(c['text'])
-            a0, a1 = max(0, s - PRE), min(len(r) / sr, e + POST)
-            x = r[int(a0 * sr):int(a1 * sr)].copy()
-            y, tm = trim(x, vm_all[int(a0 / .01):int(a1 / .01)], sr, .35)
-            wt = cap_word_times(text, WT[i]) if WT else word_times(text, s, e, SEG)
-            caps.append({'text': text, 'story': c['t'], 't0': pos + tm(s - a0), 't1': pos + tm(e - a0), 'wt': [pos + tm(w - a0) for w in wt]})
-            parts.append(y); pos += len(y) / sr
-            if n < len(idx) - 1:
-                g = pause_after(c['say']); parts.append(np.zeros(int(g * sr))); pos += g
-            print(f"{i:3d}  {s:6.2f} {e:6.2f}  ({e - s:4.2f}s)  {text}")
-        y = np.concatenate(parts); fade = int(.01 * sr); y[:fade] *= np.linspace(0, 1, fade); y[-fade:] *= np.linspace(1, 0, fade)
+        c0, c1 = cuts[bi], cuts[bi + 1]
+        f = np.where(talk[int(c0 / hopd):int(c1 / hopd)])[0]
+        a0 = max(c0, c0 + f[0] * hopd - .06) if len(f) else c0
+        a1 = min(c1, c0 + f[-1] * hopd + hopd + .12) if len(f) else c1
+        a0 = min(a0, max(c0, times[bidx[bi][0]][0] - .03)); a1 = max(a1, min(c1, times[bidx[bi][-1]][1] + .05))
+        y = r[int(a0 * sr):int(a1 * sr)].copy(); fade = int(.008 * sr)
+        y[:fade] *= np.linspace(0, 1, fade); y[-fade:] *= np.linspace(1, 0, fade)
         wavfile.write(f'voice/p{bi + 1:02d}.wav', sr, (np.clip(y, -1, 1) * 32767).astype(np.int16))
-        out[str(bi + 1)] = {'dur': len(y) / sr, 'story_end': b['e'], 'caps': caps}
+        spans.append((a0, a1)); caps = []
+        for i in bidx[bi]:
+            s, e = times[i]; c = flat[i][1]; text = cap(c['text'])
+            wt = cap_word_times(text, WT[i]) if WT else word_times(text, s, e, SEG)
+            cl = lambda t: float(min(max(t - a0, 0), a1 - a0))
+            caps.append({'text': text, 'story': c['t'], 't0': cl(s), 't1': cl(e), 'wt': [cl(w) for w in wt]})
+            print(f"{i:3d}  {s:6.2f} {e:6.2f}  ({e - s:4.2f}s)  {text}")
+        out[str(bi + 1)] = {'dur': len(y) / sr, 'story_end': b['e'], 'caps': caps, 'src': [round(a0, 3), round(a1, 3)]}
+    # comprobación: lo que queda fuera de los bloques tiene que ser silencio (nada de voz perdida ni repetida)
+    holes = [(0.0, spans[0][0])] + [(spans[i][1], spans[i + 1][0]) for i in range(nb - 1)] + [(spans[-1][1], len(r) / sr)]
+    worst = max([db[int(a / hopd):int(b / hopd)].max() - dmax for a, b in holes if b - a > hopd] or [-99])
+    over = sum(max(0, spans[i][1] - spans[i + 1][0]) for i in range(nb - 1))
+    print(f'voz descartada: máx {worst:.0f} dB bajo el pico (debe ser < −40) · solapes {over:.3f}s (debe ser 0)')
+    if worst > -40 or over > 0: print('  OJO: revisar la voz, puede faltar o repetirse un trozo')
     json.dump(out, open('voice/voice.json', 'w'), ensure_ascii=False, indent=1)
     tot = sum(v['dur'] for v in out.values())
     print(f'voz: {len(r) / sr:.2f}s · {len(SEG)} tramos · {N} frases · voz útil {tot:.2f}s · pico {np.abs(r).max():.2f}')

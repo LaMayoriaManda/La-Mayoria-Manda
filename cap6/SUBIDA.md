@@ -1,6 +1,6 @@
 # Cap. 6 — paquete de subida (La Mayoría Manda)
 
-Archivo: `cap6/out/final.mp4` (56,5 s, 1080×1920, −14,3 LUFS) · miniatura: `cap6/out/miniatura.jpg`
+Archivo: `cap6/out/final.mp4` (53,5 s, 1080×1920, −14 LUFS) · publicado: https://youtube.com/shorts/ycgYJr2ZO30 · miniatura: `cap6/out/miniatura.jpg`
 Cuándo: martes 10 nov, 4:00 p. m. (Caracas). Metricool marca las 4 p. m. como la mejor hora todos los días entre semana (miércoles, el pico); fines de semana, la mitad.
 
 ## Título

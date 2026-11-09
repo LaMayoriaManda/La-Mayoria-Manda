@@ -1,6 +1,6 @@
 # Ep. 2 — upload package (Majority Rules)
 
-File: `en2/out/final.mp4` (55.1 s, 1080×1920) · thumbnail: `en2/out/miniatura.jpg`
+File: `en2/out/final.mp4` (51.4 s, 1080×1920, −14 LUFS) · published: https://youtube.com/shorts/LN_3XpwygkY · thumbnail: `en2/out/miniatura.jpg`
 When: Tuesday Nov 10, 4:00 pm Caracas = 3:00 pm ET / 12:00 pm PT (Metricool's best weekday hour for the brand).
 
 ## Title
