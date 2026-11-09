@@ -4,3 +4,4 @@ node_modules/
 **/chk/
 **/frames/
 *.mp4
+story.json

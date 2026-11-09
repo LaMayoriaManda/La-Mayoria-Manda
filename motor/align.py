@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""motor/align.py — alinea SOLA la voz con el guion (antes se medía cada frase a mano).
+
+Uso (desde la carpeta del capítulo):  python3 ../motor/align.py
+Lee story.json (lo escribe `node ../motor/render.js dump`) y voice/mako.wav (44,1 kHz mono).
+Escribe voice/voice.json y voice/pNN.wav (un trozo por bloque, con los silencios largos recortados).
+
+Cómo funciona: detecta los tramos con voz, reparte el guion según las letras de cada frase y
+ajusta cada frontera entre frases al silencio más cercano (programación dinámica). Si una frontera
+no tiene pausa, la deja donde le toca por letras. Imprime una tabla para revisar; si algo quedara
+mal, voice/override.json puede fijar tiempos a mano: {"<nº de frase>": [inicio, fin]}.
+"""
+import json, re, sys, os
+import numpy as np
+from scipy.io import wavfile
+
+MAXGAP, PRE, POST = .45, .05, .12
+NUM_ES = {'0': 'cero'}
+
+def units(text):
+    """letras habladas de una frase (los números cuentan como unas 5 letras por cifra)"""
+    n = 0
+    for w in text.split():
+        if '~' in w: n += int(w.split('~')[1]) + 1; continue
+        core = re.sub(r"[^\wáéíóúüñÁÉÍÓÚÜÑ$]", '', w)
+        digits = len(re.findall(r'\d', core))
+        n += (len(core) - digits) + digits * 5 + (8 if '$' in core else 0) + 1
+    return max(n, 2)
+
+def voiced_runs(r, sr):
+    hop = int(.01 * sr)
+    env = np.array([np.sqrt(np.mean(r[i * hop:(i + 1) * hop] ** 2)) for i in range(len(r) // hop)])
+    db = 20 * np.log10(env + 1e-9); voiced = db > db.max() - 32
+    SEG = []; i = 0
+    while i < len(voiced):
+        if voiced[i]:
+            j = i
+            while j < len(voiced) and voiced[j]: j += 1
+            if SEG and i * .01 - SEG[-1][1] < .12: SEG[-1][1] = j * .01
+            else: SEG.append([i * .01, j * .01])
+            i = j
+        else: i += 1
+    return [s for s in SEG if s[1] - s[0] > .05], voiced, hop
+
+def align(chunks_units, SEG, verbose=False):
+    """devuelve [(inicio, fin)] por frase, en segundos del audio"""
+    N = len(chunks_units)
+    vdur = [b - a for a, b in SEG]; vcum = np.concatenate([[0], np.cumsum(vdur)])       # voz acumulada antes de cada tramo
+    gaps = [(SEG[i][1], SEG[i + 1][0], vcum[i + 1]) for i in range(len(SEG) - 1)]        # (inicio, fin, voz acumulada)
+    def v2t(v):                                                                         # voz acumulada → tiempo real
+        i = int(np.clip(np.searchsorted(vcum, v, side='right') - 1, 0, len(SEG) - 1)); return SEG[i][0] + min(v - vcum[i], vdur[i])
+    U = np.cumsum(chunks_units, dtype=float); Vtot = vcum[-1]
+    pred = list(Vtot * U[:-1] / U[-1])                                                  # dónde caería cada frontera por letras
+    choice = [None] * (N - 1)
+    for it in range(3):
+        G = len(gaps); INF = 1e9
+        # dp[k][g] = mejor costo con la frontera k en el silencio g (g = G → sin silencio)
+        dp = np.full((N - 1, G + 1), INF); bk = np.zeros((N - 1, G + 1), int)
+        def cost(k, g):
+            if g == G: return 1.6
+            s0, s1, v = gaps[g]; sc = .30 + .06 * chunks_units[k] ** .5 if it else .55
+            return ((v - pred[k]) / sc) ** 2 - 1.2 * min(s1 - s0, .6)
+        for g in range(G + 1): dp[0][g] = cost(0, g)
+        for k in range(1, N - 1):
+            # mejor anterior con silencio < g (o cualquiera si el anterior no usó silencio)
+            best_prev = np.full(G + 1, INF); arg = np.zeros(G + 1, int); m, a = INF, 0
+            for g in range(G):
+                best_prev[g], arg[g] = (m, a) if m < dp[k - 1][G] else (dp[k - 1][G], G)
+                if dp[k - 1][g] < m: m, a = dp[k - 1][g], g
+            best_prev[G], arg[G] = (m, a) if m < dp[k - 1][G] else (dp[k - 1][G], G)
+            for g in range(G + 1): dp[k][g] = best_prev[g] + cost(k, g); bk[k][g] = arg[g]
+        g = int(np.argmin(dp[N - 2])) if N > 1 else G
+        for k in range(N - 2, -1, -1):
+            choice[k] = None if g == G else g
+            g = bk[k][g]
+        # un silencio usado dos veces no vale: (la DP ya exige orden estricto salvo tras "sin silencio")
+        used = [c for c in choice if c is not None]
+        for k in range(1, N - 1):
+            if choice[k] is not None and any(c is not None and c >= choice[k] for c in choice[:k]): choice[k] = None
+        # volver a predecir entre fronteras ya fijadas (ritmo local)
+        anchors = [(-1, 0.0)] + [(k, gaps[c][2]) for k, c in enumerate(choice) if c is not None] + [(N - 1, Vtot)]
+        for (k0, v0), (k1, v1) in zip(anchors[:-1], anchors[1:]):
+            u0 = U[k0] if k0 >= 0 else 0.0
+            for k in range(k0 + 1, k1):
+                pred[k] = v0 + (v1 - v0) * (U[k] - u0) / (U[k1] - u0)
+    out = []; start = SEG[0][0]
+    for k in range(N):
+        if k == N - 1: end = SEG[-1][1]; nxt = None
+        elif choice[k] is not None: end, nxt = gaps[choice[k]][0], gaps[choice[k]][1]
+        else: end = nxt = v2t(pred[k])
+        out.append((start, end)); start = nxt
+    return out
+
+def word_times(text, s, e, SEG):
+    """tiempo de cada palabra: repartidas por letras sobre los tramos con voz; si hay tantas pausas como signos, cada grupo va a su tramo"""
+    words = text.split()
+    subs = [(max(s, a), min(e, c)) for a, c in SEG if c > s and a < e and min(e, c) - max(s, a) > .05] or [(s, e)]
+    groups = [[]]
+    for w in words:
+        groups[-1].append(w)
+        if re.search(r'[,…:;.!?]$', w): groups.append([])
+    groups = [g for g in groups if g]
+    plan = list(zip(groups, [[x] for x in subs])) if len(groups) == len(subs) and len(groups) > 1 else [(words, subs)]
+    wt = []
+    for ws, rng in plan:
+        lens = np.array([units(w) for w in ws], float); frac = np.concatenate([[0], np.cumsum(lens)[:-1]]) / lens.sum()
+        tot = sum(c - a for a, c in rng)
+        for f in frac:
+            acc = f * tot
+            for a, c in rng:
+                if acc <= (c - a) + 1e-9: wt.append(a + acc); break
+                acc -= (c - a)
+    return wt
+
+def main():
+    story = json.load(open('story.json'))
+    sr, r = wavfile.read('voice/mako.wav'); r = r.astype(np.float64) / 32768
+    SEG, voiced, hop = voiced_runs(r, sr)
+    flat = [(bi, c) for bi, b in enumerate(story['blocks']) for c in b['c']]
+    times = align([units(c['say']) for _, c in flat], SEG)
+    if os.path.exists('voice/override.json'):
+        for k, (a, b) in json.load(open('voice/override.json')).items(): times[int(k)] = (a, b)
+    cap = lambda s: ' '.join(w.split('~')[0] for w in s.split())
+    out = {}
+    for bi, b in enumerate(story['blocks']):
+        idx = [i for i, (x, _) in enumerate(flat) if x == bi]
+        a0, a1 = times[idx[0]][0] - PRE, times[idx[-1]][1] + POST
+        if bi + 1 < len(story['blocks']): a1 = min(a1, times[idx[-1] + 1][0] - .02)
+        i0, i1 = int(max(0, a0) * sr), int(min(len(r) / sr, a1) * sr)
+        x = r[i0:i1].copy()
+        vm = voiced[i0 // hop: i1 // hop].astype(float); vm = np.convolve(vm, np.ones(9) / 9, mode='same') > 0.01
+        keep = np.ones(len(x), bool); k = 0
+        while k < len(vm):                                # recorta silencios de más de MAXGAP dentro del bloque
+            if not vm[k]:
+                j = k
+                while j < len(vm) and not vm[j]: j += 1
+                if 0 < k and j < len(vm) and (j - k) * .01 > MAXGAP: keep[int((k * .01 + MAXGAP / 2) * sr):int((j * .01 - MAXGAP / 2) * sr)] = False
+                k = j
+            else: k += 1
+        cum = np.cumsum(keep) / sr
+        tmap = lambda t: float(cum[min(len(cum) - 1, max(0, int((t - max(0, a0)) * sr)))])
+        y = x[keep]; fade = int(.01 * sr); y[:fade] *= np.linspace(0, 1, fade); y[-fade:] *= np.linspace(1, 0, fade)
+        wavfile.write(f'voice/p{bi + 1:02d}.wav', sr, (np.clip(y, -1, 1) * 32767).astype(np.int16))
+        caps = []
+        for i in idx:
+            s, e = times[i]; c = flat[i][1]; text = cap(c['text'])
+            wt = word_times(text, s, e, SEG)
+            caps.append({'text': text, 'story': c['t'], 't0': tmap(s), 't1': tmap(e), 'wt': [tmap(w) for w in wt]})
+            print(f"{i:3d}  {s:6.2f} {e:6.2f}  ({e - s:4.2f}s)  {text}")
+        out[str(bi + 1)] = {'dur': len(y) / sr, 'story_end': b['e'], 'caps': caps}
+    json.dump(out, open('voice/voice.json', 'w'), ensure_ascii=False, indent=1)
+    print(f'voz: {len(r) / sr:.2f}s · {len(SEG)} tramos · {len(flat)} frases · pico {np.abs(r).max():.2f}')
+
+if __name__ == '__main__':
+    main()
