@@ -81,6 +81,24 @@ Pasos suyos que vale adoptar: comprobar si la idea ya la publicó alguien antes 
 Idea para la próxima serie: "¿Y si…?", con los comentarios votando qué pasa; la votación es lo que la haría distinta a la suya.
 Cuidado: sus 56 videos y ~35 M de vistas son cifras que él mismo declara, y el video termina vendiendo su tutorial.
 
+### @ben_cord / bencorde (TikTok, 219,5 mil seguidores, IA en español): estudiado el 9 nov
+Datos de sus últimos 60 videos: mediana de 13,5 mil vistas; los que más pegaron duran 27–70 s.
+- 755 mil · "Editar video ya no significa abrir una línea de tiempo…" (57 s): Claude Code + Remotion arma el video por ti. Es justo nuestro método (video por código).
+- 213,6 mil · "Claude Code recién instalado es como un auto sin espejos" (70 s): lista de 5 plugins con un gancho que es una comparación.
+- 90,7 mil · "Veamos qué tanto sabes realmente de IA" (27 s): cuestionario rapidísimo, palabra tras palabra, que reta a quien mira.
+- 36,8 mil · "Los 27 casos de uso más locos" (35 s, el que mandó el dueño del canal): 241 comentarios, 1,1 mil guardados.
+Lo que hace bien:
+- **Gancho = comparación absurda en una frase** ("pagar Claude solo para escribir correos es como tener a Messi recogiendo pelotas"; "como un auto sin espejos"), con una imagen que la muestra.
+- **Mini historias concretas cada 2–3 s** con números (le revivió la tele a la abuela; 69 postulaciones → contrato; un video por $15). Cortes a pantalla o a gráfico cada 2–3 s; números gigantes en amarillo con confeti.
+- **Una palabra para comentar**: "Comenta 27 / EDITAR y te lo mando por DM". Su mejor video tiene 3,6 mil comentarios y 41 mil guardados. Nuestro "Comenta tu letra" es la misma mecánica, y además la palabra decide la historia.
+- **Una frase honesta y con humor antes del final** ("algunos no te van a servir para nada… y esos son mis favoritos").
+- Subtítulos de 3–5 palabras, blancos con sombra, en el tercio inferior; cierre con su @ en una barra de búsqueda.
+Qué probar aquí:
+- Abrir con una comparación absurda en la voz además del cuadro sin sonido (p. ej. "abrir una tienda sin clientes es como…").
+- Un formato corto de reto entre capítulos ("¿cuántos de estos conceptos de dinero conoces?", ~25 s) hecho con el mismo motor, para tener más publicaciones sin alargar la serie.
+- En TikTok, pedir que lo guarden cuando haya un "Dato real" útil (los guardados pesan allí).
+No copiar: sus frases, su lista, la imagen de Messi (no usamos fotos de personas reales) ni sus afirmaciones sin verificar.
+
 ### @davidalbarranyt (TikTok, 77 s): canales "faceless" de videos largos
 Método: buscar con vidIQ canales en inglés que crecen, pedirle a Claude 12 ideas basadas en ese canal, pasarle la transcripción del video más popular para copiar el formato, y generar el video en otra plataforma.
 - No aplica a Shorts: sus ingresos son de videos largos (142,6 mil vistas y 44,8 mil horas, unos 19 min por vista, 901,75 €; 181,3 mil vistas y 46,5 mil horas, unos 15 min por vista, 783 € según él). La plataforma admite guiones de hasta 4.500 palabras (~30 min).
