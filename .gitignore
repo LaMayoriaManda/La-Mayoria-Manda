@@ -5,3 +5,8 @@ node_modules/
 **/frames/
 *.mp4
 story.json
+# generados por motor/build.sh (se rehacen desde voice/mako_raw.wav)
+**/voice/p[0-9][0-9].wav
+cap6/voice/mako.wav
+en2/voice/mako.wav
+__pycache__/

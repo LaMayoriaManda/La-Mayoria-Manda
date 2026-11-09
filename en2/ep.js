@@ -18,7 +18,7 @@ const BR2 = [
   { L: 'B', name: 'HIRE YOUR BEST FRIEND', short: 'FRIEND', col: K.pink, p: [540, -1960], q: [540, -2200], l1: 'Twice the sales,', l2: 'but you split the money.' },
   { L: 'C', name: 'SCHOOL PARTY ORDER', short: 'PARTY', col: K.orange, p: [850, -1900], q: [890, -2140], l1: 'One giant order,', l2: 'if they actually pay.' },
 ];
-const TROPHY = [540, -3150];
+const TROPHY = [540, -3420];
 const WX0 = -700, WY0 = -3800, WW = 2500, WH = 4400;
 const LAKES = [[90, -420, 110, 62, .2], [1000, -520, 120, 66, -.3], [60, -1500, 120, 66, .1], [1010, -1480, 110, 60, -.2], [120, -2550, 120, 66, .1], [980, -2650, 110, 60, -.2]];
 const WORLD_PATH = [[[540, 260], START], [START, F1], ...BR1.map(b => [F1, b.p]), [C1, Q2], [Q2, WEEK], [WEEK, F2], ...BR2.flatMap(b => [[F2, b.p], [b.p, b.q]])];
@@ -149,7 +149,7 @@ function scTeaser(lt, t) { // HOOK: readable on mute from the very first frame
   for (let i = 0; i < 8; i++) { const u = ((t * .7 + i / 8) % 1); candy(160 + i * 110, 600 + u * 520, .7, CANDY_COLS[i], u * 6); }
   const g = ctx.createLinearGradient(0, 0, 0, 760); g.addColorStop(0, 'rgba(10,14,30,.85)'); g.addColorStop(1, 'rgba(10,14,30,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 760);
   pill(540, 230, 1, 'EP. 2 · THE COMMENTS DECIDE', K.gold, K.ink, 36, -.02);
-  withT(540, 380, 1, () => txt('MY LAST', 0, 0, 110, '#fff', 'center', { stroke: 20, strokeColor: K.ink }), -.03);
+  withT(540, 380, 1, () => txt('YOUR LAST', 0, 0, 110, '#fff', 'center', { stroke: 20, strokeColor: K.ink }), -.03);
   withT(540, 520, 1 + .03 * Math.sin(t * 7), () => txt('$100', 0, 0, 170, K.green, 'center', { stroke: 26, strokeColor: K.ink }), -.03);
   withT(540, 660, 1, () => txt('ON CANDY', 0, 0, 120, K.gold, 'center', { stroke: 22, strokeColor: K.ink }), -.03);
   if (t > 2.0) stamp(800, 880, pop(t, 2.0, .3), 'COMMENTS: YES!', '#2f9e5a', .08, 50);
@@ -248,7 +248,7 @@ function drawThumb() {
   bigNum(540, 330, 1, 'MY LAST $100', '#fff', 120);
   bigNum(540, 500, 1, 'ON CANDY', K.gold, 150);
   withT(760, 720, 1, () => speech(0, 0, 1.2, 'NOM NOM', '#fff', 60, -1), .05);
-  withT(540, 1040, 1, () => { rr(-330, -70, 660, 140, 70); fillStroke('#1d2b3a', 9, K.gold); txt('$100', -170, 4, 76, '#fff'); txt('→', 0, 0, 74, K.gold); txt('$180', 170, 4, 84, K.green, 'center', { stroke: 12, strokeColor: K.ink }); });
+  withT(580, 1690, 1, () => { rr(-330, -70, 660, 140, 70); fillStroke('#1d2b3a', 9, K.gold); txt('$100', -170, 4, 76, '#fff'); txt('→', 0, 0, 74, K.gold); txt('$180', 170, 4, 84, K.green, 'center', { stroke: 12, strokeColor: K.ink }); });
   vignette(.3);
 }
 

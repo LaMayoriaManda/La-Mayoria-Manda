@@ -5,19 +5,20 @@ Uso (desde la carpeta del capítulo):  python3 ../motor/warp.py
 Lee story.json y voice/voice.json. Escribe sync.js (lo carga index.html) y voice/warp.json (lo usa el audio).
 
 Cada frase del guion tiene su momento en la historia; aquí ese momento se clava al instante en que el
-narrador la empieza. Entre bloques la historia corre a velocidad normal y las inmersiones (iris) a 1,8x.
+narrador la empieza. Entre bloques la historia corre un poco más rápido (GF) y las inmersiones (iris) más lentas (TF).
 """
 import json
-TF = 1.8
+TF = 1.4      # velocidad relativa de las inmersiones (iris): >1 = más lentas
+GF = .8       # tiempo entre bloques sin voz (saltos, sellos…): <1 = más ágil
 st = json.load(open('story.json')); V = json.load(open('voice/voice.json'))
 END = st['end']
 TR = sorted([(a, b) for a, b, c, d in st['dives'] if a >= 0] + [(c, d) for a, b, c, d in st['dives']])
 
 def natural(s0, s1):
-    """duración de salida de un tramo de historia sin voz (transiciones a 1,8x)"""
+    """duración de salida de un tramo de historia sin voz (pausas × GF, inmersiones × TF)"""
     if s1 <= s0: return 0.0
     tr = sum(max(0, min(s1, y) - max(s0, x)) for x, y in TR)
-    return (s1 - s0 - tr) + tr * TF
+    return (s1 - s0 - tr) * GF + tr * TF
 
 S, O = [0.0], [0.0]
 def anchor(s, o):
@@ -37,8 +38,8 @@ for bi, b in enumerate(st['blocks']):
         anchor(c['story'], Ob + c['t0'])
         caps.append({'text': c['text'], 't0': Ob + c['t0'], 't1': Ob + c['t1'], 'wt': [Ob + w for w in c['wt']]})
     last = ph[-1]
-    anchor(b['e'], Ob + max(v['dur'] + .12, last['t0'] + (b['e'] - last['story']) * .85))
-anchor(END, O[-1] + natural(S[-1], END))
+    anchor(b['e'], Ob + max(v['dur'] + .1, last['t0'] + (b['e'] - last['story']) * .7))
+anchor(END, O[-1] + (END - S[-1]))
 dur = O[-1]
 json.dump({'S': S, 'O': O, 'caps': caps, 'starts': starts, 'dur': dur}, open('voice/warp.json', 'w'), ensure_ascii=False)
 open('sync.js', 'w').write(

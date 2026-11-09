@@ -37,7 +37,7 @@ def sub(f, d):
     t = T(int(d * SR)); return (np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * np.minimum(1, t / .01) * np.exp(-t / 1.2) * np.minimum(1, (d - t) / .04)
 def kick():
     t = T(int(.4 * SR)); f = 48 + 85 * np.exp(-t / .03)
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .16) + lp(noise(len(t)), 2000) * np.exp(-t / .004) * .3
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .16) + lp(noise(len(t)), 2000) * np.exp(-t / .004) * np.minimum(1, t / .0015) * .3
 def snare():
     n = int(.35 * SR); t = T(n); body = bp(noise(n), 900, 5000) * np.exp(-t / .09) * .8 + np.sin(2 * np.pi * 200 * t) * np.exp(-t / .05) * .5
     out = body.copy(); d = int(.06 * SR); out[d:] += body[:-d] * .25; return lp(out, 6000)
@@ -122,7 +122,7 @@ def tri(f, d):
     t = T(int(d * SR)); ph = (f * t) % 1; s = 4 * np.abs(ph - .5) - 1
     return s * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .01)
 def cnoise(d, dec):
-    n = int(d * SR); return hp(noise(n), 4000) * np.exp(-T(n) / dec)
+    n = int(d * SR); return hp(noise(n), 4000) * np.exp(-T(n) / dec) * np.minimum(1, T(n) / .002)   # 2 ms de ataque: sin picos al codificar en AAC
 KS = kick()
 for b in range(int(DUR / bar) + 1):
     t0 = b * bar; root, ch = prog[b % 4]
@@ -229,6 +229,27 @@ env_v = np.convolve(env_v, np.ones(k) / k, mode='same'); env_v = np.minimum(1, e
 music = music * (1 - .68 * env_v)            # música unos −10 dB mientras habla el narrador
 fx = fx * (1 - .35 * env_v)
 mix = music * .8 + fx + voice
-mix = np.tanh(mix * 1.1) / np.tanh(1.1); mix *= .89 / np.abs(mix).max()
+mix = np.tanh(mix * 1.1) / np.tanh(1.1)
+mix = lp(mix, 16000, 4)                       # el AAC corta ahí de todos modos; quitarlo antes evita picos al codificar
+fi, fo = int(.008 * SR), int(.03 * SR)        # sin arranque/corte en seco (un golpe en la muestra 0 hace que el AAC se pase de 0 dB)
+mix[:fi] *= np.linspace(0, 1, fi); mix[-fo:] *= np.linspace(1, 0, fo)
+# ---------- master: −14 LUFS (lo que usa YouTube) con limitador y techo de −1,5 dB de pico real ----------
+from scipy.signal import resample_poly
+from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
+CEIL = 10 ** (-1.5 / 20)
+def limit(x, c):
+    """limitador con anticipación: baja el volumen unos ms antes de cada pico y lo suelta suave"""
+    g = np.minimum(1, c / (maximum_filter1d(np.abs(x), int(.006 * SR)) + 1e-9))
+    g = uniform_filter1d(minimum_filter1d(g, int(.012 * SR)), int(.012 * SR))
+    return x * g
+def truepeak(x): return np.abs(resample_poly(x, 4, 1)).max()
+try:
+    import pyloudnorm                         # pip install --break-system-packages pyloudnorm
+    meter = pyloudnorm.Meter(SR)
+    for _ in range(6):                        # sube/baja hasta −14 LUFS; el limitador se come los picos
+        mix = limit(mix * 10 ** ((-14 - meter.integrated_loudness(np.stack([mix, mix], 1))) / 20), CEIL * .88)   # se mide en estéreo, como YouTube; .88 deja margen para los picos entre muestras
+except ImportError:
+    print('(sin pyloudnorm: solo se ajusta el pico)')
+mix *= min(1, CEIL / truepeak(mix))           # techo final −1,5 dBTP: el video no satura al decodificarlo
 wavfile.write(OUT, SR, (np.stack([mix, mix], 1) * 32767).astype(np.int16))
 print('ok', OUT, f'{DUR:.2f}s')

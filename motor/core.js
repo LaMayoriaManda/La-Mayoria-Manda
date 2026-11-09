@@ -269,6 +269,7 @@ function periodEnd(t, t0, t1, big, sub, seed = 6) {
 function factPanel(t, t0, t1, title, h, fn) {
   if (t < t0 || t > t1) return;
   const s = pop(t, t0, .35) * (1 - seg(t, t1 - .3, t1));
+  ctx.fillStyle = `rgba(12,18,32,${.42 * clamp(s)})`; ctx.fillRect(0, 0, W, H);
   panel(540, 770, 880, h, s, () => { rr(-170, -h / 2 - 20, 340, 64, 32); fillStroke(K.gold, 6, K.ink); txt(title, 0, -h / 2 + 13, 36, K.ink); fn(); }, -.015, K.gold);
 }
 function optionCards(t, FORK, iconFn, extra) {

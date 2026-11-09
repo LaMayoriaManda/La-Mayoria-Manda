@@ -5,9 +5,9 @@ Uso (desde la carpeta del capítulo):  python3 ../motor/align.py
 Lee story.json (lo escribe `node ../motor/render.js dump`) y voice/mako.wav (44,1 kHz mono).
 Escribe voice/voice.json y voice/pNN.wav (un trozo por bloque, con los silencios largos recortados).
 
-Cómo funciona: detecta los tramos con voz, reparte el guion según las letras de cada frase y
-ajusta cada frontera entre frases al silencio más cercano (programación dinámica). Si una frontera
-no tiene pausa, la deja donde le toca por letras. Imprime una tabla para revisar; si algo quedara
+Cómo funciona: si la voz se grabó con <long pause> entre frases (lo normal), corta exactamente en esas
+pausas y las cambia por una pausa natural según la puntuación. Si no, reparte el guion por letras y
+ajusta cada frontera al silencio más cercano (programación dinámica). Imprime una tabla para revisar; si algo quedara
 mal, voice/override.json puede fijar tiempos a mano: {"<nº de frase>": [inicio, fin]}.
 """
 import json, re, sys, os
@@ -112,44 +112,89 @@ def word_times(text, s, e, SEG):
                 acc -= (c - a)
     return wt
 
+def trim(x, vm, sr, maxgap):
+    """recorta silencios internos más largos que maxgap; devuelve audio y función de tiempo"""
+    keep = np.ones(len(x), bool); k = 0
+    while k < len(vm):
+        if not vm[k]:
+            j = k
+            while j < len(vm) and not vm[j]: j += 1
+            if 0 < k and j < len(vm) and (j - k) * .01 > maxgap: keep[int((k * .01 + maxgap / 2) * sr):int((j * .01 - maxgap / 2) * sr)] = False
+            k = j
+        else: k += 1
+    cum = np.cumsum(keep) / sr
+    return x[keep], (lambda t: float(cum[min(len(cum) - 1, max(0, int(t * sr)))]))
+
+def pause_after(text):
+    """pausa natural después de una frase, según su puntuación"""
+    t = text.rstrip()
+    if t.endswith('…'): return .30
+    if t[-1:] in '.!?': return .22
+    if t.endswith(':'): return .14
+    if t.endswith(','): return .08
+    return .05
+
+def cap_word_times(text, said):
+    """inicio de cada palabra del subtítulo a partir de las palabras habladas (p. ej. "$20.000" = "veinte mil dólares")"""
+    from difflib import SequenceMatcher
+    from fa import norm
+    cw = text.split(); cn = [norm(w) for w in cw]; sn = [norm(w) for w, a, b in said]
+    out = [None] * len(cw)
+    for op, i1, i2, j1, j2 in SequenceMatcher(None, cn, sn, autojunk=False).get_opcodes():
+        if op == 'equal':
+            for k in range(i2 - i1): out[i1 + k] = said[j1 + k][1]
+        elif i2 > i1:
+            if j2 > j1: t0, t1 = said[j1][1], said[j2 - 1][2]
+            else: t0 = t1 = said[j1 - 1][2] if j1 else said[0][1]
+            lens = [units(w) for w in cw[i1:i2]]; acc = 0
+            for k, L in enumerate(lens): out[i1 + k] = t0 + (t1 - t0) * acc / sum(lens); acc += L
+    for k in range(len(out)):
+        if out[k] is None: out[k] = out[k - 1] if k else said[0][1]
+    return out
+
 def main():
     story = json.load(open('story.json'))
     sr, r = wavfile.read('voice/mako.wav'); r = r.astype(np.float64) / 32768
     SEG, voiced, hop = voiced_runs(r, sr)
     flat = [(bi, c) for bi, b in enumerate(story['blocks']) for c in b['c']]
-    times = align([units(c['say']) for _, c in flat], SEG)
+    N = len(flat)
+    WT = None
+    try:                                                    # 1) alineación forzada palabra por palabra (lo normal)
+        from fa import align_words, norm
+        say = [c['say'].split() for _, c in flat]
+        res = align_words('voice/mako.wav', [w for ws in say for w in ws], story['lang'])
+        times, WT, k = [], [], 0
+        for i, (_, c) in enumerate(flat):
+            ws = res[k:k + len(say[i])]; k += len(say[i])
+            times.append((ws[0][1], ws[-1][2])); WT.append(ws)
+        print('modo: alineación forzada (pocketsphinx)')
+    except Exception as ex:                                 # 2) respaldo: reparto por letras ajustado a los silencios
+        print('modo reparto (sin alineador):', ex)
+        times = align([units(c['say']) for _, c in flat], SEG)
     if os.path.exists('voice/override.json'):
         for k, (a, b) in json.load(open('voice/override.json')).items(): times[int(k)] = (a, b)
     cap = lambda s: ' '.join(w.split('~')[0] for w in s.split())
-    out = {}
+    out = {}; vm_all = np.convolve(voiced.astype(float), np.ones(9) / 9, mode='same') > 0.01
     for bi, b in enumerate(story['blocks']):
         idx = [i for i, (x, _) in enumerate(flat) if x == bi]
-        a0, a1 = times[idx[0]][0] - PRE, times[idx[-1]][1] + POST
-        if bi + 1 < len(story['blocks']): a1 = min(a1, times[idx[-1] + 1][0] - .02)
-        i0, i1 = int(max(0, a0) * sr), int(min(len(r) / sr, a1) * sr)
-        x = r[i0:i1].copy()
-        vm = voiced[i0 // hop: i1 // hop].astype(float); vm = np.convolve(vm, np.ones(9) / 9, mode='same') > 0.01
-        keep = np.ones(len(x), bool); k = 0
-        while k < len(vm):                                # recorta silencios de más de MAXGAP dentro del bloque
-            if not vm[k]:
-                j = k
-                while j < len(vm) and not vm[j]: j += 1
-                if 0 < k and j < len(vm) and (j - k) * .01 > MAXGAP: keep[int((k * .01 + MAXGAP / 2) * sr):int((j * .01 - MAXGAP / 2) * sr)] = False
-                k = j
-            else: k += 1
-        cum = np.cumsum(keep) / sr
-        tmap = lambda t: float(cum[min(len(cum) - 1, max(0, int((t - max(0, a0)) * sr)))])
-        y = x[keep]; fade = int(.01 * sr); y[:fade] *= np.linspace(0, 1, fade); y[-fade:] *= np.linspace(1, 0, fade)
-        wavfile.write(f'voice/p{bi + 1:02d}.wav', sr, (np.clip(y, -1, 1) * 32767).astype(np.int16))
-        caps = []
-        for i in idx:
+        parts, caps, pos = [], [], 0.0
+        for n, i in enumerate(idx):
             s, e = times[i]; c = flat[i][1]; text = cap(c['text'])
-            wt = word_times(text, s, e, SEG)
-            caps.append({'text': text, 'story': c['t'], 't0': tmap(s), 't1': tmap(e), 'wt': [tmap(w) for w in wt]})
+            a0, a1 = max(0, s - PRE), min(len(r) / sr, e + POST)
+            x = r[int(a0 * sr):int(a1 * sr)].copy()
+            y, tm = trim(x, vm_all[int(a0 / .01):int(a1 / .01)], sr, .35)
+            wt = cap_word_times(text, WT[i]) if WT else word_times(text, s, e, SEG)
+            caps.append({'text': text, 'story': c['t'], 't0': pos + tm(s - a0), 't1': pos + tm(e - a0), 'wt': [pos + tm(w - a0) for w in wt]})
+            parts.append(y); pos += len(y) / sr
+            if n < len(idx) - 1:
+                g = pause_after(c['say']); parts.append(np.zeros(int(g * sr))); pos += g
             print(f"{i:3d}  {s:6.2f} {e:6.2f}  ({e - s:4.2f}s)  {text}")
+        y = np.concatenate(parts); fade = int(.01 * sr); y[:fade] *= np.linspace(0, 1, fade); y[-fade:] *= np.linspace(1, 0, fade)
+        wavfile.write(f'voice/p{bi + 1:02d}.wav', sr, (np.clip(y, -1, 1) * 32767).astype(np.int16))
         out[str(bi + 1)] = {'dur': len(y) / sr, 'story_end': b['e'], 'caps': caps}
     json.dump(out, open('voice/voice.json', 'w'), ensure_ascii=False, indent=1)
-    print(f'voz: {len(r) / sr:.2f}s · {len(SEG)} tramos · {len(flat)} frases · pico {np.abs(r).max():.2f}')
+    tot = sum(v['dur'] for v in out.values())
+    print(f'voz: {len(r) / sr:.2f}s · {len(SEG)} tramos · {N} frases · voz útil {tot:.2f}s · pico {np.abs(r).max():.2f}')
 
 if __name__ == '__main__':
     main()

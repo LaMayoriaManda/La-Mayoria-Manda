@@ -2,13 +2,14 @@
 
 Motor de los videos de las series interactivas de YouTube Shorts:
 
-- **La Mayoría Manda** (español): "Tu camino al millón", capítulos 1–5 (`millon2` = Cap. 1, `cap2` … `cap5`).
-- **Majority Rules** (inglés): "Can the comments turn $100 into $1,000,000?", episodio 1 (`en1`).
+- **La Mayoría Manda** (español): "Tu camino al millón", capítulos 1–6 (`millon2` = Cap. 1, `cap2` … `cap6`).
+- **Majority Rules** (inglés): "Can the comments turn $100 into $1,000,000?", episodios 1–2 (`en1`, `en2`).
 
 Lee **[RECETA.md](RECETA.md)** para saber cómo se hace un capítulo, la voz y el estado actual.
 
 Carpetas:
-- `capN/`, `en1/`, `millon2/`: código de cada capítulo (canvas + Playwright), voces (`voice/`) y sincronización.
+- `motor/`: motor compartido desde el Cap. 6 / Ep. 2. Un capítulo entero sale con `./motor/build.sh cap6` (ver `motor/VOZ.md` para la voz).
+- `capN/`, `enN/`, `millon2/`: código de cada capítulo (canvas + Playwright), voces (`voice/`) y sincronización.
 - `avatar/`, `en1/kit/`: fotos de perfil, banners y portada de Facebook.
 - `imagenes/`: imágenes finales del canal y miniaturas.
 - Los videos finales no se guardan aquí (están en YouTube); se regeneran con el código.

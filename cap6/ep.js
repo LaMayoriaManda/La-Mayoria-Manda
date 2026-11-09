@@ -46,7 +46,7 @@ const DIVES = [
 const T_MONTH = 32.5, T_FACT = 34.7, T_FORK = 40.0;
 const OPT_T = [41.4, 43.4, 45.4, 47.4, 49.4];
 const E = OPT_T[4], T_COM = E + .9, T_SUB = E + 2.2;
-EP.end = { ask: '¿QUÉ HACES?', tCom: T_COM, tFirst: T_COM + 1.0, tSub: T_SUB };
+EP.end = { ask: '¿QUÉ HACES?', tCom: T_COM, tFirst: T_SUB, tSub: T_SUB };
 EP.musicDips = [[14.6, 17.0], [19.3, 21.1]];
 const END = 54.6;
 const SECTIONS = [[0, 'EL VOTO'], [D1, 'ABRES TU TIENDA'], [D2, 'DÍA 1'], [D2 + DAY2, 'DÍA 2'], [D2 + IDEA, 'LA IDEA LOCA'], [D3, '¡SE LLENA!'], [T_MONTH, 'FIN DE MES'], [T_FACT, 'DATO REAL'], [T_FORK, 'CRUCE 6: TÚ DECIDES']];
@@ -290,7 +290,7 @@ function drawThumb() {
   pill(540, 150, 1, 'TU CAMINO AL MILLÓN · CAP. 6', '#fff', K.ink, 34);
   bigNum(540, 340, 1, 'MI TIENDA:', '#fff', 130);
   bigNum(540, 530, 1, '0 CLIENTES', K.red, 150);
-  withT(800, 760, 1, () => speech(0, 0, 1.25, '¿Y EL BAÑO?', '#fff', 60), .05);
+  withT(700, 770, 1, () => speech(0, 0, 1.2, '¿Y EL BAÑO?', '#fff', 60), .05);
   withT(540, 1790, 1, () => { rr(-380, -70, 760, 140, 70); fillStroke('#1d2b3a', 9, K.gold); txt('$25.000', -200, 4, 70, '#fff'); txt('→', -10, 0, 74, K.gold); txt('$45.000', 205, 4, 80, K.green, 'center', { stroke: 12, strokeColor: K.ink }); });
   vignette(.3);
 }

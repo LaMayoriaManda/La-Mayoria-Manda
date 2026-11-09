@@ -1,65 +1,79 @@
 # La Mayoría Manda / Majority Rules — receta del proyecto
 
-Última actualización: 9 nov 2026. Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
+Última actualización: 9 nov 2026 (Cap 6 y Ep 2). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
   - Caps 1 a 5 publicados. Cap 5: https://youtube.com/shorts/_F6ZO9J7IUE
-  - Cruce 5: A Tu propia tienda · B Contenedor de China · C Influencer famoso · D Todo a cripto.
-  - Votos vistos hasta el 9 nov (contar todos antes del Cap 6): A: @Abdiel-q3u, @uhh_ahh, @OsvaldoBurdiles-j6w ("la primera") y uno más ("como el de arriba, la A"). Los primeros en votar salen en el Cap 6.
+  - Cruce 5 (votado): **ganó la A, Tu propia tienda, 6 a 0**. Primeros votantes (salen en el Cap 6): @HolaXD-n7g, @OsvaldoBurdiles-j6w, @iansalas7085, @uhh_ahh, @Abdiel-q3u, @tomategamesYT.
+  - **Cap 6 listo para subir** (`cap6/`, paquete en `cap6/SUBIDA.md`): tienda vacía → disfraz de zapato gigante → vende 500 pares → $45.000. Dato real: costo fijo.
+  - Cruce 6: A Segunda tienda · B Tu propia marca · C Vender por internet · D Tu propia fábrica. Contar todos los votos antes del Cap 7.
 - **Inglés: Majority Rules** (@TheMajorityRules, UCsmOthGF16HjeTTTsuDS3xA). Serie "Can the comments turn $100 into $1,000,000?". Historia propia: la deciden solo los votos en inglés.
   - Ep 1 publicado: https://youtube.com/shorts/0AKMq2ef2kg
-  - Cruce 1: A Lemonade stand · B Broken phone · C Candy resale. Se vota por comentarios; los primeros salen en el Ep 2.
+  - Move 1 (votado): **ganó la C, Candy resale, 3 a 0**. Primeros votantes (salen en el Ep 2): @austin-r1e, @Kayvan.S123, @Jbearwiky007.
+  - **Ep 2 listo para subir** (`en2/`, paquete en `en2/UPLOAD.md`): 200 caramelos a 50 ¢ → vende a $1 → el hermanito se come 20 → $180. Real fact: markup.
+  - Move 2: A Used vending machine · B Hire your best friend · C Giant order for the school party.
   - Pendiente: miniatura (requiere verificar el teléfono), foto de perfil y banner, descripción del canal.
 - **Facebook**: página "La Mayoria Manda" creada; portada hecha. No se sube "Tu camino al millón": esperar a la próxima serie para publicar ahí (decidido el 9 nov).
 
 ## Formato que funciona (no cambiar sin datos)
-- Gancho en 1–3 s con lo que está en juego (no con "¡ganó la A!"; eso va en el segundo 2–3).
+- Gancho en 1–3 s con lo que está en juego, legible sin sonido desde el primer cuadro (Cap 6: "TU TIENDA · DÍA 1 · CLIENTES: 0"; Ep 2: "YOUR LAST $100 ON CANDY"). El resultado del voto va en el segundo 4–6.
 - Subtítulos de una palabra, centrados (x 540, y 1165, tamaño 96); números y palabras clave en dorado.
 - Fondos de escena desenfocados más viñeta; peón grande con expresiones; chistes visuales.
-- Nombres de los votantes en pantalla; botón de SUSCRÍBETE animado al final.
-- Duración: ~40–55 s. Español: 4 opciones. Inglés: 3 opciones.
+- Nombres de los votantes en pantalla con su comentario real; botón de SUSCRÍBETE animado al final.
+- Etiqueta superior que cambia en cada tramo (EL VOTO, DÍA 1, LA IDEA LOCA, DATO REAL…) con marcas de progreso; un número gigante contando en el mejor momento (Cap 6: pares vendidos 0 → 500).
+- Duración: ~50–57 s. Español: 4 opciones. Inglés: 3 opciones.
 - Zona segura de Shorts: x 100–980 arriba, x 100–857 por debajo de y 960, nada importante por debajo de y 1340.
+- Sonido: −14 LUFS y pico real por debajo de −1 dB en el video final (lo hace solo `motor/audio.py`).
 
 ## Voz (Google AI Studio → Generate speech)
-- Modelo gemini-3.8-flash-tts, voz **Mako**.
+- Modelo gemini-3.8-flash-tts, voz **Mako**. Paso a paso y el traspaso automático al repositorio: **[motor/VOZ.md](motor/VOZ.md)**.
 - Estilo ES: "Energetic, charismatic narrator of a viral YouTube Shorts story series, neutral Latin American Spanish accent. Brisk but clear pace like a storyteller hooking the viewer. Build suspense before every number, take short dramatic pauses at each ellipsis, sound excited on wins, playful on funny moments and a bit deflated on setbacks. End questions with real curiosity."
 - Estilo EN: "Energetic, charismatic male narrator of a viral YouTube Shorts story series, natural American English, low and grounded voice. Fast, fluent, connected delivery: say each sentence in one smooth breath and never pause in the middle of a phrase. Natural rising and falling intonation like a real YouTuber talking, not robotic. Sound excited on big moments, playful and a little cheeky on the funny lines, real curiosity on questions."
 - En inglés: nada de "..." a mitad de frase (corta frases que van juntas). Usar comas.
-- Antes de descargar, comprobar que el reproductor diga la duración completa (si dice 0:00, el archivo sale vacío): regenerar.
+- Una toma natural, sin `<long pause>`: la alineación forzada encuentra cada frase sola (con pausas marcadas la toma salió lenta, 59 s contra 47 s).
+- Antes de copiar el audio, comprobar que el reproductor diga la duración completa (si dice 0:00, el archivo sale vacío) y con qué cuenta está abierta la pestaña (/u/N).
 
-## Cómo se hace un capítulo (carpeta capN o epN)
-1. Copiar el capítulo anterior: lib.js, shared.js, _props.js, render.js, stills_story.js, index.html, voice/build.py, voice/build_warp.py, audio_*.py.
-2. Escribir _head.js (mundo, línea de tiempo, opciones, CAPS estimados), _sc.js (escenas), _hud.js (textos), _over.js (gancho, opciones, final) y _main.js.
-3. Unir: `cat _head.js _props.js [_world.js] _sc.js _hud.js _over.js _main.js > capN.js` (en1 usa en1.js y tr.js para inglés). En cap5 el orden es `_head.js _props.js _sc.js sc_helpers.js _hud.js _over.js _main.js`.
-4. Voz: guardar el WAV como voice/mako_raw.wav y convertirlo: `ffmpeg -i voice/mako_raw.wav -ac 1 -ar 44100 -sample_fmt s16 voice/mako.wav`.
-5. En voice/build.py, rellenar CH (bloque → [(texto, inicio, fin)]) con los tiempos de habla. '|' reparte el texto entre tramos de voz; 'palabra~n' cuenta como n letras (para "$100" dicho "a hundred dollars").
-6. En voice/build_warp.py, ajustar WIN (ventana de cada bloque), DIVES y END. Ejecutar desde la carpeta del capítulo (sin `| head`): `python3 voice/build_warp.py` → sync.js y voice/warp.json.
-7. Revisar fotogramas: `node render.js stills 1.0 5.0 ...` (tiempos de salida) y armar una hoja de contactos.
-8. Renderizar en paralelo: `node render.js v 0 1 & node render.js v 2 3 & node render.js v 4 5`; unir con `ffmpeg -f concat -safe 0 -i list.txt -c copy video.mp4`.
-9. Audio: `python3 audio_X.py voice/warp.json voice out/audio_final.wav` (música chiptune + efectos en tiempo de historia + voz). Objetivo ≈ −14 LUFS.
-10. Unir: `ffmpeg -i video.mp4 -i audio_final.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4`.
-11. Miniatura: `node thumb.js` (1080×1920).
+## Cómo se hace un capítulo (desde el Cap 6 / Ep 2: motor compartido en `motor/`)
+1. Copiar la carpeta del capítulo anterior del mismo idioma (`cap6` → `cap7`, `en2` → `en3`): solo `ep.js` e `index.html`.
+2. En `ep.js`: datos (EP), tablero, línea de tiempo, guion (BLOCKS: cada frase con su momento y, si lleva números, cómo se dicen), votantes reales (VOTES), escenas, dato real, miniatura y efectos (SFX). Todo lo demás vive en `motor/core.js`.
+3. Revisar cuadros sin voz: `node ../motor/render.js story 1 5 9 …` y hoja de contactos con `../motor/sheet.sh hoja.jpg stills/*.jpg`.
+4. Voz: `node ../motor/render.js dump && python3 ../motor/guion.py` → AI Studio → `voice/mako_raw.wav` (ver motor/VOZ.md).
+5. Todo lo demás con un comando, desde la raíz: `./motor/build.sh cap7`. Si el video pasa de ~55 s, acelerar la voz sin cambiar el tono: `echo 1.12 > en3/voice/tempo` (el Ep 2 va a 1.12).
+   Alinea la voz palabra por palabra (pocketsphinx, sin internet), sincroniza animación y voz frase por frase, renderiza en paralelo, mezcla música + efectos + voz a −14 LUFS y saca `out/final.mp4` y `out/miniatura.jpg`.
+6. Revisar `out/align.txt` (cada frase con su tiempo) y cuadros del video final (`node ../motor/render.js stills 1.0 5.0 …`, tiempos de salida).
+7. Escribir el paquete de subida (`SUBIDA.md` / `UPLOAD.md`, como en cap6 y en2).
+
+Los caps 1–5 y el Ep 1 usan el método anterior (cada carpeta con su copia del motor, voice/build.py y build_warp.py a mano).
 
 ## Al subir a YouTube
-Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima del título), "No es para niños", etiquetas, idioma y categoría (Entretenimiento). La pregunta de IA la responde el dueño del canal (se marcó "Sí"). Después de publicar, comprobar en la página del video que los hashtags sean enlaces. Fijar un comentario "Comenta tu letra…". Responder comentarios.
+Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima del título), "No es para niños", etiquetas, idioma y categoría (Entretenimiento). La pregunta de contenido alterado o sintético la responde el dueño del canal (se marcó "Sí"). Después de publicar, comprobar en la página del video que los hashtags sean enlaces. Fijar un comentario "Comenta tu letra…". Responder comentarios.
+Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** como la mejor hora todos los días entre semana; el miércoles es el pico y el fin de semana rinde la mitad. Se puede programar la publicación en YouTube Studio.
 
-## Lecciones (9 nov)
+## Datos (9 nov, YouTube Studio)
+- Cap 5: 1.096 vistas, 50,2 % se quedó a mirar, 0:30 de media (dura 1:01). Abrió con "¡Ganó la A, cinco a tres!" y aun así tuvo la mejor retención.
+- Cap 4: 862 vistas, 41,9 %, 0:40 de media (0:53). Fuentes: 89,2 % feed de Shorts, 8,1 % canal, 1,4 % búsqueda.
+- Ep 1 (EN): 171 vistas, 36,4 %, 0:23 de media (0:41).
+- Títulos con números ("De $9.000 a $25.000 con 300 pares 😱") y con "lo apuestas TODO" funcionaron; el Cap 6 prueba un título de humor ("0 clientes… hasta que te disfrazas de zapato 😂").
+- Comparar en el Cap 6 y el Ep 2 si el gancho que se entiende sin sonido sube el % que se queda.
+
+## Lecciones
 - Publicar rápido y constante, no perfecto: una sola toma de voz salvo errores; meta de 1 capítulo cada 1–2 días.
-- Cap 4 llegó a 500+ vistas y Cap 5 a 200+: comparar retención antes del Cap 6.
 - Ajustes del canal pendientes en ambos: palabras clave, descripción y etiquetas predeterminadas de subida.
 - Desde el 1 feb 2027: 20 M de vistas de Shorts en 90 días para entrar al Programa de Socios (nuevos) y 10 M cada 90 días para cobrar anuncios en Shorts. Concentrar vistas en los 2 canales; TikTok, Instagram y Facebook como vitrina.
+- Sonido (9 nov): el primer render del Cap 6 saturaba al codificarse en AAC (pico real de +4 dB; el audio arrancaba con un golpe en la primera muestra). Ahora arranca con un fundido de 8 ms y el motor deja el pico real bajo −1,5 dB a −14 LUFS.
+- Revisión de cuadros del Cap 6 / Ep 2 (9 nov): el subtítulo se mezclaba con las fichas del tablero durante el "Dato real" (ahora el tablero se oscurece detrás del panel); el cartel "LOS PRIMEROS SALEN…" duraba 0,3 s al final (quitado); el trofeo del millón asomaba cortado en el borde superior del Ep 2 (subido fuera de cuadro).
 
 ## Videos de referencia estudiados (9 nov)
 
 ### @whatif.sim (TikTok, 63 s): mismo método que este motor (video por código, render y revisión de cuadros)
-Probar desde el Cap 6:
-- **Primer cuadro que se entienda sin sonido**, con contraste de números: abre con "3:12 AM · 6 views" y a los 6 s llega a 2,6 M. El Cap 5 abrió con "¡Ganó la A, cinco a tres!", justo lo que evita la regla del gancho; el Cap 4 abrió con "Triple empate… un solo voto lo decidió". Mirar en la retención si eso pesó en la diferencia de vistas.
-- **Objeciones cada 10–14 s**: alguien dice lo que piensa quien mira ("nobody ever shows how", "but I can't code", "how much does that cost?"). Aquí: comentarios de votantes en pantalla. Solo comentarios reales; nunca inventar uno con el nombre de alguien.
-- **Etiqueta superior que cambia en cada tramo**, con marcas de progreso. Hoy es fija ("TU CAMINO AL MILLÓN · CAP. 5"); probar con "$9.000 EN ZAPATOS", "EL CAMIÓN NO CABE".
-- **Un número gigante contando en el centro** en el mejor momento del capítulo (él cuenta hasta ~35 M y de 0 a 352 autos), además de la píldora de dinero.
+Aplicado en el Cap 6 y el Ep 2: primer cuadro que se entiende sin sonido, etiqueta superior que cambia en cada tramo, número gigante contando.
+- **Primer cuadro que se entienda sin sonido**, con contraste de números: abre con "3:12 AM · 6 views" y a los 6 s llega a 2,6 M.
+- **Objeciones cada 10–14 s**: alguien dice lo que piensa quien mira ("nobody ever shows how", "but I can't code", "how much does that cost?"). Aquí: comentarios de votantes en pantalla. Solo comentarios reales; nunca inventar uno con el nombre de alguien. (Aún no probado fuera de la escena del voto.)
+- **Etiqueta superior que cambia en cada tramo**, con marcas de progreso.
+- **Un número gigante contando en el centro** en el mejor momento del capítulo, además de la píldora de dinero.
 
-Ya estamos a su nivel: ritmo (él, un corte cada 3,9 s; Cap 5, unos 3,7 s por bloque) y volumen (él, −14,6 LUFS; meta nuestra, −14).
+Ya estamos a su nivel: ritmo (él, un corte cada 3,9 s; Cap 5, unos 3,7 s por bloque) y volumen (él, −14,6 LUFS; nosotros, −14).
 No cambiar sin datos: subtítulos de una palabra (él usa de 1 a 3).
 Pasos suyos que vale adoptar: comprobar si la idea ya la publicó alguien antes de hacerla, y buscar una fuente para cada número de los "Dato real".
 Idea para la próxima serie: "¿Y si…?", con los comentarios votando qué pasa; la votación es lo que la haría distinta a la suya.
@@ -73,4 +87,4 @@ Método: buscar con vidIQ canales en inglés que crecen, pedirle a Claude 12 ide
 
 ### Normas de YouTube a vigilar (política de monetización, consultada el 9 nov)
 - No se monetiza contenido hecho con IA y plantillas genéricas que parezca producido en masa, ni personajes puestos una y otra vez en la misma situación con el mismo resultado. Sí se permite una serie donde cada video tenga historia propia: cada capítulo debe sentirse distinto.
-- Tampoco se monetizan personajes de IA que se presenten como expertos en finanzas: mantener la serie claramente como juego, sin que suene a consejo.
+- Tampoco se monetizan personajes de IA que se presenten como expertos en finanzas: mantener la serie claramente como juego, sin que suene a consejo (las descripciones dicen "Es un juego interactivo, no un consejo financiero").
