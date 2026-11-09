@@ -11,7 +11,7 @@
   - Ep 1 publicado: https://youtube.com/shorts/0AKMq2ef2kg
   - Cruce 1: A Lemonade stand · B Broken phone · C Candy resale. Se vota por comentarios; los primeros salen en el Ep 2.
   - Pendiente: miniatura (requiere verificar el teléfono), foto de perfil y banner, descripción del canal.
-- **Facebook**: página "La Mayoria Manda" creada; portada hecha. La subida del Cap 1 quedó en pausa.
+- **Facebook**: página "La Mayoria Manda" creada; portada hecha. No se sube "Tu camino al millón": esperar a la próxima serie para publicar ahí (decidido el 9 nov).
 
 ## Formato que funciona (no cambiar sin datos)
 - Gancho en 1–3 s con lo que está en juego (no con "¡ganó la A!"; eso va en el segundo 2–3).
@@ -49,3 +49,28 @@ Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima 
 - Cap 4 llegó a 500+ vistas y Cap 5 a 200+: comparar retención antes del Cap 6.
 - Ajustes del canal pendientes en ambos: palabras clave, descripción y etiquetas predeterminadas de subida.
 - Desde el 1 feb 2027: 20 M de vistas de Shorts en 90 días para entrar al Programa de Socios (nuevos) y 10 M cada 90 días para cobrar anuncios en Shorts. Concentrar vistas en los 2 canales; TikTok, Instagram y Facebook como vitrina.
+
+## Videos de referencia estudiados (9 nov)
+
+### @whatif.sim (TikTok, 63 s): mismo método que este motor (video por código, render y revisión de cuadros)
+Probar desde el Cap 6:
+- **Primer cuadro que se entienda sin sonido**, con contraste de números: abre con "3:12 AM · 6 views" y a los 6 s llega a 2,6 M. El Cap 5 abrió con "¡Ganó la A, cinco a tres!", justo lo que evita la regla del gancho; el Cap 4 abrió con "Triple empate… un solo voto lo decidió". Mirar en la retención si eso pesó en la diferencia de vistas.
+- **Objeciones cada 10–14 s**: alguien dice lo que piensa quien mira ("nobody ever shows how", "but I can't code", "how much does that cost?"). Aquí: comentarios de votantes en pantalla. Solo comentarios reales; nunca inventar uno con el nombre de alguien.
+- **Etiqueta superior que cambia en cada tramo**, con marcas de progreso. Hoy es fija ("TU CAMINO AL MILLÓN · CAP. 5"); probar con "$9.000 EN ZAPATOS", "EL CAMIÓN NO CABE".
+- **Un número gigante contando en el centro** en el mejor momento del capítulo (él cuenta hasta ~35 M y de 0 a 352 autos), además de la píldora de dinero.
+
+Ya estamos a su nivel: ritmo (él, un corte cada 3,9 s; Cap 5, unos 3,7 s por bloque) y volumen (él, −14,6 LUFS; meta nuestra, −14).
+No cambiar sin datos: subtítulos de una palabra (él usa de 1 a 3).
+Pasos suyos que vale adoptar: comprobar si la idea ya la publicó alguien antes de hacerla, y buscar una fuente para cada número de los "Dato real".
+Idea para la próxima serie: "¿Y si…?", con los comentarios votando qué pasa; la votación es lo que la haría distinta a la suya.
+Cuidado: sus 56 videos y ~35 M de vistas son cifras que él mismo declara, y el video termina vendiendo su tutorial.
+
+### @davidalbarranyt (TikTok, 77 s): canales "faceless" de videos largos
+Método: buscar con vidIQ canales en inglés que crecen, pedirle a Claude 12 ideas basadas en ese canal, pasarle la transcripción del video más popular para copiar el formato, y generar el video en otra plataforma.
+- No aplica a Shorts: sus ingresos son de videos largos (142,6 mil vistas y 44,8 mil horas, unos 19 min por vista, 901,75 €; 181,3 mil vistas y 46,5 mil horas, unos 15 min por vista, 783 € según él). La plataforma admite guiones de hasta 4.500 palabras (~30 min).
+- No copiar formato ni transcripciones de otros canales: no queremos parecer copia.
+- Único uso útil: encontrar nichos en crecimiento con vidIQ y escribir las ideas desde cero.
+
+### Normas de YouTube a vigilar (política de monetización, consultada el 9 nov)
+- No se monetiza contenido hecho con IA y plantillas genéricas que parezca producido en masa, ni personajes puestos una y otra vez en la misma situación con el mismo resultado. Sí se permite una serie donde cada video tenga historia propia: cada capítulo debe sentirse distinto.
+- Tampoco se monetizan personajes de IA que se presenten como expertos en finanzas: mantener la serie claramente como juego, sin que suene a consejo.
