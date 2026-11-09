@@ -99,6 +99,12 @@ Qué probar aquí:
 - En TikTok, pedir que lo guarden cuando haya un "Dato real" útil (los guardados pesan allí).
 No copiar: sus frases, su lista, la imagen de Messi (no usamos fotos de personas reales) ni sus afirmaciones sin verificar.
 
+### Herramientas que muestra @ben_cord, evaluadas para este proyecto (9 nov)
+- **Remotion + Agent Skills** (remotion.dev, su video de 755 mil): Claude Code arma videos en React (`npx create-video --yes --blank`, `npx remotion skills add`). Gratis para personas y equipos de hasta 3; empresas, desde $25/mes. Hace lo mismo que nuestro `motor/` (canvas + Playwright), que ya está hecho a medida y automatizado: **no cambiar ahora**; mirarlo si un día hace falta una línea de tiempo visual para editar a mano.
+- **VoxCPM2** (OpenBMB, Apache-2.0): voz por IA gratis y local, 30 idiomas con español, clona una voz con unos segundos de grabación y diseña voces por descripción. Pide GPU de ~8 GB (RTX 4090: ~0,3 s por segundo de audio; Mac M4 Pro ~1,8 s) y baja ~5 GB de Hugging Face, que este entorno en la nube no alcanza. **Lo más útil para nosotros**: voz automática sin pasar por AI Studio y, sobre todo, un narrador propio (la voz del dueño del canal, con su permiso), más original para la nueva regla de YouTube. Solo clonar voces propias o con permiso.
+- **OpenMontage** (calesthio, AGPL-3.0): producción de video "agéntica" desde texto (Remotion/HyperFrames, voz Piper gratis, material de archivo de Pexels/NASA…). Bueno para explicadores genéricos; nuestra serie necesita su propio tablero y personajes. Idea para una serie futura, no para esta.
+- **claude-mem**: memoria entre sesiones de Claude Code. Aquí ya la cubren esta receta y la memoria de Claude: no hace falta.
+
 ### @davidalbarranyt (TikTok, 77 s): canales "faceless" de videos largos
 Método: buscar con vidIQ canales en inglés que crecen, pedirle a Claude 12 ideas basadas en ese canal, pasarle la transcripción del video más popular para copiar el formato, y generar el video en otra plataforma.
 - No aplica a Shorts: sus ingresos son de videos largos (142,6 mil vistas y 44,8 mil horas, unos 19 min por vista, 901,75 €; 181,3 mil vistas y 46,5 mil horas, unos 15 min por vista, 783 € según él). La plataforma admite guiones de hasta 4.500 palabras (~30 min).
