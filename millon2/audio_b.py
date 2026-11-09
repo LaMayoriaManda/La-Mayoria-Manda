@@ -1,0 +1,181 @@
+import numpy as np
+from scipy.signal import butter, sosfilt
+from scipy.io import wavfile
+
+SR = 44100; DUR = 52.0; N = int(DUR * SR)
+rs = np.random.default_rng(11)
+def T(n): return np.arange(n) / SR
+def bp(x, lo, hi, o=2): return sosfilt(butter(o, [lo, hi], 'bandpass', fs=SR, output='sos'), x)
+def hp(x, f, o=2): return sosfilt(butter(o, f, 'highpass', fs=SR, output='sos'), x)
+def lp(x, f, o=2): return sosfilt(butter(o, f, 'lowpass', fs=SR, output='sos'), x)
+def add(buf, start, sig, g=1.0):
+    i = int(round(start * SR))
+    if i >= len(buf): return
+    if i < 0: sig = sig[-i:]; i = 0
+    j = min(len(buf), i + len(sig)); buf[i:j] += sig[:j - i] * g
+def noise(n): return rs.standard_normal(n)
+def mtof(m): return 440 * 2 ** ((m - 69) / 12)
+def curve(points):
+    xs, ys = zip(*points); return np.interp(np.arange(N) / SR, xs, ys)
+
+def rhodes(f, d=1.6):
+    t = T(int(d * SR)); trem = 1 + .18 * np.sin(2 * np.pi * 4.2 * t)
+    s = np.sin(2 * np.pi * f * t) + .25 * np.sin(2 * np.pi * 2 * f * t) + .18 * np.sin(2 * np.pi * 7.1 * f * t) * np.exp(-t / .05)
+    return s * trem * np.minimum(1, t / .008) * np.exp(-t / .9) * np.minimum(1, (d - t) / .05)
+def sub(f, d):
+    t = T(int(d * SR)); return (np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * np.minimum(1, t / .01) * np.exp(-t / 1.2) * np.minimum(1, (d - t) / .04)
+def kick():
+    t = T(int(.4 * SR)); f = 48 + 85 * np.exp(-t / .03)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .16) + lp(noise(len(t)), 2000) * np.exp(-t / .004) * .3
+def snare():
+    n = int(.35 * SR); t = T(n); body = bp(noise(n), 900, 5000) * np.exp(-t / .09) * .8 + np.sin(2 * np.pi * 200 * t) * np.exp(-t / .05) * .5
+    out = body.copy(); d = int(.06 * SR); out[d:] += body[:-d] * .25; return lp(out, 6000)
+def hat(op=False):
+    n = int((.25 if op else .08) * SR); t = T(n); return hp(noise(n), 6500) * np.exp(-t / (.08 if op else .018)) * .5
+# ---------- sfx ----------
+fx = np.zeros(N)
+def whoosh(d=.4):
+    n = int(d * SR); t = T(n); x = noise(n); k = t / d
+    return (bp(x, 300, 1400) * (1 - k) + bp(x, 1400, 6000) * k) * np.sin(np.pi * k ** .6) ** 2
+def popfx(big=False):
+    d = .14 if big else .09; t = T(int(d * SR)); f = (700 if big else 950) * np.exp(-t / .03) + 220
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / (.05 if big else .03))
+def thump():
+    t = T(int(.22 * SR)); f = 55 + 70 * np.exp(-t / .02)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .06) + lp(noise(len(t)), 900) * np.exp(-t / .01) * .4
+def swish():
+    n = int(.4 * SR); t = T(n); return bp(noise(n), 2500, 9500) * np.minimum(1, t / .025) * np.exp(-t / .12)
+def bell(f, d=.6):
+    t = T(int(d * SR))
+    return (np.sin(2 * np.pi * f * t) + .35 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t / .08)) * np.exp(-t / .22)
+def levelup():
+    out = np.zeros(int(1.0 * SR))
+    for i, m in enumerate([84, 88, 91, 96]): b = bell(mtof(m), .7); j = int(i * .06 * SR); out[j:j + len(b)] += b[:len(out) - j] * .5
+    sh = hp(noise(len(out)), 7000) * np.exp(-T(len(out)) / .25) * .25; return out + sh
+def ping():
+    return bell(mtof(88), .4) * .6 + np.concatenate([np.zeros(int(.07 * SR)), bell(mtof(93), .4) * .5])[:int(.4 * SR)]
+def spray(d=.55):
+    n = int(d * SR); t = T(n); return hp(noise(n), 3000) * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .1) * (1 + .3 * np.sin(2 * np.pi * 9 * t))
+def ting():
+    t = T(int(.8 * SR)); return (np.sin(2 * np.pi * 3520 * t) + .5 * np.sin(2 * np.pi * 5280 * t)) * np.exp(-t / .2)
+def stab():
+    t = T(int(1.2 * SR)); s = sum(np.sign(np.sin(2 * np.pi * mtof(m) * t)) for m in (33, 45, 52)) / 3
+    return lp(s, 1200) * np.exp(-t / .35) + bp(noise(len(t)), 3000, 9000) * np.minimum(1, t / .4) * np.exp(-t / .5) * .25
+def whistle(d=.5):
+    t = T(int(d * SR)); f = 2900 + 120 * np.sign(np.sin(2 * np.pi * 28 * t))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .04) * .6
+def beep(): t = T(int(.16 * SR)); return np.sign(np.sin(2 * np.pi * 1046 * t)) * np.minimum(1, (.16 - t) / .02) * .4
+def riser(d):
+    n = int(d * SR); t = T(n); k = t / d; x = noise(n); return (bp(x, 500, 2000) * (1 - k) + bp(x, 2000, 9000) * k) * k ** 2
+def buzzer(d=.95):
+    t = T(int(d * SR)); s = np.sign(np.sin(2 * np.pi * 233 * t)) + np.sign(np.sin(2 * np.pi * 236.5 * t))
+    return lp(s, 2600) * np.minimum(1, t / .01) * np.minimum(1, (d - t) / .03) * .5
+def boom():
+    t = T(int(1.4 * SR)); f = 40 + 60 * np.exp(-t / .05)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .5) + hp(noise(len(t)), 4000) * np.exp(-t / .6) * .35
+def heartbeat():
+    out = np.zeros(int(.5 * SR))
+    for dt, g in ((0, 1), (.19, .7)):
+        t = T(int(.18 * SR)); s = np.sin(2 * np.pi * (48 + 25 * np.exp(-t / .02)) * t) * np.exp(-t / .05); i = int(dt * SR); out[i:i + len(s)] += s * g
+    return out
+def shutter():
+    n = int(.12 * SR); t = T(n); return bp(noise(n), 1500, 8000) * (np.exp(-t / .006) + .6 * np.exp(-np.maximum(0, t - .05) / .006) * (t > .05))
+def crowd(d, lo=300, hi=2600, wob=.25):
+    n = int(d * SR); x = bp(noise(n), lo, hi); m = lp(rs.standard_normal(n), 3); return x * (1 + wob * m / (np.abs(m).max() + 1e-9))
+def applause(d, dens=280):
+    n = int(d * SR); out = np.zeros(n); cl = int(.012 * SR); ct = T(cl)
+    for _ in range(int(d * dens)):
+        i = rs.integers(0, n - cl); out[i:i + cl] += bp(noise(cl), rs.uniform(900, 1600), rs.uniform(3500, 6000)) * np.exp(-ct / .004) * rs.uniform(.3, 1)
+    return out
+def env(sig, pts):
+    xs, ys = zip(*pts); return sig * np.interp(T(len(sig)), xs, ys)
+
+
+DUR = 53.0; N = int(DUR * SR)
+def curve(points):
+    xs, ys = zip(*points); return np.interp(np.arange(N) / SR, xs, ys)
+BPM = 112; beat = 60 / BPM; bar = 4 * beat
+lead = np.zeros(N); bassb = np.zeros(N); drums = np.zeros(N)
+prog = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [60, 64, 69]), (41, [60, 65, 69])]
+motif = [0, 2, 4, 2, 7, 4, 2, 0, 4, 4, 7, 9, 7, 4, 2, 4]
+scale = [60, 62, 64, 67, 69, 72, 74, 76, 79, 81]
+def pulse(f, d, duty=.25):
+    t = T(int(d * SR)); ph = (f * t) % 1; s = np.where(ph < duty, 1.0, -1.0)
+    return lp(s, 3500) * np.exp(-t / (d * .9)) * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .01)
+def tri(f, d):
+    t = T(int(d * SR)); ph = (f * t) % 1; s = 4 * np.abs(ph - .5) - 1
+    return s * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .01)
+def cnoise(d, dec):
+    n = int(d * SR); return hp(noise(n), 4000) * np.exp(-T(n) / dec)
+KS = kick()
+for b in range(int(DUR / bar) + 1):
+    t0 = b * bar; root, ch = prog[b % 4]
+    for k in range(8): add(bassb, t0 + k * beat / 2, tri(mtof(root - 12 + (12 if k % 2 else 0)), beat / 2 * .9), .32)
+    for k in range(16):
+        if b % 2 == 0: m = scale[motif[k] // 1 % len(scale)] if k % 2 == 0 else ch[k % 3] + 12
+        else: m = ch[(k // 2) % 3] + 12
+        add(lead, t0 + k * beat / 4, pulse(mtof(m), beat / 4 * .95, .25 if b % 4 < 2 else .125), .06 if k % 4 == 0 else .045)
+    for k in range(4):
+        add(drums, t0 + k * beat, KS, .5)
+        if k in (1, 3): add(drums, t0 + k * beat, cnoise(.15, .05) + np.pad(np.sin(2 * np.pi * 220 * T(int(.08 * SR))) * np.exp(-T(int(.08 * SR)) / .03), (0, int(.07 * SR))), .32)
+        for h in range(2): add(drums, t0 + k * beat + h * beat / 2, cnoise(.05, .012), .18)
+g_lead = curve([(0, .9), (20.3, .9), (20.8, .35), (23.0, .35), (23.4, .9), (51.8, .9), (53, 0)])
+g_dr = curve([(0, 0), (1.05, 0), (1.07, 1), (20.3, 1), (20.8, .4), (23.0, .4), (23.4, 1), (51.8, 1), (53, 0)])
+g_ba = curve([(0, 1), (51.8, 1), (53, 0)])
+music = lead * g_lead + drums * g_dr + bassb * g_ba
+
+def boing():
+    t = T(int(.22 * SR)); f = 280 + 520 * (t / .22) ** .6
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .12) * .7
+def tok():
+    t = T(int(.08 * SR)); return np.sin(2 * np.pi * 820 * t) * np.exp(-t / .025) + hp(noise(len(t)), 3000) * np.exp(-t / .004) * .3
+def blingc():
+    out = np.zeros(int(.6 * SR))
+    for f, dt in ((1568, 0), (2093, .07)): b = bell(f, .5); i = int(dt * SR); out[i:i + len(b)] += b[:len(out) - i] * .5
+    return out
+def womp():
+    out = np.zeros(int(1.0 * SR))
+    for i, f in enumerate((392, 370, 349, 330)):
+        t = T(int(.22 * SR)); s = pulse(f * (1 - .03 * t / .22), .22, .5); j = int(i * .2 * SR); out[j:j + len(s)] += s[:len(out) - j]
+    return out * .6
+def tada():
+    out = np.zeros(int(1.2 * SR))
+    for i, m in enumerate((72, 76, 79, 84)): b = bell(mtof(m), .8); j = int(i * .08 * SR); out[j:j + len(b)] += b[:len(out) - j] * .45
+    return out
+def rain(d):
+    n = int(d * SR); x = bp(noise(n), 800, 7000) * .35; drops = np.zeros(n)
+    for _ in range(int(d * 60)): i = rs.integers(0, n - 400); drops[i:i + 400] += bp(noise(400), 2000, 8000) * np.exp(-T(400) / .003)
+    return x + drops * .6
+def chord_mystery():
+    t = T(int(1.6 * SR)); s = sum(np.sin(2 * np.pi * mtof(m) * t) for m in (57, 60, 64, 67, 71)) / 5
+    return s * np.minimum(1, t / .3) * np.exp(-np.maximum(0, t - .6) / .5)
+def blip(): t = T(int(.12 * SR)); return pulse(1046, .06, .5)[:len(t)] if False else np.concatenate([pulse(1046, .06, .5), pulse(1568, .06, .5)])
+def cashreg():
+    out = np.zeros(int(.9 * SR)); ka = bp(noise(int(.05 * SR)), 1500, 6000) * np.exp(-T(int(.05 * SR)) / .01); out[:len(ka)] += ka * .6
+    for f, dt in ((1975, .05), (2637, .1)): b = bell(f, .7); i = int(dt * SR); out[i:i + len(b)] += b[:len(out) - i] * .5
+    return out
+fx = np.zeros(N)
+for t0, a, b in [(6.6, 0, 1), (13.3, 1, 2), (16.1, 2, 3), (20.1, 3, 4), (23.4, 4, 5), (27.2, 5, 6)]: add(fx, t0, boing(), .35); add(fx, t0 + .5, tok(), .5)
+add(fx, .05, popfx(True), .35)
+add(fx, 3.05, whoosh(1.2), .3); add(fx, 3.7, popfx(True), .45); add(fx, 3.75, tada(), .25); add(fx, 5.6, whoosh(.9), .28)
+add(fx, 7.2, popfx(True), .4); add(fx, 7.35, tok(), .4); add(fx, 7.5, tok(), .35)
+add(fx, 8.2, cashreg(), .3)
+for x in (9.7, 10.0, 11.4, 12.1): add(fx, x, popfx(), .3)
+add(fx, 12.15, blingc(), .3)
+add(fx, 13.8, blingc(), .4); add(fx, 13.85, cashreg(), .25)
+add(fx, 16.5, popfx(), .3); add(fx, 16.6, whoosh(.5), .3); add(fx, 17.2, tada(), .35)
+add(fx, 18.6, blingc(), .4); add(fx, 18.65, cashreg(), .3)
+add(fx, 20.4, env(rain(3.0), [(0, 0), (.4, 1), (2.5, 1), (3.0, 0)]), .22)
+add(fx, 21.6, womp(), .35)
+add(fx, 24.6, blingc(), .4); add(fx, 24.65, cashreg(), .35); add(fx, 25.0, popfx(True), .45); add(fx, 25.05, tada(), .35)
+add(fx, 27.9, whoosh(1.0), .3); add(fx, 28.2, chord_mystery(), .3)
+for x in (30.8, 34.6, 38.4, 42.2): add(fx, x, blip(), .2); add(fx, x + .02, popfx(), .3)
+add(fx, 46.45, popfx(True), .45)
+for i in range(4): add(fx, 47.9 + i * .15, popfx(), .32)
+add(fx, 51.7, popfx(True), .4)
+mix = music * .8 + fx
+mix = np.tanh(mix * 1.1) / np.tanh(1.1); mix *= .89 / np.abs(mix).max()
+wavfile.write('out/audio.wav', SR, (np.stack([mix, mix], 1) * 32767).astype(np.int16))
+m = music * .8; m *= .7 / np.abs(m).max()
+wavfile.write('out/music_bed.wav', SR, (np.stack([m, m], 1) * 32767).astype(np.int16))
+print('ok')
