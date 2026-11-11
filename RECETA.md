@@ -1,6 +1,6 @@
 # La Mayoría Manda / Majority Rules — receta del proyecto
 
-Última actualización: 11 nov 2026 (Cap 7 y Ep 3 publicados el 11 nov ~4:25 p. m.; referencia @historiasinteresantess). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
+Última actualización: 11 nov 2026 (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
@@ -21,10 +21,10 @@
 - **Facebook**: página "La Mayoria Manda" creada; portada hecha. No se sube "Tu camino al millón": esperar a la próxima serie para publicar ahí (decidido el 9 nov).
 
 ## Formato que funciona (no cambiar sin datos)
-- Gancho en 1–3 s con lo que está en juego, legible sin sonido desde el primer cuadro (Cap 6: "TU TIENDA · DÍA 1 · CLIENTES: 0"; Ep 2: "YOUR LAST $100 ON CANDY"). El resultado del voto va en el segundo 4–6.
+- Gancho en 1–3 s con lo que está en juego, legible sin sonido desde el primer cuadro (Cap 6: "TU TIENDA · DÍA 1 · CLIENTES: 0"; Ep 2: "YOUR LAST $100 ON CANDY"). El resultado del voto va en el segundo 4–6 (desde el Cap 8: ≤ 1,5 s y encima de la acción; los datos del 11 nov muestran una fuga entre el s 4 y el 13).
 - Subtítulos de una palabra, centrados (x 540, y 1165, tamaño 96); números y palabras clave en dorado.
 - Fondos de escena desenfocados más viñeta; peón grande con expresiones; chistes visuales.
-- Nombres de los votantes en pantalla con su comentario real; botón de SUSCRÍBETE animado al final.
+- Nombres de los votantes en pantalla con su comentario real; botón de SUSCRÍBETE animado al final. (Revisar desde el Cap 8: el final con "suscríbete" pierde mucha gente; ver "Retención real".)
 - Etiqueta superior que cambia en cada tramo (EL VOTO, DÍA 1, LA IDEA LOCA, DATO REAL…) con marcas de progreso; un número gigante contando en el mejor momento (Cap 6: pares vendidos 0 → 500).
 - Duración: ~50–57 s. Español: 4 opciones. Inglés: 3 opciones.
 - Zona segura de Shorts: x 100–980 arriba, x 100–857 por debajo de y 960, nada importante por debajo de y 1340.
@@ -77,7 +77,27 @@ Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** 
 - Sonido (9 nov): el primer render del Cap 6 saturaba al codificarse en AAC (pico real de +4 dB; el audio arrancaba con un golpe en la primera muestra). Ahora arranca con un fundido de 8 ms y el motor deja el pico real bajo −1,5 dB a −14 LUFS.
 - Revisión de cuadros del Cap 6 / Ep 2 (9 nov): el subtítulo se mezclaba con las fichas del tablero durante el "Dato real" (ahora el tablero se oscurece detrás del panel); el cartel "LOS PRIMEROS SALEN…" duraba 0,3 s al final (quitado); el trofeo del millón asomaba cortado en el borde superior del Ep 2 (subido fuera de cuadro).
 
+## Retención real del Cap 6 y el Ep 2 (Studio, 11 nov): dónde se va la gente
+Los dos videos pierden público en los mismos dos tramos, y los Caps 7 y Ep 3 tienen la misma estructura:
+- **Cap 6** (0:54): 1.217 vistas; "se quedaron para mirar" 58,3 % (el 42 % desliza en el primer cuadro); duración promedio 0:40. Curva: ~140 % hasta el s 4 (repeticiones) → **cae a ~82 % entre el s 4 y el 13** → baja lento hasta ~60 % en el s 50 → **cae a ~45 % en los últimos 4 s**. Tráfico: 93,7 % del feed de Shorts.
+- **Ep 2** (0:52): "se quedaron" 57,6 %; duración promedio 0:29. Curva: ~115 % hasta el s 4,7 → **cae a ~72 % entre el s 5 y el 12** → baja lento hasta ~46 % en el s 46 → **cae a ~20 % en los últimos 6 s**.
+- Fuga 1, s 4–13: el cartel del resultado del voto (con las tarjetas de los votantes) + la escena de "pagas el alquiler / compras X". Es un repaso y un trámite justo después del gancho.
+- Fuga 2, el final: la pantalla de cierre ("comenta tu letra… / los primeros salen en… / suscríbete"). En el Ep 2 se va más de la mitad de la gente que quedaba.
+- Qué cambiar desde el Cap 8 / Ep 4 (medir contra estos números):
+  - Resultado del voto en ≤ 1,5 s y encima de la acción ("¡GANÓ LA D!" como sello mientras ya empieza la escena). Los nombres de los votantes, en la descripción y en el comentario fijado, o en una tira rápida, no en un cartel aparte.
+  - Entrar directo al problema del capítulo; el gasto inicial se cuenta en una línea o con el contador de dinero, no con una escena.
+  - Terminar en la pregunta: opciones en pantalla y "¿Qué haces? Comenta tu letra" y fin. Quitar "y suscríbete…" y "los primeros salen en…" de la voz (pueden quedar en el comentario fijado). Meta: ~45–50 s.
+  - El primer cuadro todavía pierde ~42 %: probar ganchos más fuertes (el reel de @historiasinteresantess arranca con una escena normal que se rompe a los 6 s).
+
 ## Videos de referencia estudiados (9 y 11 nov)
+
+### vidIQ, "Cómo escapar de TODA 'cárcel de vistas' en YouTube Shorts" (12:46, 263 mil vistas, 2 oct 2026): estudiado el 11 nov
+Idea central: los canales se estancan en tramos parecidos ("cárceles"): ~0, ~1.000, ~10.000 y ~30.000 vistas por Short, y cada una tiene su salida.
+- **Cárcel de 0 vistas**: contenido resubido o IA hecha en masa ("solo prompts, video tras video"). YouTube permite IA, pero advierte contra lo producido en masa; esos canales terminan desmonetizados. Para nosotros: cada capítulo tiene que ser una historia propia y distinta (ya está en "Normas de YouTube a vigilar").
+- **Cárcel de 1.000 vistas** (300–1.000 siempre): la reacción obvia, subir más de lo mismo, no sirve. Hay que cambiar algo de verdad: el formato, el tema o ambos. Ejemplos: una creadora pasó de hablar frente a una página quieta a hablar sobre gameplay en movimiento (cambió el cómo, no el qué); otro canal se centró en un solo tema y la premisa se volvió clara. YouTube prueba cada Short con un "público semilla" (Todd Sherman, jefe de Shorts) y según cómo le va lo reparte más o lo apaga.
+- **Cárcel de 10.000**: el público semilla te quiere, pero los de fuera del nicho no saben por qué les debería importar. Hay que dar una razón para quedarse antes del contexto: un misterio, un problema por resolver, **una decisión que tomar** o un recuerdo (nostalgia). Ejemplos: la cinta VHS con moho que se restaura (historia con remate) frente a "completé mi colección" (solo le importa al fan); "ranking de cada película" frente a "¿qué tal, chicos? es domingo". Después, mirar la curva de retención: si se van a la mitad, el problema está en el medio.
+- **Cárcel de 30.000**: buscar el segundo exacto en que se va la gente y ajustar. Si se van al principio, falla el gancho; a la mitad, falla el medio; al final, es porque avisas que se acabó. "Los Shorts deberían simplemente terminar": no decir gracias por ver, no pedir que se suscriban, no mandar a otro video.
+Dónde estamos: **el canal en español está en la cárcel de 1.000** (Caps 2–6 entre 885 y 1.222 vistas cada uno; el Ep 2 del canal en inglés, en 820). Según el video, la salida no es subir más capítulos iguales, sino un cambio real: (1) arreglar las dos fugas de la curva (ver "Retención real" arriba) y (2) probar el formato del reel de @historiasinteresantess (POV, dilema de 2 opciones, termina en la pregunta) como serie nueva. Nuestra mecánica ya es "una decisión que tomar", que es justo lo que recomienda para salir de la de 10.000.
 
 ### @historiasinteresantess (Instagram Reels, ~1:30): la misma mecánica, con encuesta al final (estudiado el 11 nov)
 Según el dueño del canal, fue su primer video y tiene 9 M de vistas (en la grabación Instagram no muestra las vistas, y no se pudo comprobar que fuera el primero). Lo que sí se ve: 639 mil me gusta, 5.481 comentarios, 11,3 mil reposts, 27,9 mil compartidos y 54,4 mil guardados.
