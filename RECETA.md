@@ -39,6 +39,7 @@
 - Antes de copiar el audio, comprobar que el reproductor diga la duración completa (si dice 0:00, el archivo sale vacío) y con qué cuenta está abierta la pestaña (/u/N).
 
 ## Cómo se hace un capítulo (desde el Cap 6 / Ep 2: motor compartido en `motor/`)
+0. Entorno nuevo: `pip install --break-system-packages pocketsphinx pyloudnorm`. Sin pyloudnorm el audio queda en ~−16/−17 LUFS en vez de −14 (el motor solo avisa con "sin pyloudnorm").
 1. Copiar la carpeta del capítulo anterior del mismo idioma (`cap6` → `cap7`, `en2` → `en3`): solo `ep.js` e `index.html`.
 2. En `ep.js`: datos (EP), tablero, línea de tiempo, guion (BLOCKS: cada frase con su momento y, si lleva números, cómo se dicen), votantes reales (VOTES), escenas, dato real, miniatura y efectos (SFX). Todo lo demás vive en `motor/core.js`.
 3. Revisar cuadros sin voz: `node ../motor/render.js story 1 5 9 …` y hoja de contactos con `../motor/sheet.sh hoja.jpg stills/*.jpg`.
