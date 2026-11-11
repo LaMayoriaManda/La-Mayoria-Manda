@@ -31,7 +31,7 @@
 - Sonido: −14 LUFS y pico real por debajo de −1 dB en el video final (lo hace solo `motor/audio.py`).
 
 ## Voz (Google AI Studio → Generate speech)
-- Modelo gemini-3.8-flash-tts, voz **Mako**. Paso a paso: **[motor/VOZ.md](motor/VOZ.md)**. Desde el 11 nov, Claude la genera directo con el conector Speko (mismo modelo y voz, ~$0,012 por capítulo, sin abrir Chrome); AI Studio queda de respaldo.
+- Modelo gemini-3.8-flash-tts, voz **Mako**. Paso a paso: **[motor/VOZ.md](motor/VOZ.md)**. Decidido el 11 nov: seguir en AI Studio (gratis). Speko (mismo modelo y voz, sin Chrome) quedó probado pero no se usa: es de pago (~$0,012 por capítulo de un saldo de regalo).
 - Estilo ES: "Energetic, charismatic narrator of a viral YouTube Shorts story series, neutral Latin American Spanish accent. Brisk but clear pace like a storyteller hooking the viewer. Build suspense before every number, take short dramatic pauses at each ellipsis, sound excited on wins, playful on funny moments and a bit deflated on setbacks. End questions with real curiosity."
 - Estilo EN: "Energetic, charismatic male narrator of a viral YouTube Shorts story series, natural American English, low and grounded voice. Fast, fluent, connected delivery: say each sentence in one smooth breath and never pause in the middle of a phrase. Natural rising and falling intonation like a real YouTuber talking, not robotic. Sound excited on big moments, playful and a little cheeky on the funny lines, real curiosity on questions."
 - En inglés: nada de "..." a mitad de frase (corta frases que van juntas). Usar comas.

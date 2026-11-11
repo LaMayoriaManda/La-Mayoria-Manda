@@ -1,9 +1,12 @@
 # Voz automática
 
-## Vía rápida (desde el 11 nov): Speko, sin abrir Chrome
-Claude genera la toma completa con el conector Speko, que usa el **mismo modelo** de AI Studio (gemini-3.8-flash-tts) con la **voz Mako**.
+## Vía principal: Google AI Studio (más abajo)
+**Decidido el 11 nov: la voz se sigue haciendo en Google AI Studio**, que no cuesta nada. Speko queda solo anotado, por si algún día hace falta.
+
+## Alternativa probada (no se usa): Speko, sin abrir Chrome
+Claude puede generar la toma completa con el conector Speko, que usa el **mismo modelo** de AI Studio (gemini-3.8-flash-tts) con la **voz Mako**.
 Probado el 11 nov con el guion entero del Cap 7: 57,1 s, la alineación encontró las 32 frases, lo descartado es silencio (−41 dB) y 0 solapes.
-Costo: ~$0,012 por capítulo (las dos pruebas costaron $0,0155; saldo de Speko el 11 nov: $9,86, alcanza para cientos de capítulos).
+Costo: ~$0,012 por capítulo, descontado de un saldo de regalo de $10 (2 nov; quedan $9,86). Es un servicio de pago: al acabarse el regalo habría que cargar saldo.
 Pasos:
 1. Guion: `cd capN && node ../motor/render.js dump && python3 ../motor/guion.py` (escribe `voice/script.txt` y el estilo).
 2. `audio.synthesize` de Speko con este cuerpo (texto = `voice/script.txt` tal cual, con un salto de línea por bloque; instrucciones = el estilo que imprime guion.py):
@@ -14,9 +17,9 @@ Pasos:
    ```
    (en inglés: `"language": "en"`). El resultado se guarda como un .wav local: copiarlo a `capN/voice/mako_raw.wav`.
 3. `./motor/build.sh capN`. Revisar `out/align.txt`.
-Si Speko falla o la voz no suena a Mako, usar la vía de AI Studio de abajo. Cada toma sale un poco distinta: generar una vez y quedarse con ella.
+Cada toma sale un poco distinta: generar una vez y quedarse con ella.
 
-## Vía de respaldo: Google AI Studio → GitHub → motor
+## Google AI Studio → GitHub → motor (la que se usa)
 La voz (Mako, Gemini TTS) se genera en el Chrome del dueño del canal y llega al repositorio sin descargar nada.
 Lo hace Claude con Claude in Chrome; también se puede hacer a mano (descargar el WAV y subirlo a `<cap>/voice/mako_raw.wav`).
 
