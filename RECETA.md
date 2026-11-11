@@ -1,18 +1,22 @@
 # La Mayoría Manda / Majority Rules — receta del proyecto
 
-Última actualización: 11 nov 2026 (referencia @historiasinteresantess, encuesta al final; Cap 6 y Ep 2 del 9 nov). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
+Última actualización: 11 nov 2026 (votos del Cap 6 y Ep 2; Cap 7 y Ep 3 escritos, falta la voz; referencia @historiasinteresantess). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
   - Caps 1 a 6 publicados. Cap 5: https://youtube.com/shorts/_F6ZO9J7IUE · Cap 6: https://youtube.com/shorts/ycgYJr2ZO30 (9 nov, con miniatura)
   - Cruce 5 (votado): **ganó la A, Tu propia tienda, 6 a 0**. Primeros votantes (salen en el Cap 6): @HolaXD-n7g, @OsvaldoBurdiles-j6w, @iansalas7085, @uhh_ahh, @Abdiel-q3u, @tomategamesYT.
   - **Cap 6** (`cap6/`, paquete en `cap6/SUBIDA.md`): tienda vacía → disfraz de zapato gigante → vende 500 pares → $45.000. Dato real: costo fijo.
-  - Cruce 6: A Segunda tienda · B Tu propia marca · C Vender por internet · D Tu propia fábrica. Contar todos los votos antes del Cap 7.
+  - Cruce 6 (votado, contado el 11 nov): **ganó la D, Tu propia fábrica, 8 a 1** (C 1; @mark56yt preguntó "Depende si la D tiene trae trabajadores" y el Cap 7 le responde). Primeros votantes (salen en el Cap 7): @Blaiceryt, @HolaXD-n7g, @mark56yt, @uhh_ahh, @Fernand057-Plo, @LuanaJave.
+  - **Cap 7** (`cap7/`, paquete en `cap7/SUBIDA.md`): máquinas usadas + 5 trabajadores (−$30.000) → el primer lote, 500 zapatos, sale todo del pie izquierdo → caminas en círculos → el molde estaba al revés: salen 500 derechos → una cadena pide 2.000 pares, +$60.000 → $75.000. Dato real: economía de escala. Guion y escenas listos; falta la voz y subirlo.
+  - Cruce 7: A Zapatillas de lujo · B Exportar a otro país · C Patrocinar un equipo de fútbol · D Robots en la fábrica.
 - **Inglés: Majority Rules** (@TheMajorityRules, UCsmOthGF16HjeTTTsuDS3xA). Serie "Can the comments turn $100 into $1,000,000?". Historia propia: la deciden solo los votos en inglés.
   - Ep 1: https://youtube.com/shorts/0AKMq2ef2kg · Ep 2: https://youtube.com/shorts/LN_3XpwygkY (9 nov, con miniatura)
   - Move 1 (votado): **ganó la C, Candy resale, 3 a 0**. Primeros votantes (salen en el Ep 2): @austin-r1e, @Kayvan.S123, @Jbearwiky007.
   - **Ep 2** (`en2/`, paquete en `en2/UPLOAD.md`): 200 caramelos a 50 ¢ → vende a $1 → el hermanito se come 20 → $180. Real fact: markup.
-  - Move 2: A Used vending machine · B Hire your best friend · C Giant order for the school party.
+  - Move 2 (votado, contado el 11 nov): **ganó la A, Used vending machine, 4 votos** (B 1, C 1). Primeros votantes (salen en el Ep 3): @Uranium_muncher28, @M2JR-t9e, @ManuelMartinez-j8f4p, @TorimomEikermann, @Cartz_plays, @omoniyipatterson8511.
+  - **Ep 3** (`en3/`, paquete en `en3/UPLOAD.md`): máquina vieja de venta de un garage sale ($120) + $60 de snacks → $0 → el primer día se come todas las monedas en la barbería del tío → adentro había un calcetín; un clip y funciona → el viernes vende 200 snacks a $1,50: $300. Real fact: passive income. Guion y escenas listos; falta la voz y subirlo.
+  - Move 3: A Second machine at the gym · B Bake your own cookies · C Move it into your school.
   - Pendiente: foto de perfil y banner, descripción del canal. Borrador privado viejo "en2" (con el audio defectuoso): borrarlo si el dueño lo confirma.
 - **Facebook**: página "La Mayoria Manda" creada; portada hecha. No se sube "Tu camino al millón": esperar a la próxima serie para publicar ahí (decidido el 9 nov).
 
@@ -49,6 +53,9 @@ Los caps 1–5 y el Ep 1 usan el método anterior (cada carpeta con su copia del
 ## Al subir a YouTube
 Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima del título), "No es para niños", etiquetas, idioma y categoría (Entretenimiento). La pregunta de contenido alterado o sintético la responde el dueño del canal (se marcó "Sí"). Después de publicar, comprobar en la página del video que los hashtags sean enlaces. Fijar un comentario "Comenta tu letra…". Responder comentarios.
 Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** como la mejor hora todos los días entre semana; el miércoles es el pico y el fin de semana rinde la mitad. Se puede programar la publicación en YouTube Studio.
+
+## Datos (11 nov, 00:20, página pública del video)
+- Cap 6: ~1.000 vistas y 10 comentarios. Ep 2: 734 vistas y 6 comentarios.
 
 ## Datos (9 nov, YouTube Studio)
 - Cap 5: 1.096 vistas, 50,2 % se quedó a mirar, 0:30 de media (dura 1:01). Abrió con "¡Ganó la A, cinco a tres!" y aun así tuvo la mejor retención.
