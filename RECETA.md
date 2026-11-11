@@ -1,6 +1,6 @@
 # La Mayoría Manda / Majority Rules — receta del proyecto
 
-Última actualización: 9 nov 2026 (Cap 6 y Ep 2). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
+Última actualización: 11 nov 2026 (referencia @historiasinteresantess, encuesta al final; Cap 6 y Ep 2 del 9 nov). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
@@ -66,7 +66,30 @@ Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** 
 - Sonido (9 nov): el primer render del Cap 6 saturaba al codificarse en AAC (pico real de +4 dB; el audio arrancaba con un golpe en la primera muestra). Ahora arranca con un fundido de 8 ms y el motor deja el pico real bajo −1,5 dB a −14 LUFS.
 - Revisión de cuadros del Cap 6 / Ep 2 (9 nov): el subtítulo se mezclaba con las fichas del tablero durante el "Dato real" (ahora el tablero se oscurece detrás del panel); el cartel "LOS PRIMEROS SALEN…" duraba 0,3 s al final (quitado); el trofeo del millón asomaba cortado en el borde superior del Ep 2 (subido fuera de cuadro).
 
-## Videos de referencia estudiados (9 nov)
+## Videos de referencia estudiados (9 y 11 nov)
+
+### @historiasinteresantess (Instagram Reels, ~1:30): la misma mecánica, con encuesta al final (estudiado el 11 nov)
+Según el dueño del canal, fue su primer video y tiene 9 M de vistas (en la grabación Instagram no muestra las vistas, y no se pudo comprobar que fuera el primero). Lo que sí se ve: 639 mil me gusta, 5.481 comentarios, 11,3 mil reposts, 27,9 mil compartidos y 54,4 mil guardados.
+Historia: POV de un cajero en el "Supermercado El Trébol" (Argentina). Una abuela pregunta si la yerba estaba en oferta → al celular llega "ALERTA EXTREMA · BUSQUE REFUGIO YA" → "debe ser un simulacro, la semana pasada mandaron una por el granizo" → la gente corre, bajan la persiana y todos van al depósito; la abuela no se mueve: "Todavía no me cobraste" → en el depósito no hay señal; el jefe: "Nadie abre esta puerta" → segunda alerta: "NO ABRA A NADIE" → tocan la puerta: "Querido… soy yo. Abrime." → "¡No abras! ¡Mirá el celular!" → desde detrás de la puerta: "Todavía no me cobraste." → cartel final "¿VOS QUÉ HARÍAS?" con dos botones (rojo ABRIR LA PUERTA, azul DEJARLA CERRADA) y "Comentá acá ↓". El texto de la publicación repite la pregunta: "Que hacemos con la puerta, la abrimos y nos…".
+En qué se diferencia de lo nuestro (y por qué pegó):
+- **Dilema de 2 opciones, con miedo**: las dos se pueden defender (es la abuela simpática, pero la alerta dice que no), así que todos opinan y discuten. Nosotros damos 4 opciones de negocio, todas razonables y sin riesgo emocional.
+- **Termina en el momento de más tensión**: la pregunta es el clímax y el final lo pone quien comenta. Nuestros capítulos cierran la historia ($45.000) y después preguntan el siguiente paso.
+- **POV en primera persona**: se ven las manos del cajero; quien mira es el protagonista ("¿vos qué harías?").
+- **Remate que vuelve**: "Todavía no me cobraste" sale dos veces; la primera da risa, la última da escalofrío.
+- **Muy local**: yerba, "che", voseo, "bajá la persiana", granizo, precios en pesos. Se siente "de acá" y se comparte (27,9 mil compartidos).
+- **Sin narrador**: solo diálogos, con la voz de cada personaje. Subtítulos de frase completa en el centro, un color por personaje y cursiva para las voces fuera de cuadro (altavoz, detrás de la puerta).
+- **Alerta de celular inventada** arriba de la pantalla, como si le llegara al teléfono de quien mira, y la misma alerta en el celular de la escena. Sale dos veces: abre el conflicto (~6 s) y lo da vuelta (~1:03).
+- **La luz marca los actos**: súper blanco e iluminado → pasillos corriendo → pantalla negra → depósito oscuro.
+- **Sin texto grande al principio**: el primer cuadro es una escena normal (abuela y yerba) con su subtítulo; el gancho es la alerta a los ~6 s. Va contra nuestra regla del primer cuadro que se entiende sin sonido y aun así funcionó: engancha la escena cotidiana que se rompe.
+- **Dura ~1:30** (la grabación pasa a 2x desde ~1:03), casi el doble que nuestros ~55 s. Ritmo: una frase cada ~3,5 s y cortes cada 2–4 s.
+- Estilo 3D low-poly con lente gran angular (personajes tipo Roblox). Nuestro motor es canvas 2D: un POV en 3D pediría three.js dentro del mismo render con Playwright (trabajo nuevo).
+Qué probar aquí:
+- **En "Tu camino al millón"**: un cruce como dilema de 2 opciones con algo en juego (tentador contra seguro), cortando el capítulo justo antes de decidir. Comparar comentarios por vista con un cruce normal de 4 opciones.
+- **Para la próxima serie** (la idea "¿Y si…?"): POV de suspenso donde una situación cotidiana se rompe, dilema de 2 opciones y, a diferencia de ellos, **el capítulo siguiente muestra qué pasó con lo que votó la mayoría**. Eso es lo que la hace La Mayoría Manda y no una copia.
+- Probar sabor local (Venezuela) en algún capítulo frente al acento neutro actual.
+- Cartel final con botones grandes de color y una flecha hacia los comentarios.
+- Subir también a Instagram Reels: este video explotó allí, no en YouTube.
+No copiar: la premisa (súper + alerta + abuela en la puerta), sus frases ni su cartel final. Cuidado al imitar alertas de emergencia reales (diseño o sonido oficial): mejor una alerta claramente inventada.
 
 ### @whatif.sim (TikTok, 63 s): mismo método que este motor (video por código, render y revisión de cuadros)
 Aplicado en el Cap 6 y el Ep 2: primer cuadro que se entiende sin sonido, etiqueta superior que cambia en cada tramo, número gigante contando.
