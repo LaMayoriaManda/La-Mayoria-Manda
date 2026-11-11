@@ -39,7 +39,7 @@ Según vidIQ, la cara hace cuatro trabajos: confianza, personalidad, continuidad
 ### Voz
 - vidIQ insiste en que la mayoría de canales de IA usan "las mismas pocas voces de IA por defecto" y que el público las asocia con granjas de contenido. Mako es una voz de serie de Gemini: es un punto débil.
 - Lo que hacen los canales que ganan: **clonar su propia voz** (o pagar a un locutor). Clonar tu propia voz además está fuera de lo que hay que declarar como IA.
-- Opciones (decide el dueño): (a) seguir con Mako y darle una personalidad más marcada en el texto de estilo; (b) voz propia del dueño, clonada en Google Colab (la vía gratis anotada en RECETA, porque su computadora no tiene GPU), o grabada directamente.
+- **Decidido el 11 nov: seguimos con Mako**; el dueño no quiere usar su voz (quizá en otra serie). Lo que queda a mano: darle a Mako una personalidad más marcada en el texto de estilo y en el guion (narrador con opinión, frase que vuelve).
 
 ### Humanizar el canal
 - Un **tráiler del canal** (puede ser oculto): 20–40 s del dueño, con su cara o solo su voz, contando por qué existe La Mayoría Manda. Según vidIQ da confianza al público y a YouTube. No reemplaza que cada video aporte algo propio.
@@ -153,7 +153,7 @@ Fuentes de fuera de vidIQ, elegidas por confiables: lo que dice YouTube mismo, y
 8. Terminar en la pregunta: letras en pantalla y "Comenta tu letra". Sin "suscríbete" ni "los primeros salen…" en la voz (van en el comentario fijado).
 9. Probar un cruce de 2 opciones con algo en juego en uno de los dos canales.
 10. Medir a las 48 h y a los 7 días: "se quedaron para mirar" (meta ≥ 70 %), duración media y la forma de la curva contra el Cap 6 y el Ep 2.
-11. Decisiones del dueño: voz, tráiler, etiqueta de IA, video largo de temporada y subir también a Instagram y TikTok.
+11. Decidido el 11 nov: voz Mako (sin la del dueño y sin tráiler con su voz); etiqueta de IA en "Sí", como está; el video largo de temporada y subir a Instagram y TikTok, no por ahora (quizá en otra serie).
 
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
