@@ -1,7 +1,7 @@
 # Ep. 3 — upload package (Majority Rules)
 
 Published: https://youtube.com/shorts/VCvlpZbgMb0 (Nov 11, ~4:27 pm Caracas; light file `out/subir.mp4`)
-File: `en3/out/final.mp4` (1080×1920, −14 LUFS) · thumbnail: `en3/out/miniatura.jpg` · status: voice (Mako) missing → `./motor/build.sh en3` (if it runs past ~55 s: `echo 1.12 > en3/voice/tempo`)
+File: `en3/out/final.mp4` (1080×1920, −14 LUFS) · thumbnail: `en3/out/miniatura.jpg` · Mako voice at 1.12, 52.1 s
 When: Wednesday Nov 11, 4:00 pm Caracas = 3:00 pm ET / 12:00 pm PT (Metricool's best weekday hour for the brand).
 Related video: Ep. 2 (https://youtube.com/shorts/LN_3XpwygkY).
 
