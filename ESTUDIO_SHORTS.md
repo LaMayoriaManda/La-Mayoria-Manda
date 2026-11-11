@@ -169,6 +169,8 @@ Fuentes de fuera de vidIQ, elegidas por confiables: lo que dice YouTube mismo, y
 - **Supermetrics**: tiene YouTube, pero no está conectado (pediría iniciar sesión); no hace falta mientras Metricool alcance.
 - **Recordatorios programados**: Claude puede dejarse un aviso para volver a esta conversación (por ejemplo, a contar votos) sin que nadie lo pida de nuevo.
 - Lo que sigue necesitando el Chrome del dueño abierto: contar votos (los comentarios solo se leen en la página), subir a Studio y fijar comentarios.
+- **Skills propias** (propuestas el 11 nov para guardarlas en claude.ai): `la-mayoria-manda-capitulo` (hacer un capítulo de punta a punta) y `la-mayoria-manda-votos-y-subida` (contar votos y subir). Así cada sesión arranca con el método completo.
+- **Plugins gratis del directorio de claude.ai que valen la pena** (revisados el 11 nov; los instala el dueño): "Social Media Skills" (comunidad; 106 skills de solo instrucciones, entre ellas youtube-shorts, hook-writer, interactive-content, viral-reverse-engineering y experimentation-and-ab-testing), "Marketing" (de Anthropic) y "YouTube Transcriber" (transcribe videos sin clave). Sin comprobar el precio: "TubeAlfred YouTube" (leería comentarios sin Chrome). No recomendados por ahora: programadores que suben a YouTube por su cuenta (Posty, Postiz, upload-post), porque le dan a un tercero acceso al canal.
 
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
