@@ -1,6 +1,6 @@
 # La Mayoría Manda / Majority Rules — receta del proyecto
 
-Última actualización: 11 nov 2026 (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
+Última actualización: 11 nov 2026 (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess; estudio de 18 videos de vidIQ en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md); corregida la nota de la etiqueta de IA). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
@@ -52,7 +52,7 @@
 Los caps 1–5 y el Ep 1 usan el método anterior (cada carpeta con su copia del motor, voice/build.py y build_warp.py a mano).
 
 ## Al subir a YouTube
-Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima del título), "No es para niños", etiquetas, idioma y categoría (Entretenimiento). La pregunta de contenido alterado o sintético la responde el dueño del canal (se marcó "Sí"). Después de publicar, comprobar en la página del video que los hashtags sean enlaces. Fijar un comentario "Comenta tu letra…". Responder comentarios.
+Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima del título), "No es para niños", etiquetas, idioma y categoría (Entretenimiento). La pregunta de contenido alterado o sintético la responde el dueño del canal (hasta ahora "Sí"; "No" también está permitido para esta serie animada: ver "Normas de YouTube a vigilar"). Después de publicar, comprobar en la página del video que los hashtags sean enlaces. Fijar un comentario "Comenta tu letra…". Responder comentarios.
 Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** como la mejor hora todos los días entre semana; el miércoles es el pico y el fin de semana rinde la mitad. Se puede programar la publicación en YouTube Studio.
 
 ## Datos (11 nov, 00:20, página pública del video)
@@ -68,7 +68,7 @@ Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** 
 ## Lecciones
 - Publicar rápido y constante, no perfecto: una sola toma de voz salvo errores; meta de 1 capítulo cada 1–2 días.
 - Ajustes del canal pendientes en ambos: palabras clave, descripción y etiquetas predeterminadas de subida.
-- Desde el 1 feb 2027: 20 M de vistas de Shorts en 90 días para entrar al Programa de Socios (nuevos) y 10 M cada 90 días para cobrar anuncios en Shorts. Concentrar vistas en los 2 canales; TikTok, Instagram y Facebook como vitrina.
+- Desde el 1 feb 2027 (blog oficial de YouTube, 10 ago 2026): 8.000 horas en 365 días o 20 M de vistas de Shorts en 90 días para entrar al Programa de Socios (nuevos), y 10 M cada 90 días para cobrar anuncios en Shorts. Son ~222.000 vistas de Shorts por día: el camino realista es salir de la cárcel de vistas y sumar videos largos del mismo tema (idea: "la temporada completa" cuando haya ~10 capítulos; ver ESTUDIO_SHORTS.md, sección 4). Concentrar vistas en los 2 canales; TikTok, Instagram y Facebook como vitrina.
 - **Voz (9 nov): nunca partir la voz dentro de un bloque.** El primer Cap 6 publicado se borró porque el alineador cortaba frase por frase y metía pausas: donde dos frases iban pegadas se comía o repetía sílabas. Ahora cada bloque es un trozo continuo e idéntico de la toma original, cortado solo en el silencio entre bloques, y `motor/align.py` comprueba que lo descartado sea silencio (< −40 dB) y que no haya solapes.
 - Subida (11 nov): con internet lento (el 11 nov a la 1 a. m. Chrome marcaba "slow-2g", ~0,15 Mbps) la subida desde Chrome se queda en 1 %. Para eso hay versiones livianas (<10 MB, `out/subir.mp4`, 2 pasadas a ~1,2 Mbps, SSIM 0,994) en la rama temporal `subidas-11nov`. Drive y Metricool desde aquí no sirven: los conectores solo cargan ~3 MB por llamada. Metricool tiene conectado solo el canal en español.
 - Comentario fijado del canal en inglés: en youtube.com hay que cambiar de cuenta a Majority Rules (menú del avatar → Cambiar de cuenta), comentar y fijar, y volver a LaMayoriaManda. Si no, el comentario sale como @LaMayoriaManda.
@@ -90,6 +90,7 @@ Los dos videos pierden público en los mismos dos tramos, y los Caps 7 y Ep 3 ti
   - El primer cuadro todavía pierde ~42 %: probar ganchos más fuertes (el reel de @historiasinteresantess arranca con una escena normal que se rompe a los 6 s).
 
 ## Videos de referencia estudiados (9 y 11 nov)
+**Estudio completo de vidIQ (18 videos, 11 nov): [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md)**, con las reglas convertidas para la serie, las reglas de dinero de 2027, la etiqueta de IA y la lista de cambios desde el Cap 8 / Ep 4 (sección 8).
 
 ### vidIQ, "Cómo escapar de TODA 'cárcel de vistas' en YouTube Shorts" (12:46, 263 mil vistas, 2 oct 2026): estudiado el 11 nov
 Idea central: los canales se estancan en tramos parecidos ("cárceles"): ~0, ~1.000, ~10.000 y ~30.000 vistas por Short, y cada una tiene su salida.
@@ -170,5 +171,5 @@ Método: buscar con vidIQ canales en inglés que crecen, pedirle a Claude 12 ide
 - Tampoco se monetizan personajes de IA que se presenten como expertos en finanzas: mantener la serie claramente como juego, sin que suene a consejo (las descripciones dicen "Es un juego interactivo, no un consejo financiero").
 - Actualización del 16 jul 2026 (TechCrunch, 20 jul 2026): el "contenido no auténtico" que no se monetiza son tres tipos: (1) genérico, repetitivo o de plantilla, "fácil de hacer con IA, CGI o plantillas, con poca variación entre videos" (canales "de molde"); (2) contenido hecho para angustiar o manipular, como un animal en apuros que luego se rescata; (3) personajes de IA de personas reales hablando de finanzas, leyes o salud. YouTube dice que la IA sí puede ayudar a hacer contenido de calidad. Un canal con demasiado de cualquiera de los tres sale del YPP.
 - Nuestro riesgo real es el tipo (1): el motor es una plantilla (tablero, cartel del voto, panel del dato, cierre) y la voz es IA. Lo que nos separa del "molde": una historia y unas escenas nuevas en cada capítulo, comentarios reales en pantalla, y una historia que de verdad deciden los votos. Cuidar que cada capítulo cambie de verdad (escenarios, chistes, giro), no solo los números. Y no hacer historias de "animal en apuros".
-- Etiqueta de IA (blog de YouTube): hay que declarar el contenido realista que se pueda confundir con una persona, lugar o hecho real, y el ejemplo incluye generar sintéticamente la voz de una persona para narrar. La animación claramente irreal no hace falta declararla. Como la narración es una voz sintética realista, marcar "Sí" en "contenido alterado o sintético" es la opción prudente; por eso los Shorts muestran la etiqueta "IA".
+- Etiqueta de IA (Ayuda de YouTube, support.google.com/youtube/answer/14328491, consultada el 11 nov; corrige la nota anterior, que se basaba en un ejemplo del blog de 2024 sobre generar la voz de una persona real): hay que declarar lo realista que se pueda confundir con algo real (una persona real diciendo o haciendo algo que no hizo, hechos o lugares reales alterados, escenas realistas que no pasaron, música de IA como protagonista). No hace falta para contenido claramente irreal, y la página pone de ejemplo una animación hecha con IA en un video totalmente animado; tampoco para ayuda de producción ni para clonar tu propia voz. Una voz sintética que no imita a nadie no aparece como caso obligatorio. Según YouTube, declarar "Sí" no limita alcance ni monetización. YouTube puede poner la etiqueta solo si detecta IA, y casi siempre se puede cambiar a "No". Conclusión: para esta serie "No" está permitido y "Sí" también; lo decide el dueño (Caps 1–7 y Eps 1–3 están en "Sí"). Detalle en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md), sección 3.
 - vidIQ (11 nov): el canal de IA de 169 mil suscriptores con 0–2 vistas en sus últimos videos ("sin cámara, sin equipo, solo prompts") es el ejemplo de lo que hay que evitar.

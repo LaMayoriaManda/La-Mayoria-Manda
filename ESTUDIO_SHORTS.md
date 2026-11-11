@@ -1,0 +1,121 @@
+# Estudio de Shorts: lo que enseña vidIQ, aplicado a La Mayoría Manda
+
+Hecho el 11 nov 2026 con Claude. Se leyeron las transcripciones completas de 18 videos del canal de vidIQ (2,46 M de suscriptores), casi todos de 2026, y se comprobaron en fuentes oficiales los datos que cambian decisiones (monetización 2027 y etiqueta de IA). Las cifras de canales ajenos son las que dice vidIQ, no comprobadas aquí. La receta del día a día sigue en [RECETA.md](RECETA.md); este archivo es la base teórica y la lista de pruebas.
+
+## 1. Dónde estamos (11 nov)
+- El canal en español está en la **"cárcel de 1.000"**: los Caps 2–6 hicieron entre 885 y 1.222 vistas cada uno. El inglés va por debajo (Ep 2: ~820).
+- Casi todo el tráfico viene del feed de Shorts (89–94 %). Ahí casi nadie ve miniatura ni título antes de decidir: **lo que decide es el primer segundo del video**.
+- Retención real (ver RECETA, "Retención real"): ~42 % desliza en el primer cuadro; fuga entre el s 4 y el 13 (cartel del voto + escena de trámite); fuga en el cierre ("suscríbete").
+- Según los datos de vidIQ (200.000 canales creados en 2025), un canal solo de Shorts necesita en la mediana **90 videos** para llegar a 1.000 suscriptores, y un Short necesita ~505 vistas para ganar 1 suscriptor (los videos largos convierten 4,7 veces mejor). Con ~1.000 vistas por capítulo eso son ~2 suscriptores por capítulo: hay que salir de la cárcel, no solo subir más.
+
+## 2. Lo que dice vidIQ, convertido en reglas para la serie
+
+### Gancho (0–3 s)
+- La decisión de deslizar se toma en ~1,5 s, y el 50–60 % de los abandonos pasa en los primeros 3 s. El primer cuadro tiene que mostrar el problema en movimiento, no un repaso.
+- Tres ganchos que funcionan: **choque visual**, **historia** ("el primer lote salió todo del pie izquierdo") y **anticipo** (mostrar un momento del final).
+- El resultado del voto no es un gancho: es contexto. Va como sello de ≤ 1,5 s encima de la acción (ya decidido para el Cap 8).
+
+### Medio
+- Un **cambio visual cada ~2 s** (corte, zoom, objeto que entra, número que salta). Hoy cambiamos de bloque cada ~3,7 s: dentro de cada bloque hace falta al menos un cambio más.
+- Si la gente se va a la mitad, falla el medio: escenas de trámite (pagar, comprar) se cuentan con el contador de dinero, en una línea.
+- **Convertir la información en una historia**: cada dato tiene un personaje que quiere algo y algo que se lo impide, y **la lección llega como giro final**, no como viñeta aparte. Para nosotros: el "Dato real" debería ser lo que resuelve el problema del capítulo (la economía de escala es por qué el pedido de 2.000 pares salva la fábrica), no un panel que interrumpe.
+
+### Final
+- "Los Shorts deberían simplemente terminar": nada de gracias, ni suscríbete, ni "mira el otro video". El Short tiene que funcionar solo, dejar una pregunta abierta y **aun así dar el remate**.
+- Para nosotros encaja perfecto: el capítulo termina en la pregunta del cruce. "Suscríbete" y "los primeros salen en…" pasan al comentario fijado.
+
+### Personalidad (lo que en un canal con cara hace la cara)
+Según vidIQ, la cara hace cuatro trabajos: confianza, personalidad, continuidad y la razón para volver. Un canal sin cara tiene que cubrirlos de otra forma:
+- **Un narrador con opinión** que el público pueda predecir ("el gorila" de Gorilla Bump habla en tercera persona y no suaviza nada). Hoy nuestro narrador es neutro: entusiasma, pero no opina. Prueba: que el narrador tenga una postura fija (por ejemplo, siempre desconfía de la opción más arriesgada, o se burla del peón cuando gasta de más).
+- **Un chiste o frase que vuelva** en cada capítulo ("running bit"). @historiasinteresantess repite "Todavía no me cobraste"; nosotros no tenemos uno. Candidatos: una frase fija antes del desastre, o el hermanito del canal en inglés que vuelve a aparecer.
+- **Algo en juego** antes de explicar nada: qué pierdes si sale mal.
+- **Estilo visual reconocible sin sonido**: un cuadro y ya sabes de quién es (Zack D. Films). El tablero, el peón y el HUD ya lo hacen: **no cambiar el estilo** entre capítulos.
+
+### Formato repetible, pero no de molde
+- Todos los canales chicos que pasan los 20 M de vistas que muestra vidIQ tienen **un solo formato que repiten** (broma al papá con un invento, "10 cosas raras de…", piscina sucia → limpia). No tratan cada Short como una idea nueva. Y advierten: a los 4 o 5 videos de un formato no es momento de rendirse.
+- La línea que no hay que cruzar (política de "contenido no auténtico"): plantilla con **poca variación** entre videos, hecha en masa. Lo que nos separa: historia, escenas y chistes nuevos en cada capítulo, comentarios reales y decisiones que de verdad toma el público.
+- Conclusión para la cárcel de 1.000: **mantener la serie** (el qué) y **cambiar la ejecución** (el cómo: gancho, medio, final, narrador). Es el ejemplo de vidIQ de la creadora que cambió el cómo y no el qué.
+
+### Voz
+- vidIQ insiste en que la mayoría de canales de IA usan "las mismas pocas voces de IA por defecto" y que el público las asocia con granjas de contenido. Mako es una voz de serie de Gemini: es un punto débil.
+- Lo que hacen los canales que ganan: **clonar su propia voz** (o pagar a un locutor). Clonar tu propia voz además está fuera de lo que hay que declarar como IA.
+- Opciones (decide el dueño): (a) seguir con Mako y darle una personalidad más marcada en el texto de estilo; (b) voz propia del dueño, clonada en Google Colab (la vía gratis anotada en RECETA, porque su computadora no tiene GPU), o grabada directamente.
+
+### Humanizar el canal
+- Un **tráiler del canal** (puede ser oculto): 20–40 s del dueño, con su cara o solo su voz, contando por qué existe La Mayoría Manda. Según vidIQ da confianza al público y a YouTube. No reemplaza que cada video aporte algo propio.
+- Responder comentarios y poner los nombres reales de los votantes ya es parte de esto.
+
+## 3. IA: qué vigila YouTube en 2026
+- YouTube dice que **no le importa con qué herramienta se hace** el video; mira la naturaleza y la intención. Lo que no paga: lo hecho en masa con poca variación, lo manipulador, y personajes de IA realistas dando consejos de finanzas, leyes o salud. Nosotros no tenemos un "experto" de IA y la descripción dice que es un juego: mantenerlo así.
+- Un sistema de Google detecta **grupos de canales conectados** que suben contenido sintético en masa (por patrones de subida e infraestructura compartida): ~50.000 grupos y 130.000 canales eliminados, con menos del 1 % revertido en apelación. Dos canales con historias distintas no son una granja, pero **no abrir más canales con el mismo motor** sin necesidad.
+- La detección se equivoca: Kurzgesagt (25 M de suscriptores, animación 100 % humana) fue tomado por IA de baja calidad y le "ahogaron" el alcance; YouTube lo confirmó y, según el canal, lo corrigió, porque tenían contacto directo. Un canal chico no tiene ese contacto. Si algún día nos pasa: el historial de este repositorio (cada escena programada a mano, cada voto contado) es la prueba de trabajo humano para apelar.
+- El canal de perros de IA que vidIQ hizo con un solo prompt: un par de miles de vistas en los primeros ~20 videos y después **cero**. Es el futuro de lo hecho sin esfuerzo.
+- vidIQ también menciona que YouTube bajó la prioridad del contenido 3D genérico. Nuestro 2D propio no está en ese grupo (ojo si una serie futura va en 3D, como el POV de @historiasinteresantess).
+
+### Etiqueta "contenido alterado o sintético" (Ayuda de YouTube, consultada el 11 nov)
+- Hay que declararlo cuando el contenido realista podría confundirse con algo real: una persona real que dice o hace algo que no hizo, eventos o lugares reales alterados, escenas realistas que no pasaron, o música de IA como protagonista.
+- **No** hace falta para contenido claramente irreal; la página pone de ejemplo una animación hecha o alterada con IA en un video totalmente animado. Tampoco para ayuda de producción (guion, ideas, subtítulos) ni para clonar tu propia voz. La narración con una voz sintética que no imita a nadie no aparece como caso obligatorio.
+- Declarar "Sí" **no limita el alcance ni la monetización**, según YouTube. O sea: cambiar a "No" está permitido para esta serie, pero según YouTube no daría más vistas; solo cambia que el público vea o no la etiqueta.
+- YouTube puede poner la etiqueta por su cuenta si detecta IA (metadatos C2PA, detección propia o videos hechos con sus herramientas); casi siempre se puede cambiar a "No". Sin comprobar: es posible que el audio de Gemini lleve marca de agua SynthID.
+- Lo que sí se sanciona es no declarar, una y otra vez, lo que había que declarar. Esta serie no entra ahí.
+
+## 4. Dinero: las reglas nuevas desde el 1 feb 2027 (blog oficial de YouTube, 10 ago 2026)
+- Entrar al Programa de Socios (para canales nuevos): **8.000 horas** de reproducción en 365 días **o 20 M de vistas de Shorts en 90 días** (hoy: 4.000 h o 10 M). vidIQ dice que siguen pidiendo 1.000 suscriptores; el resumen del blog no menciona suscriptores.
+- Cobrar anuncios en Shorts, aun estando dentro: **10 M de vistas de Shorts cada 90 días**. Debajo de eso solo se cobra por videos largos.
+- Fan Funding y compras no cambian. Habrá "incentivos por hitos" para canales bajo los 10 M (compras, marcas, tendencias): sin detalles aún.
+- El "bono de Shorts" que muestra vidIQ (ofrecido por invitación hasta el 15 nov) no nos aplica: es para canales ya monetizados y en EE. UU., Reino Unido, Alemania, Brasil, Japón y Corea.
+- Cuenta honesta: 20 M en 90 días son ~222.000 vistas de Shorts **por día**. Con ~1.000 por capítulo estamos lejísimos. Para esta serie el camino realista al dinero es (1) salir de la cárcel de vistas y (2) sumar **videos largos** que den horas y conviertan suscriptores.
+- **Puente de contenido** (vidIQ): los canales que crecen rápido hacen Shorts y largos **del mismo tema**; el Short funciona como tráiler del largo. Idea: cuando haya ~10 capítulos, un video largo "Tu camino al millón: la temporada completa" (todos los capítulos montados de corrido, con un cierre nuevo) con el mismo motor. Es contenido propio, así que no es contenido reutilizado. Las finanzas pagan más por anuncio que la mayoría de los nichos, lo que ayuda en los largos.
+- Las vistas que cuentan en los largos son las "comprometidas": desde el feed hacen falta ~10 s, desde la página del video cuenta de inmediato. En Shorts el dato equivalente es "se quedaron para mirar" en Studio.
+
+## 5. El nicho
+- vidIQ señala como nicho nuevo en crecimiento las **historias de dinero en segunda persona** ("tú…", con un muñequito): Ollie Finance, 5.000 suscriptores en 5 meses con 13 videos, y un canal ruso igual. Es exactamente nuestra forma de contar. Ellos lo hacen en largo, sin votos.
+- Comprobación de saturación (lo que vidIQ recomienda antes de cada idea; hecha a mano en YouTube el 11 nov porque los créditos de vidIQ están en 0 hasta el 2 dic):
+  - En inglés, "the comments decide" + "$1 million": solo canales diminutos. Hay un "$100 to $1,000,000 — You Make Every Move · Ep. 1" con 4 vistas, casi igual a nuestra premisa (¿imitador o casualidad? no lo sé). Nadie es dueño del formato.
+  - En español, "POV: Ganas 10 MILLONES y decides no decírselo a NADIE" (Detrás del Dinero) tiene 462 mil vistas en 2 meses: hay demanda de historias de dinero en POV en español.
+- **Autoridad prestada** (vidIQ): los canales nuevos crecen más rápido si se cuelgan de algo que el público ya conoce (equipos y jugadores reales, lugares famosos), sin inventar citas ni drama. Para nosotros: que el "Dato real" a veces cuente un caso real y conocido, con fuente (cómo empezó una marca famosa). Sin logos ni imágenes de personas reales.
+- Buscar nichos "doblando" un formato que ya funciona hacia un mercado vacío, y estudiar los videos que superan con creces al promedio de su canal ("outliers"), sin clonarlos.
+
+## 6. Paciencia y lectura de datos
+- ~60 % de las vistas de un video llegan en las primeras 48 h, pero los despegues de canales chicos muchas veces llegan después: en los datos de vidIQ, 40 % de los videos de 100 mil vistas necesitaron más de 30 días, y 2 de cada 3 despegues de canales chicos tardaron más de 30 días. No juzgar un capítulo antes de ~2 días ni al canal antes de un mes.
+- El 74 % de los canales que llegaron a 10.000 suscriptores tuvieron pausas de 2 semanas o más: mejor calidad que un calendario rígido.
+- El crecimiento no es lineal: vienen saltos.
+
+## 7. Miniaturas de Shorts
+- Desde julio de 2026 se pueden subir miniaturas propias a Shorts desde Studio en computadora (no desde el celular), y también a Shorts viejos. No hay pruebas A/B en Shorts.
+- Importan si el tráfico viene de búsqueda, estantes o sugeridos (a vidIQ, ~75 % de sus Shorts llegan por búsqueda). A nosotros el 89–94 % nos llega del feed: **la miniatura pesa poco**; mantenerla simple y no gastarle tiempo.
+
+## 8. Qué cambiar desde el Cap 8 / Ep 4 (en orden)
+1. Gancho: primer cuadro con el problema ya en marcha; probar el anticipo (un momento del final en el s 0) en uno de los dos canales y comparar "se quedaron para mirar" contra el 58 % del Cap 6.
+2. Resultado del voto: sello de ≤ 1,5 s encima de la acción.
+3. Un cambio visual cada ~2 s dentro de cada bloque.
+4. El "Dato real" como giro que resuelve el problema, no como panel.
+5. Narrador con una opinión fija y una frase que vuelva en cada capítulo (escoger una y mantenerla).
+6. Termina en la pregunta. Sin "suscríbete" en la voz. ~45–50 s.
+7. Probar un cruce de 2 opciones con algo en juego (de @historiasinteresantess) y comparar comentarios por vista.
+8. Decisiones del dueño: voz (Mako o la suya), tráiler del canal, etiqueta de IA ("Sí" o "No"), y el video largo de temporada.
+Medir cada cambio en Studio a las 48 h y a los 7 días contra los números del Cap 6 y el Ep 2.
+
+## 9. Notas por video (vidIQ, en el orden en que se estudiaron)
+1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
+2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
+3. **Estrategia de los $250K** (9z1ACpWW9do): doblar un nicho (formato viral en un mercado nuevo), estudiar outliers de canales grandes sin clonar, nichos difíciles de copiar duran más, costos bajos; los Shorts son volátiles; el 3D genérico perdió prioridad hacia noviembre.
+4. **3 reglas para un Short viral** (u5ZX-GhSots): decisión en 1,5 s; un cambio cada ~2 s; ganchos de choque, historia o anticipo; el Short se sostiene solo, deja una pregunta pero da el remate; sin llamado a la acción; provocar una emoción o responder una pregunta, porque la retención es la señal principal.
+5. **Las primeras 48 h** (wPdb5hn4mKE): ~60 % de las vistas llegan ahí.
+6. **8 malos hábitos** (UCrC5B3Soyc): gancho en vez de intro; no obsesionarse con Studio; los datos de los 30 días y las pausas de 2 semanas (sección 6); calidad antes que calendario.
+7. **YouTube eliminó 130.000 canales de IA… pero se equivocó** (0-HBPwb3eLo, 5 ago): el detector de grupos de canales, el caso Kurzgesagt y el canal de perros de IA (sección 3).
+8. **Cómo usar IA sin que te desmoneticen** (X8V1g4xbi5k, 1 ago, 46 s): a YouTube no le importa la herramienta; los personajes de IA en finanzas, leyes o salud no se incentivan.
+9. **Las nuevas reglas para canales sin rostro en 2026** (ye2T2FwubI4, 11 sept): las 5 reglas (narrador con opinión, información convertida en show, estilo visual reconocible, la escritura es la personalidad, sustancia en un formato único).
+10. **Los nichos sin rostro que empezaría hoy** (rStytOzzLwo, 9 nov): supervivencia en películas de terror, auge y caída de economías, POV de finanzas personales, autopsias históricas, "vivir en [país]" (ya saturado: ~80 canales con el mismo título en 90 días) y lore de sagas de libros; comprobar la saturación antes de empezar.
+11. **Canal sin rostro que YouTube no desmonetice** (d_csri5M9xw, 10 ago): voz propia o clonada, tráiler del canal, criterio (fuentes propias, un ángulo distinto, tomar partido) y la casilla vacía de la cuadrícula formato × tema.
+12. **El 44 % de las vistas ya no importan** (We8TVsjs2B8, 5 oct): vistas comprometidas en videos largos (~10 s desde el feed; inmediata desde la página del video); ~54 % de las vistas son comprometidas; los Shorts se miden distinto.
+13. **Monetización: se acaba el tiempo** (YsGz5Vx1vXE, 24 oct) y **Dinero gratis** (4AiM2nPdyQc, 23 oct): las reglas de febrero de 2027 y el bono de Shorts por invitación (sección 4).
+14. **Cómo llegar a 20 millones de vistas en Shorts** (M773IzklwzY, 20 ago): canales chicos que lo logran con un solo formato repetido; no rendirse a los 4–5 videos.
+15. **Miniaturas en Shorts** (mgqkfDBT7gU, 22 jul) y **la forma más rápida a 1.000 suscriptores** (A6nGdWlcdaE, 4 may): miniaturas (sección 7); 90 videos de mediana para un canal de Shorts, 46 para uno de largos y 108 para uno mixto sin puente; el puente de contenido.
+16. **Lo que saben los canales sin rostro que más crecen** (FltNsyPXNdo, 31 jul): cuatro palancas, que son nicho con buen pago por anuncio (finanzas arriba), un formato repetible, autoridad prestada y videos largos para horas de reproducción.
+
+## Fuentes
+- Videos de vidIQ: https://www.youtube.com/watch?v=fEeZhVkvywI · https://www.youtube.com/watch?v=7vkhoCM67PU · https://www.youtube.com/watch?v=9z1ACpWW9do · https://www.youtube.com/watch?v=u5ZX-GhSots · https://www.youtube.com/watch?v=wPdb5hn4mKE · https://www.youtube.com/watch?v=UCrC5B3Soyc · https://www.youtube.com/watch?v=0-HBPwb3eLo · https://www.youtube.com/watch?v=X8V1g4xbi5k · https://www.youtube.com/watch?v=ye2T2FwubI4 · https://www.youtube.com/watch?v=rStytOzzLwo · https://www.youtube.com/watch?v=d_csri5M9xw · https://www.youtube.com/watch?v=We8TVsjs2B8 · https://www.youtube.com/watch?v=YsGz5Vx1vXE · https://www.youtube.com/watch?v=4AiM2nPdyQc · https://www.youtube.com/watch?v=M773IzklwzY · https://www.youtube.com/watch?v=mgqkfDBT7gU · https://www.youtube.com/watch?v=A6nGdWlcdaE · https://www.youtube.com/watch?v=FltNsyPXNdo
+- YouTube, cambios al Programa de Socios 2027: https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/
+- Metricool sobre lo mismo: https://metricool.com/youtube-partner-program-2027-changes/
+- Ayuda de YouTube, contenido alterado o sintético: https://support.google.com/youtube/answer/14328491
