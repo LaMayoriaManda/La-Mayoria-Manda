@@ -1,6 +1,6 @@
 # La Mayoría Manda / Majority Rules — receta del proyecto
 
-Última actualización: 11 nov 2026 (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess; estudio de 18 videos de vidIQ en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md); corregida la nota de la etiqueta de IA). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
+Última actualización: 11 nov 2026 (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess; estudio de 18 videos de vidIQ y segunda ronda con YouTube, Paddy Galloway y Jenny Hoyos en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md); corregida la nota de la etiqueta de IA; motor con sello rápido del voto y golpe de zoom opcionales). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
@@ -47,6 +47,12 @@
 5. Todo lo demás con un comando, desde la raíz: `./motor/build.sh cap7`. Si el video pasa de ~55 s, acelerar la voz sin cambiar el tono: `echo 1.12 > en3/voice/tempo` (el Ep 2 va a 1.12).
    Alinea la voz palabra por palabra (pocketsphinx, sin internet), sincroniza animación y voz frase por frase, renderiza en paralelo, mezcla música + efectos + voz a −14 LUFS y saca `out/final.mp4` y `out/miniatura.jpg`.
 6. Revisar `out/align.txt` (cada frase con su tiempo) y cuadros del video final (`node ../motor/render.js stills 1.0 5.0 …`, tiempos de salida).
+   Desde el Cap 8 / Ep 4 (ver ESTUDIO_SHORTS.md, sección 9.6), en `ep.js`:
+   - Resultado del voto: `voteStamp(t, T_RES - .2, T_RES + 1.25, { title: '¡GANÓ LA D!', col: K.purple, score: '8 VOTOS A 1', handles: VOTES.map(v => v[0]) })` en vez de `voteResult(...)`: sello de ~1,4 s encima de la acción, con los usuarios en una tira.
+   - `punch: .03` dentro de `EP`: golpe de zoom de 3 % al empezar cada frase (no mueve HUD ni subtítulos). Sin `punch`, el video sale idéntico a antes (comprobado con el Cap 7).
+   - Textos del HUD para quien llega nuevo: `goal: 'DE $100 A $1M'` y `vote: 'LOS COMENTARIOS DECIDEN'` (en inglés: 'FROM $100 TO $1M' / 'THE COMMENTS DECIDE').
+   - Cierre: quitar de `BLOCKS` la frase de "suscríbete" y pasar `tFirst` y `tSub` muy grandes (p. ej. 999) en `EP.end`, para que quede solo "Comenta tu letra".
+   - Guion: ≈105 palabras en español / ≈120 en inglés y `voice/tempo` en 1.00–1.05.
 7. Escribir el paquete de subida (`SUBIDA.md` / `UPLOAD.md`, como en cap6 y en2).
 
 Los caps 1–5 y el Ep 1 usan el método anterior (cada carpeta con su copia del motor, voice/build.py y build_warp.py a mano).

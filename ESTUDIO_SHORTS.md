@@ -1,6 +1,6 @@
 # Estudio de Shorts: lo que enseña vidIQ, aplicado a La Mayoría Manda
 
-Hecho el 11 nov 2026 con Claude. Se leyeron las transcripciones completas de 18 videos del canal de vidIQ (2,46 M de suscriptores), casi todos de 2026, y se comprobaron en fuentes oficiales los datos que cambian decisiones (monetización 2027 y etiqueta de IA). Las cifras de canales ajenos son las que dice vidIQ, no comprobadas aquí. La receta del día a día sigue en [RECETA.md](RECETA.md); este archivo es la base teórica y la lista de pruebas.
+Hecho el 11 nov 2026 con Claude. Se leyeron las transcripciones completas de 18 videos del canal de vidIQ (2,46 M de suscriptores), casi todos de 2026, y se comprobaron en fuentes oficiales los datos que cambian decisiones (monetización 2027 y etiqueta de IA). En una segunda ronda (sección 9) se sumaron YouTube mismo, Paddy Galloway, Jenny Hoyos (charla TED y entrevista) y las reglas de Instagram y TikTok. Las cifras de canales ajenos son las que dicen esas fuentes, no comprobadas aquí. La receta del día a día sigue en [RECETA.md](RECETA.md); este archivo es la base teórica y la lista de pruebas.
 
 ## 1. Dónde estamos (11 nov)
 - El canal en español está en la **"cárcel de 1.000"**: los Caps 2–6 hicieron entre 885 y 1.222 vistas cada uno. El inglés va por debajo (Ep 2: ~820).
@@ -95,8 +95,67 @@ Según vidIQ, la cara hace cuatro trabajos: confianza, personalidad, continuidad
 7. Probar un cruce de 2 opciones con algo en juego (de @historiasinteresantess) y comparar comentarios por vista.
 8. Decisiones del dueño: voz (Mako o la suya), tráiler del canal, etiqueta de IA ("Sí" o "No"), y el video largo de temporada.
 Medir cada cambio en Studio a las 48 h y a los 7 días contra los números del Cap 6 y el Ep 2.
+(La lista completa y actualizada, con lo de la segunda ronda, está en la sección 9.6.)
 
-## 9. Notas por video (vidIQ, en el orden en que se estudiaron)
+## 9. Segunda ronda (11 nov, tarde): YouTube oficial, Paddy Galloway, Jenny Hoyos y otras plataformas
+Fuentes de fuera de vidIQ, elegidas por confiables: lo que dice YouTube mismo, y los dos estrategas de Shorts con más resultados comprobados. Nadie puede garantizar millones de vistas: esto sube las probabilidades, y lo que decide es medir y corregir.
+
+### 9.1 Lo que dice YouTube
+- **Todd Sherman, jefe de producto de Shorts** (Creator Insider, 23 ago 2023; es viejo, pero sigue siendo lo más directo que ha dicho YouTube): "el público es el algoritmo". Cada Short se le muestra a un grupo que podría disfrutarlo y el alcance crece o se apaga según cómo respondan. La duración es la que la historia necesite. No hay hora mágica de publicar ni un número de subidas que "desbloquee" algo. Los hashtags no son obligatorios. **Borrar y volver a subir un Short puede verse como spam.** La mayoría de las miniaturas nunca se ven porque la gente está en el feed. Si un Short no sale bien, aprender y seguir.
+  → Nunca borrar ni resubir un capítulo porque le fue mal (el Cap 6 se rehízo por un defecto de voz, que es otra cosa; no convertirlo en costumbre).
+- **Contenido original** (publicación de YouTube en su comunidad de Ayuda, 1 oct 2026): Shorts prioriza todavía más lo original y le baja el alcance a lo resubido de otros.
+- En Studio, "cuántos eligieron verlo" es el porcentaje de veces que la gente vio el Short en vez de deslizar (es lo que en español aparece como "se quedaron para mirar").
+- **Series de Shorts** (Made on YouTube, 23 sept 2026): temporadas y episodios al estilo de la tele, con miniaturas propias, en web, celular y TV. Se está activando solo para canales del Programa de Socios, así que todavía no la tenemos. "Tu camino al millón" es justo para lo que se hizo: usarla en cuanto se pueda.
+
+### 9.2 Paddy Galloway (estratega de YouTube; estudio de 3.300 M de vistas: 5.400 Shorts de 33 canales, abril 2023)
+- Con menos de 60 % de "vistos frente a deslizados" casi ningún Short funciona; los mejores están entre 70 y 90 %. **Nosotros: 58,3 % (Cap 6) y 57,6 % (Ep 2), justo debajo de la línea.** Meta concreta: 70 % o más.
+- En promedio los Shorts más largos rindieron más: los que sostenían más de 50 s de duración media promediaron 4,1 M de vistas. Hubo éxitos de todas las duraciones: la meta no es ser corto, es **sostener a la gente el mayor tiempo posible**.
+- No encontró una relación fuerte entre likes, comentarios o compartidos y el rendimiento (2023). Lo que manda es la retención.
+- "Trata tu intro como una miniatura": el primer segundo tiene que valer como portada.
+- En una charla reciente sobre cómo ganar en 2026 (leída en un resumen, no en el video completo): cada idea tiene que poder "empaquetarse" en una frase; mezclar formatos probados con ideas nuevas (~1 idea nueva cada 3 videos); que cada video se parezca al menos en un 80 % a lo que ya le gusta al público; la satisfacción importa más que el tiempo bruto; el público de Shorts y el de largos son distintos.
+- Su análisis de la serie "del centavo" de Ryan Trahan (cruzar EE. UU. con un centavo; ~2 M de suscriptores en un mes), la más parecida a la nuestra: subida diaria a la misma hora con la misma música y el mismo cierre; cada episodio arranca con una mini-intro para quien llega nuevo (saludo, **una línea que explica el reto**, cómo va, primer objetivo); el contexto llega en gotas entre la acción; marcas de progreso ("día 6, $6,32, 10 % del camino"); anticipa el siguiente episodio; el público participa (donaciones) y eso arrastró a otros creadores.
+
+### 9.3 Jenny Hoyos (~10 M de vistas por Short; empezó haciendo finanzas para chicos, que es justo el nicho del canal en inglés)
+- **Su estructura** (charla TED): una pregunta potente al inicio, que obliga a quedarse por la respuesta → un viaje con progreso visible hacia la respuesta → un conflicto antes de llegar (usa a su mamá como "trama B") → tensión: que la respuesta parezca incierta → un final rápido y que satisfaga.
+- **Gancho**: 3 s como máximo, que se entienda sin sonido, centrado, no más de 3 objetos en cuadro, con calidad de miniatura. Lo más subestimado es el **anticipo**: mostrar al inicio algo del final sin revelarlo (abre con la reacción de su abuela a un regalo de $5 y el regalo no se ve hasta el final).
+- **"Pero… así que…"**: conflicto, solución, conflicto nuevo. Cada "pero" frena el dedo.
+- **Doble narrativa**: la voz cuenta una historia y la imagen otra (el contexto se muestra, no se dice).
+- **Ritmo**: gancho rápido, medio a ritmo medio con un pico (un chiste) en el centro, final rápido. La gente recuerda el mejor momento y el final.
+- **"No hables rápido: di menos palabras."** Después de un tramo denso, dejar respirar.
+  → Nuestro caso: el Cap 7 tiene 123 palabras y el Ep 3 155, y la voz va acelerada a 1.12. Para el Cap 8 / Ep 4: recortar palabras (≈105 en español, ≈120 en inglés para ~45 s) y dejar el tempo en 1.00–1.05.
+- **Datos**: mirar la gráfica de retención, no el porcentaje; ver qué videos viejos siguen sumando en las últimas 48 h y repetir eso; sus mejores Shorts duran 34 s.
+- **"Cubetas"**: 2–4 formatos repetibles con títulos parecidos; así YouTube sabe qué mostrarle después a quien vio uno. Nuestro sufijo fijo "Tu camino al millón · Cap. N" va en esa línea.
+- **De Shorts a largos**: un video largo hecho de "bits" del mismo formato (20 Shorts → un largo de 8 min) y enlazarlo como video relacionado. Respalda la idea de "la temporada completa".
+- El dinero grande de los Shorts está en patrocinios y productos, no en los anuncios.
+
+### 9.4 Las otras plataformas (vitrina)
+- **Instagram** (Adam Mosseri, jefe de Instagram, enero 2025): las tres señales que más pesan en Reels son tiempo de reproducción, likes por alcance y **envíos por alcance** (cuántos se lo mandan a alguien). Los "Reels de prueba" (se muestran primero a quien no te sigue) están para cuentas públicas con 1.000+ seguidores. Desde abril 2026 las reglas de originalidad también cubren fotos y carruseles. Subir el archivo original, sin el logo de otra app.
+- **TikTok** (según sus explicaciones públicas): pesan ver hasta el final, repetir, likes, comentarios, compartidos, seguir y "no me interesa", más el texto, sonidos y hashtags del video. Tiene etiquetas de IA y lee metadatos C2PA: revisar su regla de etiqueta antes de subir.
+- @historiasinteresantess explotó en Instagram, no en YouTube, y su video tiene 27,9 mil compartidos: el "envío" es lo que lo movió. Para nosotros: un momento muy chistoso o muy "¿y tú qué harías?" se manda a un amigo; el resumen de números, no.
+
+### 9.5 Lo que cambia en el plan
+- Meta medible: **"se quedaron para mirar" ≥ 70 %** (hoy ~58 %).
+- **Una línea para quien llega nuevo** (lección de Ryan Trahan), sin gastar voz: que la pantalla diga siempre de qué va ("DE $100 A $1M · LOS COMENTARIOS DECIDEN").
+- **Trama B**: un personaje que vuelva en cada capítulo y meta conflicto (en inglés, el hermanito que se comió los caramelos en el Ep 2 ya existe).
+- **Menos palabras y voz sin acelerar.**
+- **El mismo cierre de sonido** en todos los capítulos como firma, y publicar siempre a la misma hora (ya lo hacemos: 4 p. m.).
+- Nunca borrar y resubir por bajo rendimiento.
+- Series de Shorts en cuanto el canal esté en el Programa de Socios.
+
+### 9.6 Lista completa para el Cap 8 / Ep 4 (reemplaza la sección 8)
+1. Primer cuadro: el problema ya en marcha y un anticipo del final, como en el Cap 7 ("…y todos salen del pie izquierdo"), centrado y con máximo 3 cosas en pantalla.
+2. Resultado del voto: sello de ≤ 1,5 s encima de la acción (`voteStamp` en el motor), con los usuarios en una tira pequeña.
+3. Una línea fija para quien llega nuevo (textos del HUD).
+4. Un cambio visual cada ~2 s: el motor ya puede dar un pequeño "golpe de zoom" al empezar cada frase (`EP.punch`).
+5. Estructura de Jenny Hoyos: pregunta → progreso visible → conflicto (con trama B) → tensión → giro que resuelve, y el "Dato real" es ese giro.
+6. Menos palabras (≈105 / ≈120) y tempo 1.00–1.05.
+7. Un chiste fuerte en la mitad (el pico) y un final rápido.
+8. Terminar en la pregunta: letras en pantalla y "Comenta tu letra". Sin "suscríbete" ni "los primeros salen…" en la voz (van en el comentario fijado).
+9. Probar un cruce de 2 opciones con algo en juego en uno de los dos canales.
+10. Medir a las 48 h y a los 7 días: "se quedaron para mirar" (meta ≥ 70 %), duración media y la forma de la curva contra el Cap 6 y el Ep 2.
+11. Decisiones del dueño: voz, tráiler, etiqueta de IA, video largo de temporada y subir también a Instagram y TikTok.
+
+## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
 3. **Estrategia de los $250K** (9z1ACpWW9do): doblar un nicho (formato viral en un mercado nuevo), estudiar outliers de canales grandes sin clonar, nichos difíciles de copiar duran más, costos bajos; los Shorts son volátiles; el 3D genérico perdió prioridad hacia noviembre.
@@ -119,3 +178,13 @@ Medir cada cambio en Studio a las 48 h y a los 7 días contra los números del C
 - YouTube, cambios al Programa de Socios 2027: https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/
 - Metricool sobre lo mismo: https://metricool.com/youtube-partner-program-2027-changes/
 - Ayuda de YouTube, contenido alterado o sintético: https://support.google.com/youtube/answer/14328491
+- Segunda ronda:
+  - Todd Sherman en Creator Insider (citas recopiladas por OutlierKit): https://outlierkit.com/resources/youtube-shorts-algorithm/ · video: https://www.youtube.com/watch?v=n3jsYK_-aRU
+  - YouTube, contenido original en Shorts (1 oct 2026): https://support.google.com/youtube/blog/470890423/prioritizing-original-content-on-shorts
+  - Series de Shorts (TechCrunch, 23 sept 2026): https://techcrunch.com/2026/09/23/youtubes-new-short-series-feature-brings-episodic-viewing-to-shorts/
+  - Paddy Galloway, estudio de 3.300 M de vistas en Shorts: https://threadreaderapp.com/thread/1646898356419981315.html
+  - Paddy Galloway, "The NEW Rules of YouTube" (resumen): https://videohighlight.com/v/dAR3d6xnG0o
+  - Paddy Galloway sobre la serie del centavo de Ryan Trahan (transcripción): https://sozai.app/transcript/ryan-trahan-001-series-broke-youtube/
+  - Jenny Hoyos, charla TED: https://www.youtube.com/watch?v=ZmNpeXTj2c4 · entrevista con vidIQ: https://www.youtube.com/watch?v=5Dy1UDCvmkw
+  - Instagram Reels (señales de Mosseri, recopiladas por SocialPilot): https://www.socialpilot.co/blog/instagram-reels-algorithm
+  - TikTok (resumen de sus explicaciones, Darkroom): https://www.darkroomagency.com/observatory/tiktok-algorithm-guide-2026-everything-we-know-about-how-videos-are-ranked

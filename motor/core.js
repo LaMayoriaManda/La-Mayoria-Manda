@@ -260,6 +260,33 @@ function voteResult(t, t0, t1, o) {
     commentCard(x, y + 5 * Math.sin(t * 3 + i), pop(t, t0 + .5 + i * .13, .28) * out, col, h, tx, (i % 2 ? .015 : -.015), two ? 420 : 560);
   });
 }
+// Desde el Cap 8 / Ep 4: resultado del voto como SELLO rápido (≤ 1,5 s) encima de la acción, sin oscurecer ni frenar la escena.
+// o = { title, col, score, handles: ['@a', '@b', …] }  (los usuarios van en una tira pequeña; el resto, en el comentario fijado)
+function voteStamp(t, t0, t1, o) {
+  if (t < t0 || t > t1) return;
+  const out = 1 - seg(t, t1 - .25, t1), so = .85 + .15 * out;   // al salir se desvanece (no se encoge hasta desaparecer)
+  ctx.globalAlpha = out;
+  stamp(540, 560, pop(t, t0, .22) * so * (1 + .025 * Math.sin(t * 10)), o.title, o.col || K.purple, -.09, 78);
+  if (o.score) pill(540, 662, pop(t, t0 + .12, .22) * so, o.score, K.gold, K.ink, 28, .015);
+  ctx.globalAlpha = 1;
+  if (o.handles && o.handles.length) {
+    const line = o.handles.join('  ·  '), sz = fitSize(line, 26, 860);
+    ctx.globalAlpha = clamp(eOut(seg(t, t0 + .2, t0 + .4)) * out);
+    const w = tw(line, sz) + 50; rr(540 - w / 2, 722, w, 50, 25); ctx.fillStyle = 'rgba(15,20,35,.72)'; ctx.fill();
+    txt(line, 540, 748, sz, '#fff');
+    ctx.globalAlpha = 1;
+  }
+}
+// Golpe de zoom al empezar cada frase (un cambio visual cada ~1,5–2 s). Solo si el episodio pone EP.punch (p. ej. .03).
+// No mueve el HUD ni los subtítulos.
+let PUNCH_T = null;
+function punchAt(t) {
+  const a = EP.punch; if (!a) return 1;
+  if (!PUNCH_T) PUNCH_T = BLOCKS.flatMap(b => b.c.map(c => c[0])).sort((x, y) => x - y);
+  let last = -1e9; for (const p of PUNCH_T) { if (p <= t) last = p; else break; }
+  const u = t - last; if (u < 0 || u > .75) return 1;
+  return 1 + a * (u < .12 ? eOut(u / .12) : 1 - eInOut((u - .12) / .63));
+}
 function periodEnd(t, t0, t1, big, sub, seed = 6) {
   if (t < t0 || t > t1) return;
   const o = 1 - seg(t, t1 - .3, t1);
@@ -316,6 +343,7 @@ function drawScene(dv, t) { SCENES[dv.d.f](dv.lt, t); }
 function draw(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
   const dv = diveAt(t), k = dv ? dv.k : 0; DIVE_K = k;
+  const pz = punchAt(t); ctx.save(); if (pz !== 1) { ctx.translate(540, 900); ctx.scale(pz, pz); ctx.translate(-540, -900); }
   if (k < .999) {
     ctx.fillStyle = '#86d16f'; ctx.fillRect(0, 0, W, H);
     let [cx, cy, z] = camAt(t), iris = null;
@@ -331,6 +359,7 @@ function draw(t) {
       }
     }
   } else drawScene(dv, t);
+  ctx.restore();
   hud(t); deltaFloat(t);
   if (CAPS_OUT && CUR_T !== null) captionsOut(CUR_T); else captionsStory(t);
 }
