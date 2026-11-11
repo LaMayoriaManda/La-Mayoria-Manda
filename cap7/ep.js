@@ -345,15 +345,15 @@ function overlays(t) {
 function drawThumb() {
   const t = 20.0;
   ctx.drawImage(BG.factB, 0, 0); dim(.1);
-  const r = rng(31); for (let i = 0; i < 30; i++) shoeTop(60 + r() * 960, 1050 + r() * 650, .8, [K.orange, K.pink, K.blue, K.green, K.purple][i % 5], true, r() * .9 - .45);
+  const r = rng(31); for (let i = 0; i < 26; i++) shoeTop(60 + r() * 960, 1060 + r() * 460, .8, [K.orange, K.pink, K.blue, K.green, K.purple][i % 5], true, r() * .9 - .45);
   shoeTop(330, 1180, 1.6, K.orange, true, -.1, { tag: 'IZQ' }); shoeTop(750, 1180, 1.6, K.orange, true, .1, { tag: 'IZQ' });
-  pawnChar(540, 1800, 1.35, { pose: 'sad', face: 'wow', sweat: true, t, shadow: false });
+  pawnChar(190, 1860, 1.35, { pose: 'sad', face: 'wow', sweat: true, t, shadow: false });
   const g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, 'rgba(10,14,30,.9)'); g.addColorStop(1, 'rgba(10,14,30,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 900);
   pill(540, 150, 1, 'TU CAMINO AL MILLÓN · CAP. 7', '#fff', K.ink, 34);
   bigNum(540, 320, 1, 'MI FÁBRICA HIZO', '#fff', 104);
-  bigNum(540, 480, 1, '500 ZAPATOS…', K.gold, 130);
+  bigNum(540, 480, 1, '500 ZAPATOS…', K.gold, 118);
   stamp(540, 680, 1.15, '¡TODOS IZQUIERDOS!', K.red, -.05, 64);
-  withT(540, 1560, 1, () => { rr(-380, -70, 760, 140, 70); fillStroke('#1d2b3a', 9, K.gold); txt('$45.000', -200, 4, 70, '#fff'); txt('→', -10, 0, 74, K.gold); txt('$75.000', 205, 4, 80, K.green, 'center', { stroke: 12, strokeColor: K.ink }); });
+  withT(600, 1690, 1, () => { rr(-380, -70, 760, 140, 70); fillStroke('#1d2b3a', 9, K.gold); txt('$45.000', -200, 4, 70, '#fff'); txt('→', -10, 0, 74, K.gold); txt('$75.000', 205, 4, 80, K.green, 'center', { stroke: 12, strokeColor: K.ink }); });
   vignette(.3);
 }
 
