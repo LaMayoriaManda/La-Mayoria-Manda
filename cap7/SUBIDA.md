@@ -1,5 +1,6 @@
 # Cap. 7 — paquete de subida (La Mayoría Manda)
 
+Publicado: https://youtube.com/shorts/j7JK2UHwU_4 (11 nov, ~4:25 p. m. Caracas; archivo liviano `out/subir.mp4`)
 Archivo: `cap7/out/final.mp4` (1080×1920, −14 LUFS) · miniatura: `cap7/out/miniatura.jpg` · estado: falta la voz (Mako) → `./motor/build.sh cap7`
 Cuándo: miércoles 11 nov, 4:00 p. m. (Caracas). Metricool marca las 4 p. m. como la mejor hora entre semana y el miércoles es el pico.
 Video relacionado: Cap. 6 (https://youtube.com/shorts/ycgYJr2ZO30).
