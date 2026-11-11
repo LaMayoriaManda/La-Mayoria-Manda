@@ -143,7 +143,7 @@ Fuentes de fuera de vidIQ, elegidas por confiables: lo que dice YouTube mismo, y
 - Series de Shorts en cuanto el canal esté en el Programa de Socios.
 
 ### 9.6 Lista completa para el Cap 8 / Ep 4 (reemplaza la sección 8)
-1. Primer cuadro: el problema ya en marcha y un anticipo del final, como en el Cap 7 ("…y todos salen del pie izquierdo"), centrado y con máximo 3 cosas en pantalla.
+1. Primer cuadro: el problema ya en marcha y un anticipo del final, como en el Cap 7 ("…y todos salen del pie izquierdo"), centrado y con máximo 3 cosas en pantalla. Escribir 5–10 ganchos y elegir el de más nota en la rúbrica (9.9).
 2. Resultado del voto: sello de ≤ 1,5 s encima de la acción (`voteStamp` en el motor), con los usuarios en una tira pequeña.
 3. Una línea fija para quien llega nuevo (textos del HUD).
 4. Un cambio visual cada ~2 s: el motor ya puede dar un pequeño "golpe de zoom" al empezar cada frase (`EP.punch`).
@@ -171,6 +171,27 @@ Fuentes de fuera de vidIQ, elegidas por confiables: lo que dice YouTube mismo, y
 - Lo que sigue necesitando el Chrome del dueño abierto: contar votos (los comentarios solo se leen en la página), subir a Studio y fijar comentarios.
 - **Skills propias** (propuestas el 11 nov para guardarlas en claude.ai): `la-mayoria-manda-capitulo` (hacer un capítulo de punta a punta) y `la-mayoria-manda-votos-y-subida` (contar votos y subir). Así cada sesión arranca con el método completo.
 - **Plugins gratis del directorio de claude.ai que valen la pena** (revisados el 11 nov; los instala el dueño): "Social Media Skills" (comunidad; 106 skills de solo instrucciones, entre ellas youtube-shorts, hook-writer, interactive-content, viral-reverse-engineering y experimentation-and-ab-testing), "Marketing" (de Anthropic) y "YouTube Transcriber" (transcribe videos sin clave). Sin comprobar el precio: "TubeAlfred YouTube" (leería comentarios sin Chrome). No recomendados por ahora: programadores que suben a YouTube por su cuenta (Posty, Postiz, upload-post), porque le dan a un tercero acceso al canal.
+
+### 9.9 Rúbrica de ganchos (la "máquina de ganchos", hecha gratis con lo estudiado)
+Idea de Kallaway (creador con ~1 M de seguidores que enseña ganchos; video patrocinado por Anthropic): sacar reglas de los ganchos que funcionan, ponerles nota y calificar cada gancho nuevo antes de hacerlo. Su fórmula: **contexto que engancha** (tema claro, un dolor o un beneficio) → **una palabra que frena el dedo** ("pero") → **giro contrario**; texto en pantalla de 3–5 palabras que diga lo mismo que la voz; movimiento justo (ni quieto ni caótico); frases cortas al inicio; valor antes de ~4 s.
+Juntándola con Jenny Hoyos, Paddy Galloway y vidIQ, cada gancho se califica de 0 a 2 en 8 puntos (máximo 16):
+1. La primera frase es el problema o lo que está en juego (no el resultado del voto ni la explicación de la serie).
+2. Habla de "tú" y nombra algo concreto (un número, un objeto).
+3. Hay un contraste o "pero" antes de los 3 s.
+4. Anticipa el final sin revelarlo.
+5. Texto en pantalla de 3–5 palabras que dice lo mismo que la voz (se entiende sin sonido).
+6. Primer cuadro limpio: centrado, máximo 3 cosas, movimiento justo.
+7. Frases cortas al principio.
+8. Algo pasa antes de los 4 s.
+**Con nuestros propios datos** (`datos/capitulos.csv`; notas puestas por Claude): Ep 1 (explica la serie) 4 puntos → 36,4 % se quedó; Cap 4 (resultado del voto) 4 → 41,9 %; Cap 5 (resultado del voto) 6 → 50,2 %; Ep 2 (lo que está en juego) 10 → 57,6 %; Cap 6 (problema + texto sin sonido) 12 → 58,3 %. La nota y la retención van juntas (correlación 0,93), pero son solo 5 videos y cambiaron otras cosas a la vez: es una pista, no una prueba.
+**Predicción para comprobar**: Cap 7 (14 puntos) y Ep 3 (12) deberían quedar en ~58 % o más. Se mide el 13 nov (48 h) y el 18 nov (7 días).
+Desde el Cap 8: escribir 5–10 ganchos por capítulo, calificarlos con esta rúbrica y usar el de más nota.
+
+### 9.10 El bucle de datos (lo que hace que cada capítulo salga mejor)
+Lo usan los creadores que trabajan con Claude (Sabrina Ramonov, Kallaway): después de cada publicación se miden los datos y se actualizan las reglas, no solo se anotan.
+- `datos/capitulos.csv`: una fila por capítulo con el gancho, su tipo, su nota, vistas, "se quedaron para mirar", duración media y comentarios, a las 48 h y a los 7 días.
+- Cuando un dato contradiga una regla de este estudio o de RECETA, se cambia la regla y se anota por qué. Las skills `la-mayoria-manda-capitulo` y `la-mayoria-manda-votos-y-subida` leen estos archivos, así que cada sesión nueva arranca con lo último aprendido.
+- Fuentes para seguir aprendiendo sin pagar: vidIQ (150 créditos al mes; buscar outliers del nicho y ver sus ganchos), los canales de Jenny Hoyos, Paddy Galloway y Kallaway, y la gráfica de retención de cada capítulo en Studio.
 
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
