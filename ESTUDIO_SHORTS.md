@@ -155,6 +155,21 @@ Fuentes de fuera de vidIQ, elegidas por confiables: lo que dice YouTube mismo, y
 10. Medir a las 48 h y a los 7 días: "se quedaron para mirar" (meta ≥ 70 %), duración media y la forma de la curva contra el Cap 6 y el Ep 2.
 11. Decidido el 11 nov: voz Mako (sin la del dueño y sin tráiler con su voz); etiqueta de IA en "Sí", como está; el video largo de temporada y subir a Instagram y TikTok, no por ahora (quizá en otra serie).
 
+### 9.7 Riesgo que no hay que dejar pasar: "hecho para niños" (Ayuda de YouTube, consultada el 11 nov)
+- Si un video queda como "hecho para niños", YouTube le **apaga los comentarios** (y la campanita, las pantallas finales, guardar en listas, etc.). Sin comentarios no hay voto: la serie se rompe.
+- YouTube **puede cambiar el ajuste por su cuenta** "en casos de error o abuso", y cada video se puede apelar una sola vez.
+- Factores que mira (ninguno decide solo): tema, si el público buscado o real son niños (< 13 años en EE. UU.), actores niños, personajes animados o juguetes que atraen a niños, lenguaje para niños, actividades infantiles (juegos simples, canciones, educación temprana).
+- Lo que **no** es para niños aunque sea animado: "animación que atrae a todos", contenido para adolescentes o público general.
+- Para nosotros: el canal en español (fábricas, tiendas) está lejos. El inglés tiene más factores (caramelos, la máquina en la escuela, un hermanito): mantenerlo claramente para adolescentes y público general (secundaria o universidad, dinero y negocios, sin lenguaje infantil). Al contar votos, comprobar que cada video siga con comentarios.
+
+### 9.8 Herramientas que amplían lo que Claude puede hacer en este proyecto (revisadas el 11 nov)
+- **Voz sin Chrome (Speko)**: el conector Speko llama al mismo modelo de AI Studio con la voz Mako. Probado con el Cap 7 completo: alinea perfecto. Ahorra el paso más frágil (AI Studio + portapapeles + subida a GitHub) y no depende de que la computadora esté prendida. Cuesta ~$0,012 por capítulo. Ver motor/VOZ.md.
+- **Metricool** (solo el canal en español): vistas, minutos vistos, duración media, likes, comentarios y compartidos por video, fuentes de tráfico, edad, género y país, y competidores. Sirve para el informe de cada capítulo sin capturas de Studio. La curva de retención segundo a segundo y "se quedaron para mirar" siguen saliendo solo de Studio.
+- **vidIQ (conector)**: créditos en 0 hasta el 2 dic; luego sirve para buscar outliers y comprobar la saturación de cada idea antes de hacerla.
+- **Supermetrics**: tiene YouTube, pero no está conectado (pediría iniciar sesión); no hace falta mientras Metricool alcance.
+- **Recordatorios programados**: Claude puede dejarse un aviso para volver a esta conversación (por ejemplo, a contar votos) sin que nadie lo pida de nuevo.
+- Lo que sigue necesitando el Chrome del dueño abierto: contar votos (los comentarios solo se leen en la página), subir a Studio y fijar comentarios.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.

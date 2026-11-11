@@ -3,7 +3,7 @@
 # Requisitos: la carpeta del capítulo con ep.js + index.html, y la voz en <cap>/voice/mako_raw.wav.
 # TEMPO=1.1 ./motor/build.sh en2  → acelera la voz un 10 % sin cambiar el tono (para que el video no pase de ~55 s).
 #   Para que quede fijo en ese capítulo:  echo 1.12 > en2/voice/tempo
-# Voz: ver motor/VOZ.md (guion con motor/guion.py → AI Studio → GitHub).
+# Voz: ver motor/VOZ.md (guion con motor/guion.py → Speko o, de respaldo, AI Studio → voice/mako_raw.wav).
 # Pasos: guion → alinear voz (palabra por palabra) → sincronizar → render en paralelo → audio → video final + miniatura.
 set -euo pipefail
 cd "$(dirname "$0")/../$1"

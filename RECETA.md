@@ -31,7 +31,7 @@
 - Sonido: −14 LUFS y pico real por debajo de −1 dB en el video final (lo hace solo `motor/audio.py`).
 
 ## Voz (Google AI Studio → Generate speech)
-- Modelo gemini-3.8-flash-tts, voz **Mako**. Paso a paso y el traspaso automático al repositorio: **[motor/VOZ.md](motor/VOZ.md)**.
+- Modelo gemini-3.8-flash-tts, voz **Mako**. Paso a paso: **[motor/VOZ.md](motor/VOZ.md)**. Desde el 11 nov, Claude la genera directo con el conector Speko (mismo modelo y voz, ~$0,012 por capítulo, sin abrir Chrome); AI Studio queda de respaldo.
 - Estilo ES: "Energetic, charismatic narrator of a viral YouTube Shorts story series, neutral Latin American Spanish accent. Brisk but clear pace like a storyteller hooking the viewer. Build suspense before every number, take short dramatic pauses at each ellipsis, sound excited on wins, playful on funny moments and a bit deflated on setbacks. End questions with real curiosity."
 - Estilo EN: "Energetic, charismatic male narrator of a viral YouTube Shorts story series, natural American English, low and grounded voice. Fast, fluent, connected delivery: say each sentence in one smooth breath and never pause in the middle of a phrase. Natural rising and falling intonation like a real YouTuber talking, not robotic. Sound excited on big moments, playful and a little cheeky on the funny lines, real curiosity on questions."
 - En inglés: nada de "..." a mitad de frase (corta frases que van juntas). Usar comas.
@@ -58,7 +58,7 @@
 Los caps 1–5 y el Ep 1 usan el método anterior (cada carpeta con su copia del motor, voice/build.py y build_warp.py a mano).
 
 ## Al subir a YouTube
-Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima del título), "No es para niños", etiquetas, idioma y categoría (Entretenimiento). La pregunta de contenido alterado o sintético la responde el dueño del canal (hasta ahora "Sí"; "No" también está permitido para esta serie animada: ver "Normas de YouTube a vigilar"). Después de publicar, comprobar en la página del video que los hashtags sean enlaces. Fijar un comentario "Comenta tu letra…". Responder comentarios.
+Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima del título), "No es para niños" (**importante**: si YouTube pasa un video a "hecho para niños" se apagan los comentarios, y sin comentarios no hay voto; YouTube puede cambiarlo solo "por error o abuso" y solo se apela una vez por video. Mantener la serie para público general/adolescentes: nada de lenguaje infantil, juguetes, canciones infantiles ni escenas de primaria; en inglés, si hay escuela, que sea secundaria. Al contar votos, revisar que el video siga con comentarios), etiquetas, idioma y categoría (Entretenimiento). La pregunta de contenido alterado o sintético la responde el dueño del canal (hasta ahora "Sí"; "No" también está permitido para esta serie animada: ver "Normas de YouTube a vigilar"). Después de publicar, comprobar en la página del video que los hashtags sean enlaces. Fijar un comentario "Comenta tu letra…". Responder comentarios. Al contar votos, mirar también en Studio → Comentarios → "Retenidos para revisión" (ahí van los comentarios que el filtro de YouTube considera dudosos, por ejemplo con enlaces, y pueden ser votos).
 Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** como la mejor hora todos los días entre semana; el miércoles es el pico y el fin de semana rinde la mitad. Se puede programar la publicación en YouTube Studio.
 
 ## Datos (11 nov, 00:20, página pública del video)
