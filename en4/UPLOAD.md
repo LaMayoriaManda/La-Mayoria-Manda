@@ -1,6 +1,6 @@
 # Ep. 4 — upload package (Majority Rules)
 
-Status: ready to upload (waiting for the owner's OK). Made on Nov 12.
+**Published: https://youtube.com/shorts/EuLlvr9OOFQ** (Nov 12, ~4:50 pm Caracas; light file `out/subir.mp4`, 8.8 MB; thumbnail, related video = Ep. 3, pinned comment posted as Majority Rules; not made for kids, AI = "Yes", no paid promotion, English (United States), Entertainment). Made on Nov 12.
 File: `en4/out/final.mp4` (1080×1920, −14 LUFS, peak −1.7 dB with `CEIL_DB=-2.2`) · thumbnail: `en4/out/miniatura.jpg` · Mako voice at 1.00 (not sped up), 52.6 s, 122 words
 When: 4:00 pm Caracas = 3:00 pm ET / 12:00 pm PT (Metricool's best weekday hour for the brand), today if it makes it or scheduled for Friday Nov 13.
 Related video: Ep. 3 (https://youtube.com/shorts/VCvlpZbgMb0).
@@ -31,7 +31,7 @@ Order of arrival:
 11. @JaceDeBolt A
 12. @BrownCameraman_Fan C (held for review, ~20 h ago; exact place among the ~20 h comments unknown)
 13. @HugoMartikkala A (~5 h ago)
-The held comment is still not approved in Studio (approving makes it public: the owner decides).
+The held comment was approved in Studio on Nov 12 (owner's OK).
 
 ## Title
 The Principal Banned My Snacks… Then Sold Them 😳 Can the Comments Make $1M? (Ep. 4)

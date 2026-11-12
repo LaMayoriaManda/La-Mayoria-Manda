@@ -1,6 +1,6 @@
 # Cap. 8 — paquete de subida (La Mayoría Manda)
 
-Estado: listo para subir (falta el permiso del dueño). Hecho el 12 nov.
+**Publicado: https://youtube.com/shorts/3bKZCITVevE** (12 nov, ~4:45 p. m. Caracas; archivo liviano `out/subir.mp4`, 8,5 MB; miniatura, video relacionado = Cap. 7, comentario fijado; "No es para niños", IA = "Sí", sin promoción pagada, idioma Español, Entretenimiento). Hecho el 12 nov.
 Archivo: `cap8/out/final.mp4` (1080×1920, −14 LUFS, pico −1,7 dB) · miniatura: `cap8/out/miniatura.jpg` · voz Mako a 1.00 (sin acelerar), 51,0 s, 110 palabras
 Cuándo: a las 4:00 p. m. de Caracas (la mejor hora entre semana según Metricool), hoy si se sube a tiempo o programado para el viernes 13 nov.
 Video relacionado: Cap. 7 (https://youtube.com/shorts/j7JK2UHwU_4).
@@ -29,7 +29,7 @@ Orden de llegada:
 9. @Blaiceryt A (retenido para revisión, ~17 h)
 10. @Abdiel-q3u B (retenido para revisión, ~15 h)
 11. @SEBAS777-d2g6q B (respuesta al comentario fijado, con argumento: "B porque todavía no sabemos fabricar zapatillas de fútbol y hasta el equipo más charcha es exigente…")
-Los 3 retenidos siguen sin aprobar en Studio (aprobarlos los hace visibles: lo decide el dueño).
+Los 3 retenidos se aprobaron en Studio el 12 nov (con el permiso del dueño).
 
 ## Título
 Patrociné al PEOR equipo del país… y me ofrecen $200.000 😳 Tu camino al millón · Cap. 8
