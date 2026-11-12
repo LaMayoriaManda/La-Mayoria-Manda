@@ -1,6 +1,6 @@
 # Estudio de Shorts: lo que enseña vidIQ, aplicado a La Mayoría Manda
 
-Hecho el 11 nov 2026 con Claude. Se leyeron las transcripciones completas de 18 videos del canal de vidIQ (2,46 M de suscriptores), casi todos de 2026, y se comprobaron en fuentes oficiales los datos que cambian decisiones (monetización 2027 y etiqueta de IA). En una segunda ronda (sección 9) se sumaron YouTube mismo, Paddy Galloway, Jenny Hoyos (charla TED y entrevista) y las reglas de Instagram y TikTok. Las cifras de canales ajenos son las que dicen esas fuentes, no comprobadas aquí. La receta del día a día sigue en [RECETA.md](RECETA.md); este archivo es la base teórica y la lista de pruebas.
+Hecho el 11 nov 2026 con Claude (tercera ronda el 12 nov: sección 11). Se leyeron las transcripciones completas de 18 videos del canal de vidIQ (2,46 M de suscriptores), casi todos de 2026, y se comprobaron en fuentes oficiales los datos que cambian decisiones (monetización 2027 y etiqueta de IA). En una segunda ronda (sección 9) se sumaron YouTube mismo, Paddy Galloway, Jenny Hoyos (charla TED y entrevista) y las reglas de Instagram y TikTok. Las cifras de canales ajenos son las que dicen esas fuentes, no comprobadas aquí. La receta del día a día sigue en [RECETA.md](RECETA.md); este archivo es la base teórica y la lista de pruebas.
 
 ## 1. Dónde estamos (11 nov)
 - El canal en español está en la **"cárcel de 1.000"**: los Caps 2–6 hicieron entre 885 y 1.222 vistas cada uno. El inglés va por debajo (Ep 2: ~820).
@@ -195,6 +195,58 @@ Lo usan los creadores que trabajan con Claude (Sabrina Ramonov, Kallaway): despu
 - Cuando un dato contradiga una regla de este estudio o de RECETA, se cambia la regla y se anota por qué. Las skills `la-mayoria-manda-capitulo` y `la-mayoria-manda-votos-y-subida` leen estos archivos, así que cada sesión nueva arranca con lo último aprendido.
 - Fuentes para seguir aprendiendo sin pagar: vidIQ (150 créditos al mes; buscar outliers del nicho y ver sus ganchos), los canales de Jenny Hoyos, Paddy Galloway y Kallaway, y la gráfica de retención de cada capítulo en Studio.
 
+## 11. Tercera ronda (12 nov, tarde): los Shorts animados con Claude que están explotando, y nuestros propios números
+Pedido del dueño: "estudia". Se leyeron las transcripciones completas de 5 videos (el nuevo de la playlist CLAUDE MONEY y los 4 más vistos sobre "Shorts animados con Claude", que YouTube le recomienda al dueño) y el guion de un Short de 28 M del canal que todos copian. Las cifras de canales ajenos son las que dicen ellos o las que muestra YouTube; no se comprobaron sus ingresos.
+
+### 11.1 Lo que está pasando en el mercado
+- Desde finales de octubre hay **decenas de tutoriales** que enseñan a hacer Shorts animados con Claude Code (three.js + Remotion, o skills que se suben a Claude). Casi todos clonan el mismo canal: **Ricks Clips** (@RicksClips3000: 174 mil suscriptores, 150 videos, Shorts de 3 a 33 M de vistas; personajes 2D en un mundo 3D con contorno de tinta; historias reales raras: "Why Perfect Railroads Don't Work" 28 M, "The Job Nobody Wants in Japan" 17 M). Otros que nombran: Ifverse, Capital Case (dinero) y un canal de mapas/geografía de 61 M.
+- Mr omi (997 mil vistas) regala su skill con 5.000 imágenes de referencia; ReachMora (508 mil) y Grow With Kaz (360 mil) regalan otras; Ale Ferr vende plantillas de mapas.
+- **Para nosotros:** ese estilo se va a llenar de copias en semanas (justo lo que YouTube llama "contenido de molde"). **No copiarlo.** Lo que nos separa es que la historia la deciden los votos reales y que el tablero, el peón y el HUD son propios. Sí vale aprender **cómo escriben y cómo montan** (abajo).
+- Dato a vigilar: el narrador de Ricks Clips es una persona ("Just a regular guy who loves doing voiceovers"). Veloz Redes afirma que las voces de IA llevan marca de agua y que YouTube las desmonetiza; **es su afirmación, no está comprobada** y choca con lo que dice YouTube (sección 3). Queda anotado para cuando llegue la monetización; hoy sigue la decisión del 11 nov (Mako).
+
+### 11.2 La fórmula de guion: el Short de 28 M ("Why Perfect Railroads Don't Work", 65 s) y lo que midió Mr omi en 20 Shorts de ese estilo
+1. **Primera frase = una paradoja**: alguien hace algo que parece un error ("He sawed gaps into a railroad every 39 ft"). Sin intro.
+2. **Una muletilla fija para girar a la explicación**: en 14 de 20 Shorts es "You see,". (No copiar la suya: la nuestra ya es "Dato real:".)
+3. **Lo que está en juego + un rival que hace lo "correcto" y gana primero**: la otra compañía pone los rieles perfectos y termina antes; a él se burlan de él ("the clicketity clack line").
+4. **Frases de los personajes dentro de la narración**: "You're wrecking my railroad." / "See, even your gaps know you were wrong." Le dan drama sin alargar.
+5. **Marcas de tiempo que suben la tensión**: mayo, julio, "el día más caluroso que se recuerde".
+6. **El giro le da la razón** y la ciencia se *muestra*, no se explica en un panel.
+7. **Ritmo**: casi 4 palabras por segundo y **"prácticamente cero aire muerto"**; la cámara viaja de un momento al siguiente en vez de cortar (12 de 20 tienen uno o ningún corte duro).
+8. Un chiste seco cada ~10 s (ejemplo de Kaz en el nicho de dinero: "Congratulations, your emotions had a salary cap").
+**Nuestra serie ya tiene 1, 3 (desde el Cap 8: el de enfrente), 5 (las etiquetas DÍA 1, FIN DE MES) y 6.** Faltan 4 y 7.
+
+### 11.3 Medimos nuestros videos en vez de opinar (`motor/medir.py`, nuevo)
+Consejo de Mr omi: "no le preguntes a Claude qué le parece un video: haz que lo mida". Medido en los 6 capítulos con el motor nuevo:
+| Capítulo | Duración | Palabras/s | Silencio entre frases | Hueco más largo | % del video visto (datos de Studio) |
+|---|---|---|---|---|---|
+| Cap 6 | 53,5 s | 2,45 | 8,9 s (17 %) | 1,94 s en el s 13,7 | 74 % (2 días) |
+| Cap 7 | 56,7 s | 2,33 | 10,4 s (18 %) | 2,01 s en el s 12,9 | ~45 % (24 h) |
+| Cap 8 | 51,0 s | 2,15 | **11,0 s (22 %)** | 2,16 s en el s 23,2 | (sin datos) |
+| Ep 2 | 51,4 s | 2,80 | 5,8 s (11 %) | 2,07 s en el s 12,7 | 56 % |
+| Ep 3 | 52,0 s | **3,13** | 6,9 s (13 %) | 2,07 s en el s 13,3 | **59 %** |
+| Ep 4 | 52,6 s | 2,32 | 9,1 s (17 %) | 2,21 s en el s 11,5 | (sin datos) |
+- **Todos tienen un silencio de ~2 s entre el s 11 y el 14** (el paso de la primera escena a la segunda: sale del iris, salta el peón, entra al iris). Es justo el final de la "fuga 1" que mostró la retención real del Cap 6 y el Ep 2 (s 4–13).
+- El Ep 3, el que mejor retuvo el medio, es el más rápido (3,1 palabras/s) y de los que menos silencio tienen. Son solo 6 videos y cambian muchas cosas a la vez: es una pista, no una prueba. Pero va en la misma dirección que lo medido en el canal de 200 M de vistas.
+- **Error nuestro que se corrige**: en el Cap 8 y el Ep 4 aplicamos "di menos palabras" (Jenny Hoyos) y la voz sin acelerar, pero las transiciones siguieron igual de largas, así que **subió la proporción de silencio** (22 % en el Cap 8). Lo de Jenny es no amontonar palabras dentro de la frase; el problema está en los huecos entre bloques.
+- Probado en una copia del Cap 8: acelerar las transiciones (`EP.tf = 1.0`, `EP.gf = .55`) solo baja el silencio a 17 % (48 s). Para llegar a ≤ 10 % hay que **escribir la línea de tiempo para que la voz siga durante las transiciones**.
+
+### 11.4 Lo que cambia desde el Cap 9 / Ep 5
+1. **Meta medible de ritmo**: silencio entre frases ≤ 10 % del video y ningún hueco > 1 s (salvo una pausa a propósito antes del giro). `build.sh` ya imprime la línea de `medir.py`; si no se cumple, se ajusta el `ep.js` antes de subir.
+2. **La voz no se calla en las transiciones**: la primera frase de cada escena empieza cuando arranca la inmersión (`d.a`), no al terminar; el salto del peón y la inmersión se solapan; menos inmersiones (3 escenas en vez de 4). En `ep.js`: `EP.tf = 1.0` y `EP.gf = .55` (el motor ya los lee; sin ellos, todo sale igual que antes).
+3. **Dos frases de personajes por capítulo** dentro de la narración, cortas y con comillas (el de enfrente: "—¿Fútbol? Vas a quebrar."; el hermanito; el director). Personajes inventados, nunca gente real.
+4. **Un chiste seco cada ~10 s**, no solo uno en la mitad.
+5. Gancho = paradoja (ya se hace) y el título como pregunta o paradoja ("Why Perfect Railroads Don't Work"), sin números si la paradoja es más fuerte.
+6. **Metadatos que se contagien** (Veloz Redes): mismas palabras clave en título, descripción y etiquetas de cada capítulo (ya está el sufijo fijo). **Prueba propuesta al dueño**: cuando sale un capítulo nuevo, cambiar el "video relacionado" del anterior para que apunte al nuevo (quien llega a un capítulo viejo termina donde se vota). Hoy cada capítulo apunta al anterior.
+7. Copiar el patrón, nunca el video: de un video que funciona se copia **por qué** funcionó (Veloz Redes: "A versus B: la estafa" en vez de "tarjeta de crédito versus efectivo"). Igual con Ricks Clips: su fórmula de guion sí, su estilo visual no.
+
+### 11.5 Notas por video (tercera ronda)
+1. **Veloz Redes, "Así monetizo canales en 8 días"** (ujVcstvp-RI, 81 mil, 26 oct; el nuevo de la playlist CLAUDE MONEY): nicho = mercado + formato ("swap": llevar un formato de otro nicho a tu mercado, como productividad con dibujos de series); copiar el patrón y no la idea; metadatos compartidos para que un video arrastre a los otros; pantalla final enlazada al siguiente (×2 vistas en su ejemplo); repetir lo que funciona; "precalentar" una cuenta nueva (no aplica: los canales ya existen); dice que no subir más de 4 por semana al principio (no coincide con otros estudiados; no se adopta). Vende un curso.
+2. **Mr omi, "How to Make Viral Animated Shorts Using Claude"** (OtbLL6OBNE4, 998 mil, 1 nov): midió cuadro a cuadro 20 Shorts de un canal nuevo de ese estilo (no lo nombra; ReachMora dice que su video explica el estilo de Ricks Clips) (hojas de contacto cada 2 s, movimiento de cámara, cortes, brillo): fórmula de guion, ~4 palabras/s, cero aire muerto, cámara que se desliza, luz que sigue la historia (cálida al plantear, azul noche al explicar). Usó 12 agentes repartidos por archivos. Regala su skill.
+3. **ReachMora, "I Tried Making a Viral Video Using ONLY Claude AI"** (kDcxEIDC5NA, 508 mil, 3 nov): skill que pregunta duración (20–30 s), propone 10 historias reales raras ("el hombre que vendió la Torre Eiffel dos veces"), escribe el guion, recibe la voz y anima ~1.000 cuadros en ~30 min.
+4. **Grow With Kaz, "I Made VIRAL Animation Videos Using Claude Code (FREE Plugin)"** (3tpaWHaiLQ8, 360 mil, 4 nov): three.js + Remotion, plugin hecho con capturas del estilo; recomienda nicho amplio + subnicho propio para tener un estilo reconocible; ejemplo en el nicho de dinero con un chiste cada ~10 s.
+5. **Ale Ferr, "Así Creo Shorts de 61M de Visitas con Claude"** (mXl4mf6ckKc, 123 mil, hace ~2 semanas): plantilla de Shorts de mapas (gancho en pregunta: "¿Por qué un trozo de China fue británico durante siglo y medio?"); la versión completa es de pago.
+6. **Ricks Clips, "Why Perfect Railroads Don't Work"** (7xS87iActkU, 28,5 M, 65 s): el guion se leyó completo; resumen en 11.2.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
@@ -214,6 +266,7 @@ Lo usan los creadores que trabajan con Claude (Sabrina Ramonov, Kallaway): despu
 16. **Lo que saben los canales sin rostro que más crecen** (FltNsyPXNdo, 31 jul): cuatro palancas, que son nicho con buen pago por anuncio (finanzas arriba), un formato repetible, autoridad prestada y videos largos para horas de reproducción.
 
 ## Fuentes
+- Tercera ronda (12 nov): https://www.youtube.com/watch?v=ujVcstvp-RI · https://www.youtube.com/watch?v=OtbLL6OBNE4 · https://www.youtube.com/watch?v=kDcxEIDC5NA · https://www.youtube.com/watch?v=3tpaWHaiLQ8 · https://www.youtube.com/watch?v=mXl4mf6ckKc · https://www.youtube.com/shorts/7xS87iActkU · canal https://www.youtube.com/@RicksClips3000
 - Videos de vidIQ: https://www.youtube.com/watch?v=fEeZhVkvywI · https://www.youtube.com/watch?v=7vkhoCM67PU · https://www.youtube.com/watch?v=9z1ACpWW9do · https://www.youtube.com/watch?v=u5ZX-GhSots · https://www.youtube.com/watch?v=wPdb5hn4mKE · https://www.youtube.com/watch?v=UCrC5B3Soyc · https://www.youtube.com/watch?v=0-HBPwb3eLo · https://www.youtube.com/watch?v=X8V1g4xbi5k · https://www.youtube.com/watch?v=ye2T2FwubI4 · https://www.youtube.com/watch?v=rStytOzzLwo · https://www.youtube.com/watch?v=d_csri5M9xw · https://www.youtube.com/watch?v=We8TVsjs2B8 · https://www.youtube.com/watch?v=YsGz5Vx1vXE · https://www.youtube.com/watch?v=4AiM2nPdyQc · https://www.youtube.com/watch?v=M773IzklwzY · https://www.youtube.com/watch?v=mgqkfDBT7gU · https://www.youtube.com/watch?v=A6nGdWlcdaE · https://www.youtube.com/watch?v=FltNsyPXNdo
 - YouTube, cambios al Programa de Socios 2027: https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/
 - Metricool sobre lo mismo: https://metricool.com/youtube-partner-program-2027-changes/

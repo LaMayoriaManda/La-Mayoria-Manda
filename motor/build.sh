@@ -23,4 +23,5 @@ echo "== 5/6 audio";        python3 ../motor/audio.py out/audio_final.wav
 echo "== 6/6 final";        ffmpeg -y -v error -i out/video.mp4 -i out/audio_final.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/final.mp4
 node ../motor/render.js thumb
 ffmpeg -nostats -i out/final.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tail -2 | tr -s " " | paste -sd" " | sed "s/^/volumen (meta −14 LUFS, pico < −1 dB):/" || true
+python3 ../motor/medir.py || true
 ffprobe -v error -show_entries format=duration -of csv=p=0 out/final.mp4 | xargs printf "listo: out/final.mp4 (%.1f s) + out/miniatura.jpg\n"

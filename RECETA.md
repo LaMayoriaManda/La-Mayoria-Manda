@@ -81,6 +81,7 @@ Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** 
 - Comparar en el Cap 6 y el Ep 2 si el gancho que se entiende sin sonido sube el % que se queda.
 
 ## Lecciones
+- **Ritmo (12 nov, ESTUDIO_SHORTS.md 11)**: `motor/medir.py` (lo imprime `build.sh`) mide palabras por segundo y silencio entre frases. Los 6 capítulos con el motor nuevo tienen 11–22 % de silencio y un hueco de ~2 s entre el s 11 y el 14 (el paso de la primera escena a la segunda). Desde el Cap 9 / Ep 5: silencio ≤ 10 %, ningún hueco > 1 s, `EP.tf = 1.0` y `EP.gf = .55`, y la primera frase de cada escena empieza al arrancar la inmersión. Más dos frases de personajes y un chiste seco cada ~10 s.
 - Voz (12 nov): AI Studio cambió de pantalla (Playground → "Create new dialog"; voz en "Speaker settings"; estilo en el menú "Style"; el texto se pone por JavaScript en el `textarea`). Paso a paso actualizado en motor/VOZ.md. Una sola toma por idioma salió bien: el alineador encontró todas las frases (25 en el Cap 8, 26 en el Ep 4).
 - Sonido (12 nov): el Ep 4 salió con pico de −0,8 dB después del AAC (el WAV estaba en −1,5). Se arregló con `CEIL_DB=-2.2 ./motor/build.sh en4` (techo más bajo solo para ese capítulo): −14,0 LUFS y −1,7 dB. Revisar siempre la línea "volumen" del final del build.
 - Contar votos (12 nov): había 3 votos del Cap 7 y 1 del Ep 3 en "Retenidos para revisión" (Studio → Comentarios → filtro "En espera"). Sin ellos, el Cap 7 habría dado C 5 · B 2 · A 1. Revisarlos siempre.

@@ -8,9 +8,10 @@ Cada frase del guion tiene su momento en la historia; aquí ese momento se clava
 narrador la empieza. Entre bloques la historia corre un poco más rápido (GF) y las inmersiones (iris) más lentas (TF).
 """
 import json
-TF = 1.4      # velocidad relativa de las inmersiones (iris): >1 = más lentas
-GF = .8       # tiempo entre bloques sin voz (saltos, sellos…): <1 = más ágil
 st = json.load(open('story.json')); V = json.load(open('voice/voice.json'))
+# Cada capítulo puede fijar las suyas con EP.tf y EP.gf (desde el Cap 9 / Ep 5: menos silencio entre bloques; ver ESTUDIO_SHORTS.md 11).
+TF = st.get('tf') or 1.4      # velocidad relativa de las inmersiones (iris): >1 = más lentas
+GF = st.get('gf') or .8       # tiempo entre bloques sin voz (saltos, sellos…): <1 = más ágil
 END = st['end']
 TR = sorted([(a, b) for a, b, c, d in st['dives'] if a >= 0] + [(c, d) for a, b, c, d in st['dives']])
 
