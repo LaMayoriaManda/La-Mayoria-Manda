@@ -1,6 +1,6 @@
 # La Mayoría Manda / Majority Rules — receta del proyecto
 
-Última actualización: 11 nov 2026 (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess; estudio de 18 videos de vidIQ y segunda ronda con YouTube, Paddy Galloway y Jenny Hoyos en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md); corregida la nota de la etiqueta de IA; motor con sello rápido del voto y golpe de zoom opcionales). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
+Última actualización: 12 nov 2026 (votos del Cap 7 y Ep 3 contados; **Cap 8 y Ep 4 hechos con la lista 9.6 del estudio, listos para subir**; Cap 8 prueba el cruce de 2 opciones; AI Studio cambió de pantalla: ver motor/VOZ.md). Antes, 11 nov (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess; estudio de 18 videos de vidIQ y segunda ronda con YouTube, Paddy Galloway y Jenny Hoyos en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md); corregida la nota de la etiqueta de IA; motor con sello rápido del voto y golpe de zoom opcionales). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
@@ -9,14 +9,18 @@
   - **Cap 6** (`cap6/`, paquete en `cap6/SUBIDA.md`): tienda vacía → disfraz de zapato gigante → vende 500 pares → $45.000. Dato real: costo fijo.
   - Cruce 6 (votado, contado el 11 nov): **ganó la D, Tu propia fábrica, 8 a 1** (C 1; @mark56yt preguntó "Depende si la D tiene trae trabajadores" y el Cap 7 le responde). Primeros votantes (salen en el Cap 7): @Blaiceryt, @HolaXD-n7g, @mark56yt, @uhh_ahh, @Fernand057-Plo, @LuanaJave.
   - **Cap 7** (`cap7/`, paquete en `cap7/SUBIDA.md`): máquinas usadas + 5 trabajadores (−$30.000) → el primer lote, 500 zapatos, sale todo del pie izquierdo → caminas en círculos → el molde estaba al revés: salen 500 derechos → una cadena pide 2.000 pares, +$60.000 → $75.000. Dato real: economía de escala. Publicado (56,7 s, voz a 1.12, −14 LUFS). El borrador privado roto del primer intento ya lo borró el dueño (11 nov).
-  - Cruce 7: A Zapatillas de lujo · B Exportar a otro país · C Patrocinar un equipo de fútbol · D Robots en la fábrica.
-- **Inglés: Majority Rules** (@TheMajorityRules, UCsmOthGF16HjeTTTsuDS3xA). Serie "Can the comments turn $100 into $1,000,000?". Historia propia: la deciden solo los votos en inglés.
+  - Cruce 7 (votado, contado el 12 nov con los retenidos): **ganó la C, Patrocinar un equipo, 5 a 4** (B 4, A 2, D 0). 3 votos estaban retenidos para revisión (@Elcaballeromorado B, @Blaiceryt A, @Abdiel-q3u B) y siguen sin aprobar. Primeros votantes (en el sello del Cap 8 y en la descripción): @sanchezmoralesjaredisaias6505, @Julibloxfruits, @NachoGastonFranco, @RenzoParrado, @HolaXD-n7g, @karenyaquelingonzalez1641. Orden completo en `cap8/SUBIDA.md`.
+  - **Cap 8** (`cap8/`, paquete en `cap8/SUBIDA.md`; **listo, sin subir**): le pones tu marca al Deportivo Tropiezo, el peor equipo del país (−$40.000) → el de enfrente patrocina al campeón y se ríe → pierden 0 a 7 y tu logo sale en la foto de cada gol en contra → a fin de mes, pedidos de 3.000 pares, +$90.000 → $125.000 → el de enfrente toca tu puerta: $200.000 por tu fábrica. Dato real: efecto de mera exposición (Zajonc, 1968). Primer capítulo con la lista 9.6: 51,0 s, voz a 1.00, 110 palabras. **Trama B fija desde aquí: "el de enfrente"** (fábrica rival; peón morado con sombrero de copa y bigote, funciones `rival()`, `topHat()`, `mustache()` en `cap8/ep.js`).
+  - Cruce 8 (**prueba de 2 opciones**, nº 9 del estudio): A Vender la fábrica ($200.000) · B No vender y competirle. Comparar comentarios por vista con el Cap 7.
+- **Inglés: Majority Rules** (@TheMajorityRules, UCsmOthGF16HjeTTTsuDS3xA). Studio de este canal: las páginas `studio.youtube.com/video/<id>/…` de sus videos abren directo, sin cambiar de cuenta. Serie "Can the comments turn $100 into $1,000,000?". Historia propia: la deciden solo los votos en inglés.
   - Ep 1: https://youtube.com/shorts/0AKMq2ef2kg · Ep 2: https://youtube.com/shorts/LN_3XpwygkY (9 nov, con miniatura) · Ep 3: https://youtube.com/shorts/VCvlpZbgMb0 (11 nov ~4:27 p. m., con miniatura, video relacionado = Ep 2, comentario fijado)
   - Move 1 (votado): **ganó la C, Candy resale, 3 a 0**. Primeros votantes (salen en el Ep 2): @austin-r1e, @Kayvan.S123, @Jbearwiky007.
   - **Ep 2** (`en2/`, paquete en `en2/UPLOAD.md`): 200 caramelos a 50 ¢ → vende a $1 → el hermanito se come 20 → $180. Real fact: markup.
   - Move 2 (votado, contado el 11 nov): **ganó la A, Used vending machine, 4 votos** (B 1, C 1). Primeros votantes (salen en el Ep 3): @Uranium_muncher28, @M2JR-t9e, @ManuelMartinez-j8f4p, @TorimomEikermann, @Cartz_plays, @omoniyipatterson8511.
   - **Ep 3** (`en3/`, paquete en `en3/UPLOAD.md`): máquina vieja de venta de un garage sale ($120) + $60 de snacks → $0 → el primer día se come todas las monedas en la barbería del tío → adentro había un calcetín; un clip y funciona → el viernes vende 200 snacks a $1,50: $300. Real fact: passive income. Publicado (52,1 s, voz a 1.12, −14 LUFS).
-  - Move 3: A Second machine at the gym · B Bake your own cookies · C Move it into your school.
+  - Move 3 (votado, contado el 12 nov con los retenidos): **ganó la C, Move it into your school, 8 a 4** (A 4, B 0; "a and c" de @EmilyMacleod-k7x no cuenta). 1 voto retenido sin aprobar (@BrownCameraman_Fan C). Primeros votantes: @KyraElledge, @TannerVR3-pk7pe, @EthanZeledon, @TorimomEikermann (votó también en el Ep 2), @that_asian_dude, @Crazy_cruz_real. Orden completo en `en4/UPLOAD.md`.
+  - **Ep 4** (`en4/`, paquete en `en4/UPLOAD.md`; **listo, sin subir**): el director prohíbe la máquina → trato: 10 % de cada venta para la escuela (reabastecer, −$200) → el hermanito, ya *freshman* de secundaria, se lleva 30 snacks ("it's marketing") → el miércoles no se vende nada → el director anuncia por el altavoz "Snacks, main hallway!" → el viernes, 400 snacks a $1,50 = $600, $60 para la escuela → $640. Real fact: commission. 52,6 s, voz a 1.00, 122 palabras.
+  - Move 4: A Hire your best friend · B Buy a used arcade machine · C Sell at the Friday football games.
   - Pendiente: foto de perfil y banner, descripción del canal. Borrador privado viejo "en2" (con el audio defectuoso): borrarlo si el dueño lo confirma.
 - **Facebook**: página "La Mayoria Manda" creada; portada hecha. No se sube "Tu camino al millón": esperar a la próxima serie para publicar ahí (decidido el 9 nov).
 
@@ -24,9 +28,9 @@
 - Gancho en 1–3 s con lo que está en juego, legible sin sonido desde el primer cuadro (Cap 6: "TU TIENDA · DÍA 1 · CLIENTES: 0"; Ep 2: "YOUR LAST $100 ON CANDY"). El resultado del voto va en el segundo 4–6 (desde el Cap 8: ≤ 1,5 s y encima de la acción; los datos del 11 nov muestran una fuga entre el s 4 y el 13).
 - Subtítulos de una palabra, centrados (x 540, y 1165, tamaño 96); números y palabras clave en dorado.
 - Fondos de escena desenfocados más viñeta; peón grande con expresiones; chistes visuales.
-- Nombres de los votantes en pantalla con su comentario real; botón de SUSCRÍBETE animado al final. (Revisar desde el Cap 8: el final con "suscríbete" pierde mucha gente; ver "Retención real".)
+- Nombres de los votantes en pantalla, reales y en orden de llegada. Hasta el Cap 7 / Ep 3: tarjetas con su comentario y botón de SUSCRÍBETE animado al final. **Desde el Cap 8 / Ep 4: los usuarios van en una tira dentro del sello del voto, y el "suscríbete" y "los primeros salen…" van solo en el comentario fijado** (el final con "suscríbete" perdía mucha gente: ver "Retención real").
 - Etiqueta superior que cambia en cada tramo (EL VOTO, DÍA 1, LA IDEA LOCA, DATO REAL…) con marcas de progreso; un número gigante contando en el mejor momento (Cap 6: pares vendidos 0 → 500).
-- Duración: ~50–57 s. Español: 4 opciones. Inglés: 3 opciones.
+- Duración: ~50–57 s (desde el Cap 8 / Ep 4: ~51–53 s con la voz sin acelerar). Español: 4 opciones (el Cap 8 prueba 2). Inglés: 3 opciones.
 - Zona segura de Shorts: x 100–980 arriba, x 100–857 por debajo de y 960, nada importante por debajo de y 1340.
 - Sonido: −14 LUFS y pico real por debajo de −1 dB en el video final (lo hace solo `motor/audio.py`).
 
@@ -61,6 +65,11 @@ Los caps 1–5 y el Ep 1 usan el método anterior (cada carpeta con su copia del
 Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima del título), "No es para niños" (**importante**: si YouTube pasa un video a "hecho para niños" se apagan los comentarios, y sin comentarios no hay voto; YouTube puede cambiarlo solo "por error o abuso" y solo se apela una vez por video. Mantener la serie para público general/adolescentes: nada de lenguaje infantil, juguetes, canciones infantiles ni escenas de primaria; en inglés, si hay escuela, que sea secundaria. Al contar votos, revisar que el video siga con comentarios), etiquetas, idioma y categoría (Entretenimiento). La pregunta de contenido alterado o sintético la responde el dueño del canal (hasta ahora "Sí"; "No" también está permitido para esta serie animada: ver "Normas de YouTube a vigilar"). Después de publicar, comprobar en la página del video que los hashtags sean enlaces. Fijar un comentario "Comenta tu letra…". Responder comentarios. Al contar votos, mirar también en Studio → Comentarios → "Retenidos para revisión" (ahí van los comentarios que el filtro de YouTube considera dudosos, por ejemplo con enlaces, y pueden ser votos).
 Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** como la mejor hora todos los días entre semana; el miércoles es el pico y el fin de semana rinde la mitad. Se puede programar la publicación en YouTube Studio.
 
+## Datos (12 nov, ~4 p. m., YouTube Studio, ~24 h después de publicar)
+- Cap 7: 1.114 vistas, **62,8 %** se quedó a mirar, 7,9 h de reproducción (≈26 s de media en 57 s: 45 %), 10 me gusta, +2 suscriptores, 12 comentarios con los retenidos.
+- Ep 3: 908 vistas, **61,1 %** se quedó a mirar, 7,8 h (≈31 s de media en 52 s: 59 %), 14 comentarios con el retenido (el Ep 2 tuvo 6). El dueño: "al de inglés le fue mucho mejor". Lo que más subió en inglés: comentarios (votos ×2) y la parte del video que se ve.
+- Los dos superan el 58 % del Cap 6 y el Ep 2, como predecía la rúbrica de ganchos (9.9). Falta medir a las 48 h (13 nov) y a los 7 días (18 nov).
+
 ## Datos (11 nov, 00:20, página pública del video)
 - Cap 6: ~1.000 vistas y 10 comentarios. Ep 2: 734 vistas y 6 comentarios.
 
@@ -72,6 +81,9 @@ Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** 
 - Comparar en el Cap 6 y el Ep 2 si el gancho que se entiende sin sonido sube el % que se queda.
 
 ## Lecciones
+- Voz (12 nov): AI Studio cambió de pantalla (Playground → "Create new dialog"; voz en "Speaker settings"; estilo en el menú "Style"; el texto se pone por JavaScript en el `textarea`). Paso a paso actualizado en motor/VOZ.md. Una sola toma por idioma salió bien: el alineador encontró todas las frases (25 en el Cap 8, 26 en el Ep 4).
+- Sonido (12 nov): el Ep 4 salió con pico de −0,8 dB después del AAC (el WAV estaba en −1,5). Se arregló con `CEIL_DB=-2.2 ./motor/build.sh en4` (techo más bajo solo para ese capítulo): −14,0 LUFS y −1,7 dB. Revisar siempre la línea "volumen" del final del build.
+- Contar votos (12 nov): había 3 votos del Cap 7 y 1 del Ep 3 en "Retenidos para revisión" (Studio → Comentarios → filtro "En espera"). Sin ellos, el Cap 7 habría dado C 5 · B 2 · A 1. Revisarlos siempre.
 - Publicar rápido y constante, no perfecto: una sola toma de voz salvo errores; meta de 1 capítulo cada 1–2 días.
 - Ajustes del canal pendientes en ambos: palabras clave, descripción y etiquetas predeterminadas de subida.
 - Desde el 1 feb 2027 (blog oficial de YouTube, 10 ago 2026): 8.000 horas en 365 días o 20 M de vistas de Shorts en 90 días para entrar al Programa de Socios (nuevos), y 10 M cada 90 días para cobrar anuncios en Shorts. Son ~222.000 vistas de Shorts por día: el camino realista es salir de la cárcel de vistas y sumar videos largos del mismo tema (idea: "la temporada completa" cuando haya ~10 capítulos; ver ESTUDIO_SHORTS.md, sección 4). Concentrar vistas en los 2 canales; TikTok, Instagram y Facebook como vitrina.

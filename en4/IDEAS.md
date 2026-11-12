@@ -1,4 +1,5 @@
 # Ep 4 — ideas prepared before the vote (Nov 12)
+**Result (Nov 12): C won (8 to 4). The episode is in `ep.js`, the package in `UPLOAD.md`; the final story changed from this idea (the twist is the principal on the loudspeaker; your brother is a freshman).**
 
 Prepared while the vote could not be read (Chrome was off). Once Move 3's winner is known, build the episode from the matching option below, following ESTUDIO_SHORTS.md 9.6 and the hook rubric (9.9).
 Starting point: **$300**, one vending machine at your uncle's barbershop (Ep 3).

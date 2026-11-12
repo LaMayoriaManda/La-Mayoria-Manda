@@ -1,4 +1,5 @@
 # Cap 8 — ideas preparadas antes del voto (12 nov)
+**Resultado (12 nov): ganó la C (5 a 4). El capítulo quedó en `ep.js` y el paquete en `SUBIDA.md`; la historia final cambió algo respecto a esta idea (el giro son las fotos de los goles y termina en la oferta del de enfrente).**
 
 Preparado mientras no se podía leer el voto (Chrome apagado). Cuando se sepa quién ganó el Cruce 7, se arma el capítulo con la opción ganadora de abajo, siguiendo ESTUDIO_SHORTS.md 9.6 y la rúbrica de ganchos (9.9).
 Punto de partida: **$75.000**, fábrica con 5 trabajadores y máquinas usadas (Cap 7).

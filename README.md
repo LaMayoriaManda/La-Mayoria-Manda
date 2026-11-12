@@ -2,8 +2,8 @@
 
 Motor de los videos de las series interactivas de YouTube Shorts:
 
-- **La Mayoría Manda** (español): "Tu camino al millón", capítulos 1–6 (`millon2` = Cap. 1, `cap2` … `cap6`).
-- **Majority Rules** (inglés): "Can the comments turn $100 into $1,000,000?", episodios 1–2 (`en1`, `en2`).
+- **La Mayoría Manda** (español): "Tu camino al millón", capítulos 1–8 (`millon2` = Cap. 1, `cap2` … `cap8`).
+- **Majority Rules** (inglés): "Can the comments turn $100 into $1,000,000?", episodios 1–4 (`en1` … `en4`).
 
 Lee **[RECETA.md](RECETA.md)** para saber cómo se hace un capítulo, la voz y el estado actual.
 

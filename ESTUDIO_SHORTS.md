@@ -185,6 +185,8 @@ Juntándola con Jenny Hoyos, Paddy Galloway y vidIQ, cada gancho se califica de 
 8. Algo pasa antes de los 4 s.
 **Con nuestros propios datos** (`datos/capitulos.csv`; notas puestas por Claude): Ep 1 (explica la serie) 4 puntos → 36,4 % se quedó; Cap 4 (resultado del voto) 4 → 41,9 %; Cap 5 (resultado del voto) 6 → 50,2 %; Ep 2 (lo que está en juego) 10 → 57,6 %; Cap 6 (problema + texto sin sonido) 12 → 58,3 %. La nota y la retención van juntas (correlación 0,93), pero son solo 5 videos y cambiaron otras cosas a la vez: es una pista, no una prueba.
 **Predicción para comprobar**: Cap 7 (14 puntos) y Ep 3 (12) deberían quedar en ~58 % o más. Se mide el 13 nov (48 h) y el 18 nov (7 días).
+**Primer dato (12 nov, ~24 h):** Cap 7 → 62,8 % y Ep 3 → 61,1 %. Se cumple por ahora. Pero el Ep 3 (nota más baja) retuvo mucho mejor el medio (≈59 % del video visto contra ≈45 % del Cap 7) y duplicó los comentarios: la nota del gancho predice cuántos se quedan en el primer segundo, no cuánto aguanta el resto.
+Cap 8 (14) y Ep 4 (15) son los primeros con la lista 9.6 completa: medir a las 48 h y a los 7 días contra Cap 7 y Ep 3.
 Desde el Cap 8: escribir 5–10 ganchos por capítulo, calificarlos con esta rúbrica y usar el de más nota.
 
 ### 9.10 El bucle de datos (lo que hace que cada capítulo salga mejor)

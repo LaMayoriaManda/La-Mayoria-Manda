@@ -236,7 +236,8 @@ mix[:fi] *= np.linspace(0, 1, fi); mix[-fo:] *= np.linspace(1, 0, fo)
 # ---------- master: −14 LUFS (lo que usa YouTube) con limitador y techo de −1,5 dB de pico real ----------
 from scipy.signal import resample_poly
 from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
-CEIL = 10 ** (-1.5 / 20)
+import os
+CEIL = 10 ** (float(os.environ.get('CEIL_DB', -1.5)) / 20)   # CEIL_DB=-2.2 si el AAC del video final se pasa de −1 dB (Ep 4)
 def limit(x, c):
     """limitador con anticipación: baja el volumen unos ms antes de cada pico y lo suelta suave"""
     g = np.minimum(1, c / (maximum_filter1d(np.abs(x), int(.006 * SR)) + 1e-9))

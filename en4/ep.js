@@ -130,7 +130,7 @@ function principal(x, y, s, t, o = {}) {
 function brother(x, y, s, t, o = {}) {
   pawnChar(x, y, s, { c: 'yellow', t, shadow: false, ...o });
   const yy = y - (o.jump || 0);
-  withT(x, yy, s, () => { rr(-34, -248, 68, 30, 12); fillStroke(K.blue, 6, K.ink); rr(-60, -232, 50, 14, 7); fillStroke(K.blue, 5, K.ink); });
+  withT(x, yy, s, () => { ctx.beginPath(); ctx.arc(0, -196, 44, Math.PI * 1.08, Math.PI * 1.92); ctx.closePath(); fillStroke(K.blue, 6, K.ink); rr(-84, -206, 52, 14, 7); fillStroke(K.blue, 5, K.ink); });   // backwards cap, sitting on the head
   if (o.shades) withT(x, yy, s, () => { rr(-34, -170, 30, 22, 8); fillStroke(K.ink, 0); rr(4, -170, 30, 22, 8); fillStroke(K.ink, 0); rr(-6, -164, 12, 5, 2); ctx.fillStyle = K.ink; ctx.fill(); });
   if (o.label !== false) pill(x, yy - 290 * s, o.labelS !== undefined ? o.labelS : 1, 'LITTLE BRO · FRESHMAN', '#fff', '#c9961a', 22);
 }

@@ -33,6 +33,12 @@ En inglés, nada de "..." a mitad de frase.
 
 ## 2. AI Studio (aistudio.google.com/generate-speech)
 Modelo gemini-3.8-flash-tts · voz **Mako** · pegar estilo y texto · Ctrl+Enter.
+Pantalla nueva (12 nov): Playground → "Create new dialog" → en "Speaker settings" (derecha) buscar **Mako** y elegirla → en el bloque, menú "Style" → escribir el estilo en "Describe the voice style" + Enter → poner el texto en el `textarea` del bloque (con JavaScript, para no meter saltos de línea a mano):
+```js
+const ta=document.querySelector('textarea'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(ta, "<voice/script.txt>"); ta.dispatchEvent(new Event('input',{bubbles:true})); ta.focus();
+```
+→ Ctrl+Enter. Para el segundo idioma basta cambiar el estilo y el texto en la misma pestaña (la voz se queda en Mako). El aviso de cookies de abajo no estorba: no hace falta aceptarlo.
+El WAV de Gemini trae una cabecera rara (scipy no lo lee): no importa, `build.sh` lo convierte con ffmpeg.
 Antes de copiar, comprobar que el reproductor tenga la duración completa (si dice 0:00, regenerar).
 Comprobar también con qué cuenta está abierta la pestaña (el /u/N de la dirección).
 
