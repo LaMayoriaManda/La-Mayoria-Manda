@@ -337,7 +337,7 @@ Se mantienen las de 12.6, con estos cambios y agregados:
 - **C (motor): las opciones del final dibujadas**, una al lado de la otra, con la consecuencia visible, y no solo una lista de texto. Respeta "cierre corto".
 - **D (motor): HUD grande** (sustituye la prueba 2): dinero y meta con números gruesos, legibles en TV y en celular.
 - **E (guion, decisión del dueño): temporada con final.** "Temporada 1: de $100 a $1M en 30 capítulos", con "QUEDAN N" en el HUD. Le da fecha límite a la meta, como "30 días para la reunión".
-- **F (decisión del dueño): la etiqueta "IA".** Probar un capítulo sin "contenido alterado o sintético" y comparar "se quedaron para mirar" con el anterior, o dejarla como está.
+- **F (decisión del dueño): la etiqueta "IA".** Probar un capítulo sin "contenido alterado o sintético" y comparar "se quedaron para mirar" con el anterior, o dejarla como está. Ojo: YouTube podría ponerla solo si el audio de Gemini trae marca de agua (sin comprobar; ver la sección de la etiqueta, al principio). Si pasa, se ve en el reproductor y se anota.
 - La prueba 6 queda corregida por 12.7.4.
 
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
