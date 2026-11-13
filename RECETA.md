@@ -1,6 +1,6 @@
 # La Mayoría Manda / Majority Rules — receta del proyecto
 
-Última actualización: 12 nov 2026 (votos del Cap 7 y Ep 3 contados; **Cap 8 y Ep 4 hechos con la lista 9.6 del estudio y publicados**; Cap 8 prueba el cruce de 2 opciones; AI Studio cambió de pantalla: ver motor/VOZ.md). Antes, 11 nov (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess; estudio de 18 videos de vidIQ y segunda ronda con YouTube, Paddy Galloway y Jenny Hoyos en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md); corregida la nota de la etiqueta de IA; motor con sello rápido del voto y golpe de zoom opcionales). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
+Última actualización: 13 nov 2026, madrugada (cuarta ronda de estudio: **ESTUDIO_SHORTS.md, sección 12**: más de la mitad del tiempo de reproducción es en TV, las series de "los comentarios deciden" hacen piso y no techo, y 8 pruebas para salir de la cárcel de 1.000; datos de Studio de los 4 últimos capítulos abajo). Antes, 12 nov (votos del Cap 7 y Ep 3 contados; **Cap 8 y Ep 4 hechos con la lista 9.6 del estudio y publicados**; Cap 8 prueba el cruce de 2 opciones; AI Studio cambió de pantalla: ver motor/VOZ.md). Antes, 11 nov (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess; estudio de 18 videos de vidIQ y segunda ronda con YouTube, Paddy Galloway y Jenny Hoyos en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md); corregida la nota de la etiqueta de IA; motor con sello rápido del voto y golpe de zoom opcionales). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
@@ -32,6 +32,7 @@
 - Etiqueta superior que cambia en cada tramo (EL VOTO, DÍA 1, LA IDEA LOCA, DATO REAL…) con marcas de progreso; un número gigante contando en el mejor momento (Cap 6: pares vendidos 0 → 500).
 - Duración: ~50–57 s (desde el Cap 8 / Ep 4: ~51–53 s con la voz sin acelerar). Español: 4 opciones (el Cap 8 prueba 2). Inglés: 3 opciones.
 - Zona segura de Shorts: x 100–980 arriba, x 100–857 por debajo de y 960, nada importante por debajo de y 1340.
+- **Más de la mitad se ve en TV** (Studio, 13 nov): todo texto importante tiene que leerse desde un sillón. La línea para quien llega nuevo del HUD (22–24 px) es muy chica; desde el Cap 9 / Ep 5 subirla a ≥ 44 px (ESTUDIO_SHORTS.md, 12.6, prueba 2).
 - Sonido: −14 LUFS y pico real por debajo de −1 dB en el video final (lo hace solo `motor/audio.py`).
 
 ## Voz (Google AI Studio → Generate speech)
@@ -64,6 +65,14 @@ Los caps 1–5 y el Ep 1 usan el método anterior (cada carpeta con su copia del
 ## Al subir a YouTube
 Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima del título), "No es para niños" (**importante**: si YouTube pasa un video a "hecho para niños" se apagan los comentarios, y sin comentarios no hay voto; YouTube puede cambiarlo solo "por error o abuso" y solo se apela una vez por video. Mantener la serie para público general/adolescentes: nada de lenguaje infantil, juguetes, canciones infantiles ni escenas de primaria; en inglés, si hay escuela, que sea secundaria. Al contar votos, revisar que el video siga con comentarios), etiquetas, idioma y categoría (Entretenimiento). La pregunta de contenido alterado o sintético la responde el dueño del canal (hasta ahora "Sí"; "No" también está permitido para esta serie animada: ver "Normas de YouTube a vigilar"). Después de publicar, comprobar en la página del video que los hashtags sean enlaces. Fijar un comentario "Comenta tu letra…". Responder comentarios. Al contar votos, mirar también en Studio → Comentarios → "Retenidos para revisión" (ahí van los comentarios que el filtro de YouTube considera dudosos, por ejemplo con enlaces, y pueden ser votos).
 Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** como la mejor hora todos los días entre semana; el miércoles es el pico y el fin de semana rinde la mitad. Se puede programar la publicación en YouTube Studio.
+
+## Datos (13 nov, ~00:40, YouTube Studio)
+- Cap 7 (~32 h): 1.147 vistas (685 personas), 62,4 % se quedó, 7,9 h, +3 suscriptores, 11 me gusta. TV 55,6 % del tiempo de reproducción, celular 34,8 %. 97 % del tiempo, de no suscritos.
+- Ep 3 (~32 h): 935 vistas (555 personas), 60,6 % se quedó, 7,8 h, 0 suscriptores. TV 52,6 %, celular 33,0 %. 55 % del público de 13–17 años. Curva: meseta de 85–88 % entre el s 18 y el 33; cae en las opciones y la tarjeta final (66 % en el s 49, 53 % en el s 52).
+- Cap 8 (~8 h): 1,1 mil vistas, **71,1 %** se quedó (el mejor hasta ahora), 47,1 % del video visto, 5,6 h, +3 suscriptores, 14 me gusta, 3 votos (todos A) y 1 respuesta. El canal en español tiene 28 suscriptores.
+- Ep 4 (~8 h): 1,2 mil vistas, 56,2 % se quedó, 5,8 h, 0 suscriptores, 4 votos (2 A y 2 C).
+- Los dos nuevos se frenaron en ~1.100 vistas igual que los anteriores, aunque el Cap 8 pasó el 70 %. Análisis y pruebas: ESTUDIO_SHORTS.md, sección 12.
+- **Para el dueño:** (1) al abrir Instagram en tu Chrome sale una página de cuenta suspendida que pide confirmar un número de celular; Claude no tocó nada, revísalo tú. (2) Decidir si probamos una pieza suelta por semana (prueba 6 de la sección 12).
 
 ## Datos (12 nov, ~4 p. m., YouTube Studio, ~24 h después de publicar)
 - Cap 7: 1.114 vistas, **62,8 %** se quedó a mirar, 7,9 h de reproducción (≈26 s de media en 57 s: 45 %), 10 me gusta, +2 suscriptores, 12 comentarios con los retenidos.
