@@ -199,27 +199,40 @@ function hud(t) {
     txt(money(v), 32, -2, 62, hot ? d[2] : '#fff');
   });
   const p = clamp(Math.log10(Math.max(v, 100) / 100) / 4);
-  rr(360, 278, 300, 18, 9); fillStroke('rgba(20,30,46,.8)', 5, K.ink); rr(364, 282, Math.max(10, 292 * p), 10, 5); ctx.fillStyle = K.green; ctx.fill();
-  txt(EP.T.goal, 672, 288, 22, K.gold, 'left', { stroke: 7, strokeColor: K.ink });
+  // EP.hud2 (desde el Cap 9 / Ep 5): textos grandes, legibles en TV (más de la mitad del tiempo se ve en TV: ESTUDIO 12.1)
+  const H2 = !!EP.hud2, GS = H2 ? 34 : 22, BW = H2 ? 250 : 300;
+  const bx = H2 ? 540 - (BW + 14 + tw(EP.T.goal, GS)) / 2 : 360;
+  rr(bx, 278, BW, 18, 9); fillStroke('rgba(20,30,46,.8)', 5, K.ink); rr(bx + 4, 282, Math.max(10, (BW - 8) * p), 10, 5); ctx.fillStyle = K.green; ctx.fill();
+  txt(EP.T.goal, bx + BW + 12, 288, GS, K.gold, 'left', { stroke: H2 ? 9 : 7, strokeColor: K.ink });
   // etiqueta del tramo
-  const si = sectionAt(t), S = SECTIONS[si], tag = EP.T.tag, size = fitSize(S[1], 26, 520);
-  const wt = tw(tag, 22) + 30, ws = tw(S[1], size), cw = wt + ws + 46, bump = 1 + .1 * (1 - seg(t, S[0], S[0] + .3));
-  withT(540, 341, si ? bump : 1, () => {
-    rr(-cw / 2, -24, cw, 48, 24); fillStroke('#fff', 5, K.ink);
-    rr(-cw / 2 + 6, -18, wt, 36, 18); ctx.fillStyle = K.ink; ctx.fill(); txt(tag, -cw / 2 + 6 + wt / 2, 2, 22, K.gold);
+  const TS = H2 ? 28 : 22, SY = H2 ? 346 : 341, SH = H2 ? 28 : 24;
+  const si = sectionAt(t), S = SECTIONS[si], tag = EP.T.tag, size = fitSize(S[1], H2 ? 32 : 26, H2 ? 700 : 520);
+  const wt = tw(tag, TS) + 30, ws = tw(S[1], size), cw = wt + ws + 46, bump = 1 + .1 * (1 - seg(t, S[0], S[0] + .3));
+  withT(540, SY, si ? bump : 1, () => {
+    rr(-cw / 2, -SH, cw, SH * 2, SH); fillStroke('#fff', 5, K.ink);
+    rr(-cw / 2 + 6, -SH + 6, wt, SH * 2 - 12, SH - 6); ctx.fillStyle = K.ink; ctx.fill(); txt(tag, -cw / 2 + 6 + wt / 2, 2, TS, K.gold);
     txt(S[1], -cw / 2 + wt + 20, 2, size, K.ink, 'left');
   });
   // marcas de progreso (un tramo por marca)
+  const MY = H2 ? 386 : 374;
   const n = SECTIONS.length, mw = 30, gap = 8, x0 = 540 - (n * mw + (n - 1) * gap) / 2;
   for (let i = 0; i < n; i++) {
-    rr(x0 + i * (mw + gap), 374, mw, 10, 5); fillStroke('rgba(20,30,46,.8)', 4, K.ink);
+    rr(x0 + i * (mw + gap), MY, mw, 10, 5); fillStroke('rgba(20,30,46,.8)', 4, K.ink);
     const nxt = i < n - 1 ? SECTIONS[i + 1][0] : END, f = i < si ? 1 : i === si ? seg(t, S[0], nxt) : 0;
-    if (f > 0) { rr(x0 + i * (mw + gap) + 2, 376, Math.max(6, (mw - 4) * f), 6, 3); ctx.fillStyle = K.gold; ctx.fill(); }
+    if (f > 0) { rr(x0 + i * (mw + gap) + 2, MY + 2, Math.max(6, (mw - 4) * f), 6, 3); ctx.fillStyle = K.gold; ctx.fill(); }
   }
+  // cuenta regresiva de la temporada (EP.left = capítulos que quedan, contando este; EP.T.left = 'QUEDAN' / 'LEFT')
+  if (EP.left != null) withT(208, 214, 1, () => {
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; rr(-84, -50, 176, 108, 22); ctx.fill();
+    rr(-90, -56, 176, 108, 22); fillStroke('#1d2b3a', 7, K.pink);
+    txt(EP.T.left || 'QUEDAN', -2, -24, 24, K.pink, 'center', { weight: 900 });
+    txt(String(EP.left), -2, 20, 58, '#fff', 'center', { stroke: 10, strokeColor: K.ink });
+  });
   ctx.restore();
   // recordatorio de voto (late)
-  const vb = EP.T.vote, vw = tw(vb, 24) + 70, pul = 1 + .04 * Math.sin(t * 5);
-  withT(540, 422 + (1 - k) * -460, pul, () => { rr(-vw / 2, -22, vw, 44, 22); fillStroke(K.red, 5, K.ink); rr(-vw / 2 + 14, -12, 26, 24, 4); fillStroke('#fff', 3, K.ink); ctx.beginPath(); ctx.moveTo(-vw / 2 + 19, 0); ctx.lineTo(-vw / 2 + 26, 7); ctx.lineTo(-vw / 2 + 36, -6); ctx.lineWidth = 4; ctx.strokeStyle = K.green; ctx.stroke(); txt(vb, 18, 2, 24, '#fff'); });
+  const VS = H2 ? 32 : 24, VH = H2 ? 27 : 22, VY = H2 ? 436 : 422;
+  const vb = EP.T.vote, vw = tw(vb, VS) + (H2 ? 78 : 70), pul = 1 + .04 * Math.sin(t * 5);
+  withT(540, VY + (1 - k) * -460, pul, () => { rr(-vw / 2, -VH, vw, VH * 2, VH); fillStroke(K.red, 5, K.ink); if (H2) rr(-vw / 2 + 14, -13, 28, 26, 4); else rr(-vw / 2 + 14, -12, 26, 24, 4); fillStroke('#fff', 3, K.ink); ctx.beginPath(); ctx.moveTo(-vw / 2 + 19, 0); ctx.lineTo(-vw / 2 + 26, 7); ctx.lineTo(-vw / 2 + 36, -6); ctx.lineWidth = 4; ctx.strokeStyle = K.green; ctx.stroke(); txt(vb, H2 ? 22 : 18, 2, VS, '#fff'); });
 }
 function deltaFloat(t) {
   for (const [t0, lab, col, show] of DELTAS) { if (show === false || t < t0 || t > t0 + 1.5) continue; const u = seg(t, t0, t0 + 1.5); ctx.globalAlpha = 1 - seg(u, .65, 1); withT(540, 562 - eOut(seg(u, 0, .4)) * 22, 1 + .2 * (1 - seg(u, 0, .2)), () => txt(lab, 0, 0, 64, col, 'center', { stroke: 14, strokeColor: K.ink })); ctx.globalAlpha = 1; }
@@ -277,6 +290,36 @@ function voteStamp(t, t0, t1, o) {
     ctx.globalAlpha = 1;
   }
 }
+// Desde el Cap 9 / Ep 5: resultado del voto en BARRAS con porcentaje (como las series que explotan en Reels: ESTUDIO 12.7),
+// encima de la acción, ≤ 2,5 s. o = { title, col, rows: [[letra, texto corto, votos, color]], win: índice, handles }
+function voteBars(t, t0, t1, o) {
+  if (t < t0 || t > t1) return;
+  const out = 1 - seg(t, t1 - .25, t1), tot = Math.max(1, o.rows.reduce((a, r) => a + r[2], 0)), n = o.rows.length;
+  const rh = n > 3 ? 70 : 84, top = 640, ph = n * rh + 40;
+  ctx.globalAlpha = out;
+  stamp(540, 556, pop(t, t0, .22) * (1 + .02 * Math.sin(t * 10)), o.title, o.col || K.purple, -.07, 72);
+  const ps = eOut(seg(t, t0 + .08, t0 + .3));
+  if (ps > 0) {
+    ctx.globalAlpha = out * ps; rr(120, top, 840, ph, 30); fillStroke('rgba(15,20,35,.82)', 6, K.ink);
+    o.rows.forEach(([L, lab, v, col], i) => {
+      const y = top + 20 + i * rh + rh / 2, win = i === o.win, pct = Math.round(100 * v / tot);
+      const g = eOut(seg(t, t0 + .25 + i * .08, t0 + .85 + i * .08)), bw = 520;
+      circle(186, y, rh * .36, col, 6); txt(L, 186, y + 2, rh * .46, '#fff', 'center', { stroke: 8, strokeColor: K.ink });
+      rr(240, y - rh * .32, bw, rh * .64, rh * .2); fillStroke('rgba(255,255,255,.12)', 4, win ? K.gold : 'rgba(255,255,255,.25)');
+      if (g * pct > 0) { rr(244, y - rh * .32 + 4, Math.max(rh * .3, (bw - 8) * pct / 100 * g), rh * .64 - 8, rh * .17); ctx.fillStyle = win ? K.gold : col; ctx.fill(); }
+      txt(lab, 262, y + 2, fitSize(lab, n > 3 ? 30 : 34, bw - 40), '#fff', 'left', { stroke: 7, strokeColor: K.ink });
+      txt(Math.round(pct * g) + '%', 900, y + 2, n > 3 ? 40 : 46, win ? K.gold : '#fff', 'right', { stroke: 9, strokeColor: K.ink });
+    });
+  }
+  ctx.globalAlpha = 1;
+  if (o.handles && o.handles.length) {
+    const line = o.handles.join('  ·  '), sz = fitSize(line, 28, 860), y = top + ph + 40;
+    ctx.globalAlpha = clamp(eOut(seg(t, t0 + .4, t0 + .6)) * out);
+    const w = tw(line, sz) + 50; rr(540 - w / 2, y - 26, w, 52, 26); ctx.fillStyle = 'rgba(15,20,35,.72)'; ctx.fill();
+    txt(line, 540, y, sz, '#fff');
+    ctx.globalAlpha = 1;
+  }
+}
 // Golpe de zoom al empezar cada frase (un cambio visual cada ~1,5–2 s). Solo si el episodio pone EP.punch (p. ej. .03).
 // No mueve el HUD ni los subtítulos.
 let PUNCH_T = null;
@@ -311,18 +354,45 @@ function optionCards(t, FORK, iconFn, extra) {
     if (extra) extra(act, t, t0);
   }, -.015, b.col);
 }
+// Opciones del final como TARJETAS DIBUJADAS (cada una con lo que pasaría), lado a lado. Zona y 680–950 (segura también a la derecha).
+function endCards(t, E, FORK, iconFn) {
+  const n = FORK.length, grid = n > 3;
+  const w = grid ? 380 : n === 3 ? 262 : 380, h = grid ? 128 : 270;
+  FORK.forEach((b, i) => {
+    const s = pop(t, E + .35 + i * .12); if (s <= 0) return;
+    const cx = grid ? (i % 2 ? 760 : 320) : n === 3 ? [236, 540, 844][i] : (i ? 760 : 320);
+    const cy = grid ? (i < 2 ? 748 : 888) : 815;
+    withT(cx, cy, s * (1 + .03 * Math.sin(t * 6 + i * 2)), () => {
+      ctx.fillStyle = 'rgba(0,0,0,.3)'; rr(-w / 2 + 8, -h / 2 + 8, w, h, 28); ctx.fill();
+      rr(-w / 2, -h / 2, w, h, 28); fillStroke('#fff', 7, b.col);
+      if (grid) {
+        circle(-w / 2 + 70, 0, 54, b.col + '33', 0); withT(-w / 2 + 70, 0, .55, () => iconFn(i));
+        circle(-w / 2 + 30, -h / 2 + 24, 30, b.col, 6); txt(b.L, -w / 2 + 30, -h / 2 + 26, 38, '#fff', 'center', { stroke: 8, strokeColor: K.ink });
+        txt(b.short, -w / 2 + 140, 2, fitSize(b.short, 34, w - 160), K.ink, 'left');
+      } else {
+        const sc = n === 3 ? .78 : .95;
+        circle(0, -30, 92 * sc, b.col + '33', 0); withT(0, -30, sc, () => iconFn(i));
+        circle(-w / 2 + 34, -h / 2 + 34, 36, b.col, 6); txt(b.L, -w / 2 + 34, -h / 2 + 37, 46, '#fff', 'center', { stroke: 9, strokeColor: K.ink });
+        txt(b.short, 0, h / 2 - 34, fitSize(b.short, 34, w - 28), K.ink, 'center');
+      }
+    });
+  });
+}
 // pantalla final: letras + "comenta" + "los primeros salen en…" + botón de suscribirse con el cursor
 // o = { ask, tCom, tFirst, tSub }  (tiempos de historia; se alinean con la voz porque cada frase es su propio bloque)
 function endScreen(t, E, FORK, o) {
   if (t < E) return;
   ctx.fillStyle = `rgba(12,18,32,${.42 * eOut(seg(t, E, E + .4))})`; ctx.fillRect(0, 0, W, H);
   burst(540, 575, pop(t, E + .1), -.04, o.ask, FORK.length > 3 ? 74 : 90, K.pink, K.gold, 9);
-  const st = eOut(seg(t, E + .25, E + .55)); if (st > 0) { ctx.globalAlpha = st; rr(110, 740, 860, 270, 34); fillStroke('rgba(22,32,46,.85)', 6, K.ink); ctx.globalAlpha = 1; }
-  const n = FORK.length, r = n > 3 ? 66 : 70, step = n > 3 ? 213 : 285, x0 = 540 - step * (n - 1) / 2;
+  const st = o.icons ? 0 : eOut(seg(t, E + .25, E + .55)); if (st > 0) { ctx.globalAlpha = st; rr(110, 740, 860, 270, 34); fillStroke('rgba(22,32,46,.85)', 6, K.ink); ctx.globalAlpha = 1; }
+  const n = FORK.length;
+  if (o.icons) { endCards(t, E, FORK, o.icons); } else {
+  const r = n > 3 ? 66 : 70, step = n > 3 ? 213 : 285, x0 = 540 - step * (n - 1) / 2;
   FORK.forEach((b, i) => {
     const s = pop(t, E + .4 + i * .14); if (s <= 0) return;
     withT(x0 + i * step, 850, s * (1 + .05 * Math.sin(t * 6 + i * 2)), () => { circle(5, 7, r, 'rgba(0,0,0,.3)', 0); circle(0, 0, r, b.col, 8); txt(b.L, 0, 5, r * 1.33, '#fff', 'center', { stroke: 12, strokeColor: K.ink }); txt(b.short, 0, r + 38, fitSize(b.short, n > 3 ? 26 : 32, step - 26), '#fff', 'center', { stroke: 8, strokeColor: K.ink }); });
   });
+  }
   if (t > o.tCom && t < o.tFirst) pill(478, 1075, pop(t, o.tCom) * (1 + .03 * Math.sin(t * 6)), EP.T.comment, '#fff');
   if (t >= o.tFirst && t < o.tSub) pill(478, 1075, pop(t, o.tFirst) * (1 + .03 * Math.sin(t * 6)), EP.T.firstNext, K.gold);
   if (t >= o.tSub) {

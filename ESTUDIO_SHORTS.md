@@ -333,11 +333,11 @@ El dueño abrió sesión en Instagram y TikTok. Se buscó "top comment decides",
 ### 12.8 Pruebas, actualizadas (13 nov, 2 a. m.)
 Se mantienen las de 12.6, con estos cambios y agregados:
 - **A — decidido el 13 nov: esta serie sigue solo en YouTube; Instagram, TikTok y Facebook quedan para otra serie.** (Lo que se había propuesto: subir los mismos capítulos a Instagram Reels (y Facebook, que Instagram permite publicar a la vez), una cuenta por idioma. Con la evidencia de 12.7.1 es lo que más vistas puede dar con menos trabajo: el mismo mp4 vertical. El 11 nov se había decidido "por ahora no". Claude no crea cuentas sin el permiso del dueño.) Lo de 12.7 sirve para diseñar esa otra serie.
-- **B (motor, desde el Cap 9 / Ep 5): resultado del voto con barras y porcentaje** en los primeros 3 s, grande, encima de la acción (en vez del sello pequeño).
-- **C (motor): las opciones del final dibujadas**, una al lado de la otra, con la consecuencia visible, y no solo una lista de texto. Respeta "cierre corto".
-- **D (motor): HUD grande** (sustituye la prueba 2): dinero y meta con números gruesos, legibles en TV y en celular.
-- **E (guion, decisión del dueño): temporada con final.** "Temporada 1: de $100 a $1M en 30 capítulos", con "QUEDAN N" en el HUD. Le da fecha límite a la meta, como "30 días para la reunión".
-- **F (decisión del dueño): la etiqueta "IA".** Probar un capítulo sin "contenido alterado o sintético" y comparar "se quedaron para mirar" con el anterior, o dejarla como está. Ojo: YouTube podría ponerla solo si el audio de Gemini trae marca de agua (sin comprobar; ver la sección de la etiqueta, al principio). Si pasa, se ve en el reproductor y se anota.
+- **B (motor, listo el 13 nov: `voteBars`) resultado del voto con barras y porcentaje** en los primeros 3 s, grande, encima de la acción (en vez del sello pequeño).
+- **C (motor, listo: `EP.end.icons`) las opciones del final dibujadas**, una al lado de la otra, con la consecuencia visible, y no solo una lista de texto. Respeta "cierre corto".
+- **D (motor, listo: `EP.hud2`, `EP.left`) HUD grande** (sustituye la prueba 2): dinero y meta con números gruesos, legibles en TV y en celular.
+- **E — decidido el 13 nov: temporada con final.** "Temporada 1: de $100 a $1M en 30 capítulos", con "QUEDAN N" en el HUD. Le da fecha límite a la meta, como "30 días para la reunión".
+- **F — decidido el 13 nov: se prueba sin la etiqueta "IA" en el Cap 10 y el Ep 6** (un capítulo después de los cambios del motor, para no mezclarlos). Probar un capítulo sin "contenido alterado o sintético" y comparar "se quedaron para mirar" con el anterior, o dejarla como está. Ojo: YouTube podría ponerla solo si el audio de Gemini trae marca de agua (sin comprobar; ver la sección de la etiqueta, al principio). Si pasa, se ve en el reproductor y se anota.
 - La prueba 6 queda corregida por 12.7.4.
 
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
