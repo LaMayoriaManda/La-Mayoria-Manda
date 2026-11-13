@@ -332,7 +332,7 @@ El dueño abrió sesión en Instagram y TikTok. Se buscó "top comment decides",
 
 ### 12.8 Pruebas, actualizadas (13 nov, 2 a. m.)
 Se mantienen las de 12.6, con estos cambios y agregados:
-- **A (la de más peso, decisión del dueño): subir los mismos capítulos a Instagram Reels** (y Facebook, que Instagram permite publicar a la vez), una cuenta por idioma. Con la evidencia de 12.7.1 es lo que más vistas puede dar con menos trabajo: el mismo mp4 vertical. El 11 nov se había decidido "por ahora no". Claude no crea cuentas sin el permiso del dueño.
+- **A — decidido el 13 nov: esta serie sigue solo en YouTube; Instagram, TikTok y Facebook quedan para otra serie.** (Lo que se había propuesto: subir los mismos capítulos a Instagram Reels (y Facebook, que Instagram permite publicar a la vez), una cuenta por idioma. Con la evidencia de 12.7.1 es lo que más vistas puede dar con menos trabajo: el mismo mp4 vertical. El 11 nov se había decidido "por ahora no". Claude no crea cuentas sin el permiso del dueño.) Lo de 12.7 sirve para diseñar esa otra serie.
 - **B (motor, desde el Cap 9 / Ep 5): resultado del voto con barras y porcentaje** en los primeros 3 s, grande, encima de la acción (en vez del sello pequeño).
 - **C (motor): las opciones del final dibujadas**, una al lado de la otra, con la consecuencia visible, y no solo una lista de texto. Respeta "cierre corto".
 - **D (motor): HUD grande** (sustituye la prueba 2): dinero y meta con números gruesos, legibles en TV y en celular.
