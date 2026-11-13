@@ -306,6 +306,40 @@ El feed le da a cada capítulo una prueba de ~1.000 vistas con gente nueva (la m
 
 Lo que no se adopta: cambiar las letras por "el comentario más votado decide" (se pierde el conteo limpio y las opciones que escribimos nosotros). Sí se toma la idea de mostrar un comentario real en grande (prueba 4).
 
+### 12.7 Quinta ronda (13 nov, 2 a. m.): el mismo formato en Instagram, TikTok y YouTube
+El dueño abrió sesión en Instagram y TikTok. Se buscó "top comment decides", "el comentario con más likes decide" y "los comentarios deciden" en Instagram y en TikTok, y se compararon los mismos creadores en YouTube. Cifras del 13 nov.
+
+**1. El mismo video rinde entre 10 y 1.000 veces más en Instagram que en YouTube.**
+- **ChibiClipsTS** ("Historias animadas donde tú decides. El comentario con más likes elige qué pasa. Un capítulo nuevo cada día."): sube la misma serie animada en los dos lados. En Instagram (@chibiclipsts.es, 3.936 seguidores, 10 reels en ~2 semanas) cada reel hizo entre 15,2 mil y 618 mil vistas; "SEGUNDA VIDA · Capítulo 1" ("Moriste a los 35. Despiertas con 20, y te acuerdas de todo") hizo 618 mil. En YouTube, su canal en español (17 suscriptores) va de 6 a ~1,5 mil vistas por Short, y su canal en inglés (11 suscriptores) de 163 a 1,5 mil. El mismo capítulo ("Todos eligieron un poder. A ti te quedó el que nadie quiso · NIVEL 1") tiene **54,7 mil vistas en Instagram y 57 en YouTube**.
+- **@30daystofix** ("The Glow Up Project"; hecho con una herramienta de IA, Flashloop, que promociona en la bio): en Instagram, 12 reels de entre 1,2 M y 7,8 M de vistas y 349 mil seguidores en ~2 semanas (13 publicaciones). En TikTok, 13 videos de entre 89,7 mil y 705,9 mil vistas (36,8 mil seguidores). En YouTube no está el original; las copias que suben otros canales hacen entre 932 y 1,8 mil.
+- Conclusión: **la cárcel de 1.000 no es solo nuestro oficio**. Es como YouTube reparte hoy este tipo de Short (animado, sin cara, de serie). La búsqueda en YouTube lo confirma: decenas de Shorts nuevos sin cara se quedan en ~1.000 ("un centavo que se duplica o $1M", "¿qué puerta eliges?", "si hubieras invertido $100…"). Instagram Reels reparte este mismo formato muchísimo más.
+
+**2. Cómo está hecho @30daystofix (se miraron completos el Día 3, de 117 s, y el Día 6, de 134 s):**
+- Personaje con fecha límite y algo en juego: "James tiene 30 días hasta su reunión de exalumnos", y está Sarah (la que le gusta). Temporada cerrada: Día N de 30.
+- HUD grande, como de videojuego: DAYS LEFT 28 · GLOW-UP 3 %. Los números se leen sin esfuerzo (los nuestros, no: 12.1).
+- Primeros 3 s: cartel "DAY 6", una frase de resumen y **el resultado del voto en barras con porcentaje** (GYM 87 % / HAIR 13 %; "YOU PICKED: SHEETS 81 %").
+- Medio: el arreglo se ve en pantalla, con humor asqueroso y etiquetas cortas ("UNWASHED SINCE 2019", "NEXT STOP: THE HAIRLINE"), y tramas B (un amigo, mensajes con Sarah).
+- Final: pantalla partida con **las dos opciones dibujadas** (SKIN | HEADSET, cada una con James arreglado así), "COMMENT ONE WORD", "DAY 7 STARTS WITH YOUR CHOICE".
+- Votación: 2 opciones de una palabra, o "el comentario más votado decide". El comentario ganador del Día 3 tenía 250 mil me gusta: la gente vota **dando me gusta a un comentario** ("James takes a shower button ---->"), que cuesta un toque, no escribir.
+- Subtítulos de 1 a 3 palabras, grandes, en mayúsculas. Duración: más de 2 minutos.
+- El texto de la publicación repite la fórmula: Día N de 30, días que faltan, resultado con %, la pregunta, "síguenos para no perderte el Día 30". El Día 3 tuvo 17,8 mil envíos por mensaje (la señal que más pesa en Instagram, 12.4).
+
+**3. La plantilla se está copiando en español esta semana.** En TikTok: "Memo Glow Up" ("Faltan 21 días para ver a Camila", 9.988 me gusta), "Elige Tu Equipo" (2.523), "Alex | Tú decides su destino" (60), "HumanosvsIA" (187); son me gusta, TikTok no muestra vistas en la búsqueda. En Instagram, "Juan Desde Cero" (Juan tiene 377 pesos y tiene que llegar a la frontera; el comentario con más likes decide; "cada seguidor es un peso para Juan"): 599 y 7.416 vistas en sus 2 primeros reels. La ventaja de llegar primero se está cerrando; lo nuestro ya lleva 8 capítulos y tiene algo que las copias no tienen: dinero de verdad en el "Dato real" y un tablero que avanza.
+
+**4. Corrección a la prueba 6.** Un Short suelto de "¿qué pasa si inviertes $100…?" entraría en el grupo más lleno de YouTube (resultados de cientos a ~2 mil vistas). Si hay pieza suelta, que sea del mundo propio (los personajes, el tablero), no un dato de finanzas genérico.
+
+**5. Nuestros Shorts muestran "ⓘ IA" encima del video.** En el reproductor del Cap 8 aparece el botón "IA: El contenido se creó con IA" (y en la descripción, "Creado con IA"). Es por haber marcado "contenido alterado o sintético = Sí" (decisión del dueño, 11 nov). Según YouTube, esa etiqueta es para contenido realista que se pueda confundir con algo real; las animaciones no la necesitan y normalmente la llevan solo en la descripción. YouTube dice que la etiqueta no cambia las recomendaciones, pero el público la ve desde el primer segundo. Lo decide el dueño.
+
+### 12.8 Pruebas, actualizadas (13 nov, 2 a. m.)
+Se mantienen las de 12.6, con estos cambios y agregados:
+- **A (la de más peso, decisión del dueño): subir los mismos capítulos a Instagram Reels** (y Facebook, que Instagram permite publicar a la vez), una cuenta por idioma. Con la evidencia de 12.7.1 es lo que más vistas puede dar con menos trabajo: el mismo mp4 vertical. El 11 nov se había decidido "por ahora no". Claude no crea cuentas sin el permiso del dueño.
+- **B (motor, desde el Cap 9 / Ep 5): resultado del voto con barras y porcentaje** en los primeros 3 s, grande, encima de la acción (en vez del sello pequeño).
+- **C (motor): las opciones del final dibujadas**, una al lado de la otra, con la consecuencia visible, y no solo una lista de texto. Respeta "cierre corto".
+- **D (motor): HUD grande** (sustituye la prueba 2): dinero y meta con números gruesos, legibles en TV y en celular.
+- **E (guion, decisión del dueño): temporada con final.** "Temporada 1: de $100 a $1M en 30 capítulos", con "QUEDAN N" en el HUD. Le da fecha límite a la meta, como "30 días para la reunión".
+- **F (decisión del dueño): la etiqueta "IA".** Probar un capítulo sin "contenido alterado o sintético" y comparar "se quedaron para mirar" con el anterior, o dejarla como está.
+- La prueba 6 queda corregida por 12.7.4.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
@@ -334,6 +368,8 @@ Lo que no se adopta: cambiar las letras por "el comentario más votado decide" (
   - Shorts en TV: https://techcrunch.com/2026/05/14/youtube-viewers-watch-2-billion-hours-of-shorts-on-tvs-each-month/ · https://petapixel.com/2026/05/15/short-form-video-viewing-on-tv-surges-as-youtube-shorts-hit-2-billion-monthly-hours · https://www.thewrap.com/industry-news/tech/made-on-youtube-updates-2026/ · https://www.fastcompany.com/91611367/youtube-is-getting-in-on-the-microdrama-craze
   - Comentarios por cada 1.000 vistas: https://www.overseeros.com/blog/good-comment-to-view-ratio-youtube-shorts
   - Instagram (Mosseri, enero 2025): https://creatorflow.so/blog/instagram-algorithm/ · TikTok: https://metricool.com/tiktok-trends/ · https://www.tubefilter.com/2026/09/04/tiktok-polls-photo-carousel-live-comments/amp/
+  - Quinta ronda (12.7): https://www.instagram.com/chibiclipsts.es/reels/ · https://www.youtube.com/@ChibiClipsTS-ES/shorts · https://www.youtube.com/@ChibiClipsTS · https://www.instagram.com/30daystofix/reels/ (Día 3: /p/DfQk-jRRt7y/, Día 6: /p/DfXxfG7CNXI/, Día 10: /p/DfikBblRoon/) · https://www.tiktok.com/@30daystofix · https://www.instagram.com/juan.desdecero/ · copia en YouTube: https://www.youtube.com/watch?v=S5utPqvWcQA
+  - Etiquetas de IA: https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/ · https://androidcentral.com/apps-software/youtube-ai-synthetic-content-disclosure
 - Tercera ronda (12 nov): https://www.youtube.com/watch?v=ujVcstvp-RI · https://www.youtube.com/watch?v=OtbLL6OBNE4 · https://www.youtube.com/watch?v=kDcxEIDC5NA · https://www.youtube.com/watch?v=3tpaWHaiLQ8 · https://www.youtube.com/watch?v=mXl4mf6ckKc · https://www.youtube.com/shorts/7xS87iActkU · canal https://www.youtube.com/@RicksClips3000
 - Videos de vidIQ: https://www.youtube.com/watch?v=fEeZhVkvywI · https://www.youtube.com/watch?v=7vkhoCM67PU · https://www.youtube.com/watch?v=9z1ACpWW9do · https://www.youtube.com/watch?v=u5ZX-GhSots · https://www.youtube.com/watch?v=wPdb5hn4mKE · https://www.youtube.com/watch?v=UCrC5B3Soyc · https://www.youtube.com/watch?v=0-HBPwb3eLo · https://www.youtube.com/watch?v=X8V1g4xbi5k · https://www.youtube.com/watch?v=ye2T2FwubI4 · https://www.youtube.com/watch?v=rStytOzzLwo · https://www.youtube.com/watch?v=d_csri5M9xw · https://www.youtube.com/watch?v=We8TVsjs2B8 · https://www.youtube.com/watch?v=YsGz5Vx1vXE · https://www.youtube.com/watch?v=4AiM2nPdyQc · https://www.youtube.com/watch?v=M773IzklwzY · https://www.youtube.com/watch?v=mgqkfDBT7gU · https://www.youtube.com/watch?v=A6nGdWlcdaE · https://www.youtube.com/watch?v=FltNsyPXNdo
 - YouTube, cambios al Programa de Socios 2027: https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/
