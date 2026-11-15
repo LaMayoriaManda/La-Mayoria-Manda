@@ -1,6 +1,6 @@
 # La Mayoría Manda / Majority Rules — receta del proyecto
 
-Última actualización: 13 nov 2026, madrugada (cuarta y quinta ronda de estudio: **ESTUDIO_SHORTS.md, sección 12**, con 12.7 y 12.8 sobre Instagram y TikTok: más de la mitad del tiempo de reproducción es en TV, las series de "los comentarios deciden" hacen piso y no techo, y 8 pruebas para salir de la cárcel de 1.000; datos de Studio de los 4 últimos capítulos abajo). Antes, 12 nov (votos del Cap 7 y Ep 3 contados; **Cap 8 y Ep 4 hechos con la lista 9.6 del estudio y publicados**; Cap 8 prueba el cruce de 2 opciones; AI Studio cambió de pantalla: ver motor/VOZ.md). Antes, 11 nov (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess; estudio de 18 videos de vidIQ y segunda ronda con YouTube, Paddy Galloway y Jenny Hoyos en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md); corregida la nota de la etiqueta de IA; motor con sello rápido del voto y golpe de zoom opcionales). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
+Última actualización: 15 nov 2026 (sexta ronda de estudio: **ESTUDIO_SHORTS.md, sección 13**: Fable 5.2 contra Opus 5.5 rehaciendo un Short de Ricks Clips, el skill gratis de LABS y "monetizar con 1 video" de Ale Ferr; pasos nuevos: prueba del espectador aburrido, título = primera frase y control de cuadros quietos en `build.sh`). Antes, 13 nov, madrugada (cuarta y quinta ronda de estudio: **ESTUDIO_SHORTS.md, sección 12**, con 12.7 y 12.8 sobre Instagram y TikTok: más de la mitad del tiempo de reproducción es en TV, las series de "los comentarios deciden" hacen piso y no techo, y 8 pruebas para salir de la cárcel de 1.000; datos de Studio de los 4 últimos capítulos abajo). Antes, 12 nov (votos del Cap 7 y Ep 3 contados; **Cap 8 y Ep 4 hechos con la lista 9.6 del estudio y publicados**; Cap 8 prueba el cruce de 2 opciones; AI Studio cambió de pantalla: ver motor/VOZ.md). Antes, 11 nov (Cap 7 y Ep 3 publicados; retención real del Cap 6 y Ep 2; referencias vidIQ "cárcel de vistas" y @historiasinteresantess; estudio de 18 videos de vidIQ y segunda ronda con YouTube, Paddy Galloway y Jenny Hoyos en [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md); corregida la nota de la etiqueta de IA; motor con sello rápido del voto y golpe de zoom opcionales). Hecho con Claude. Este repositorio es la copia de seguridad del "motor" de los videos.
 
 ## Canales
 - **Español: La Mayoría Manda** (@LaMayoriaManda, UCj388VHkKAW28QWzsRxUbxw). Serie "Tu camino al millón".
@@ -63,7 +63,11 @@
    - HUD grande y cuenta regresiva: en `EP`, `hud2: true, left: 22` (N = 31 − capítulo) y en `EP.T`, `left: 'QUEDAN'` (inglés: `'LEFT'`). Sin esas claves, el HUD sale como antes.
    - Resultado del voto en barras con porcentaje, en vez de `voteStamp`: `voteBars(t, T_RES - .2, T_RES + 2.2, { title: '¡GANÓ LA C!', col: K.orange, win: 2, rows: [['A', 'Más zapatos', 4, K.blue], ['B', 'Tienda', 1, K.green], ['C', 'Patrocinar', 5, K.orange], ['D', 'Ahorrar', 1, K.pink]], handles: VOTES })`. Cada fila: letra, texto corto, votos válidos, color; `win` es el índice del ganador. Al contar votos, anotar los votos de **cada** opción.
    - Opciones del final dibujadas: en `EP.end`, agregar `icons: i => optIcon(i)` (la misma función que usan las tarjetas de opción). Salen como tarjetas lado a lado (2 o 3) o en 2 × 2 (4), entre y 680 y 950.
-7. Escribir el paquete de subida (`SUBIDA.md` / `UPLOAD.md`, como en cap6 y en2).
+   Desde el Cap 9 / Ep 5, en el guion (ESTUDIO_SHORTS.md 13.4), **antes de hacer la voz**:
+   - **Prueba del espectador aburrido**: Claude lee los `BLOCKS` como un espectador que se aburre muy rápido y marca cada frase en la que deslizaría al siguiente video, y cada frase que solo describe lo que ya se ve en pantalla. Esas frases se cortan o se reescriben (sin sumar palabras).
+   - Una pregunta abierta en la mitad (algo que se resuelve más adelante en el mismo capítulo), cambiando una frase, no agregando.
+   - Después del build: la línea "cuadros quietos ≥ 0,4 s" tiene que decir "ninguno" (salvo una pausa a propósito); si no, se agrega movimiento en ese tramo.
+7. Escribir el paquete de subida (`SUBIDA.md` / `UPLOAD.md`, como en cap6 y en2). **El título promete lo mismo que dice la primera frase del video** (ESTUDIO_SHORTS.md 13.3; el Cap 8 lo cumple: "Patrociné al PEOR equipo del país…" / "Le pones tu marca al peor equipo del país…").
 
 Los caps 1–5 y el Ep 1 usan el método anterior (cada carpeta con su copia del motor, voice/build.py y build_warp.py a mano).
 
@@ -95,6 +99,7 @@ Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** 
 - Comparar en el Cap 6 y el Ep 2 si el gancho que se entiende sin sonido sube el % que se queda.
 
 ## Lecciones
+- Estudiar videos (15 nov): vidIQ no tiene créditos hasta el 2 dic (la transcripción cuesta 5). Gratis: en la página del video, "Mostrar transcripción" y leer el panel desde Chrome (elementos `transcript-segment-view-model`), en trozos de ~1.000 caracteres. Si el video tiene doblaje automático, el panel trae el idioma original. Para saber cuáles son los "últimos añadidos" a CLAUDE MONEY: ordenar la playlist por "Fecha de carga (más recientes)" y volver a dejarla en "Manual".
 - **Ritmo (12 nov, ESTUDIO_SHORTS.md 11)**: `motor/medir.py` (lo imprime `build.sh`) mide palabras por segundo y silencio entre frases. Los 6 capítulos con el motor nuevo tienen 11–22 % de silencio y un hueco de ~2 s entre el s 11 y el 14 (el paso de la primera escena a la segunda). Desde el Cap 9 / Ep 5: silencio ≤ 10 %, ningún hueco > 1 s, `EP.tf = 1.0` y `EP.gf = .55`, y la primera frase de cada escena empieza al arrancar la inmersión. Más dos frases de personajes y un chiste seco cada ~10 s.
 - Voz (12 nov): AI Studio cambió de pantalla (Playground → "Create new dialog"; voz en "Speaker settings"; estilo en el menú "Style"; el texto se pone por JavaScript en el `textarea`). Paso a paso actualizado en motor/VOZ.md. Una sola toma por idioma salió bien: el alineador encontró todas las frases (25 en el Cap 8, 26 en el Ep 4).
 - Sonido (12 nov): el Ep 4 salió con pico de −0,8 dB después del AAC (el WAV estaba en −1,5). Se arregló con `CEIL_DB=-2.2 ./motor/build.sh en4` (techo más bajo solo para ese capítulo): −14,0 LUFS y −1,7 dB. Revisar siempre la línea "volumen" del final del build.
@@ -124,6 +129,7 @@ Los dos videos pierden público en los mismos dos tramos, y los Caps 7 y Ep 3 ti
   - El primer cuadro todavía pierde ~42 %: probar ganchos más fuertes (el reel de @historiasinteresantess arranca con una escena normal que se rompe a los 6 s).
 
 ## Videos de referencia estudiados (9 y 11 nov)
+Las rondas siguientes están en ESTUDIO_SHORTS.md: sección 11 (12 nov, Shorts animados con Claude), 12 (13 nov, cómo crecer, Instagram y TikTok) y **13 (15 nov: g russ, LABS y Ale Ferr)**.
 **Estudio completo de vidIQ (18 videos, 11 nov): [ESTUDIO_SHORTS.md](ESTUDIO_SHORTS.md)**, con las reglas convertidas para la serie, las reglas de dinero de 2027, la etiqueta de IA y la lista de cambios desde el Cap 8 / Ep 4 (sección 8).
 
 ### vidIQ, "Cómo escapar de TODA 'cárcel de vistas' en YouTube Shorts" (12:46, 263 mil vistas, 2 oct 2026): estudiado el 11 nov

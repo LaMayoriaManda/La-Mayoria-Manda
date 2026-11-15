@@ -1,6 +1,6 @@
 # Estudio de Shorts: lo que enseña vidIQ, aplicado a La Mayoría Manda
 
-Hecho el 11 nov 2026 con Claude (tercera ronda el 12 nov: sección 11; cuarta ronda el 13 nov: sección 12, con el diagnóstico de la cárcel de 1.000 y las pruebas para crecer). Se leyeron las transcripciones completas de 18 videos del canal de vidIQ (2,46 M de suscriptores), casi todos de 2026, y se comprobaron en fuentes oficiales los datos que cambian decisiones (monetización 2027 y etiqueta de IA). En una segunda ronda (sección 9) se sumaron YouTube mismo, Paddy Galloway, Jenny Hoyos (charla TED y entrevista) y las reglas de Instagram y TikTok. Las cifras de canales ajenos son las que dicen esas fuentes, no comprobadas aquí. La receta del día a día sigue en [RECETA.md](RECETA.md); este archivo es la base teórica y la lista de pruebas.
+Hecho el 11 nov 2026 con Claude (tercera ronda el 12 nov: sección 11; cuarta ronda el 13 nov: sección 12, con el diagnóstico de la cárcel de 1.000 y las pruebas para crecer; sexta ronda el 15 nov: sección 13, Fable 5.2 contra Opus 5.5, el skill gratis de LABS y monetizar con videos largos). Se leyeron las transcripciones completas de 18 videos del canal de vidIQ (2,46 M de suscriptores), casi todos de 2026, y se comprobaron en fuentes oficiales los datos que cambian decisiones (monetización 2027 y etiqueta de IA). En una segunda ronda (sección 9) se sumaron YouTube mismo, Paddy Galloway, Jenny Hoyos (charla TED y entrevista) y las reglas de Instagram y TikTok. Las cifras de canales ajenos son las que dicen esas fuentes, no comprobadas aquí. La receta del día a día sigue en [RECETA.md](RECETA.md); este archivo es la base teórica y la lista de pruebas.
 
 ## 1. Dónde estamos (11 nov)
 - El canal en español está en la **"cárcel de 1.000"**: los Caps 2–6 hicieron entre 885 y 1.222 vistas cada uno. El inglés va por debajo (Ep 2: ~820).
@@ -340,6 +340,84 @@ Se mantienen las de 12.6, con estos cambios y agregados:
 - **F — decidido el 13 nov: se prueba sin la etiqueta "IA" en el Cap 10 y el Ep 6** (un capítulo después de los cambios del motor, para no mezclarlos). Probar un capítulo sin "contenido alterado o sintético" y comparar "se quedaron para mirar" con el anterior, o dejarla como está. Ojo: YouTube podría ponerla solo si el audio de Gemini trae marca de agua (sin comprobar; ver la sección de la etiqueta, al principio). Si pasa, se ve en el reproductor y se anota.
 - La prueba 6 queda corregida por 12.7.4.
 
+## 13. Sexta ronda (15 nov): Fable 5.2 contra Opus 5.5 haciendo un Short de Ricks Clips, el skill gratis de LABS y "monetizar con 1 video"
+Pedido del dueño: "estudia este video" (el de g russ, abierto en su navegador) "y también los últimos dos que añadí a CLAUDE MONEY" (comprobado ordenando la playlist por fecha de carga: LABS y Ale Ferr, después del de Veloz Redes de 11.5). Se leyeron las 3 transcripciones completas desde el panel "Mostrar transcripción" de YouTube (el de LABS en su portugués original, no el doblaje automático), se miraron cuadros clave y se leyó entero el skill gratis que regala LABS. Las cifras ajenas son las que dicen ellos; no se comprobaron. Los tres venden algo (app, curso o club).
+
+### 13.1 g russ: el mismo audio de Ricks Clips, dos modelos (bOjNZnDvjZw, 7:20, 37,5 mil vistas en 5 días, canal de 5,5 mil)
+Tomó el audio de un Short de Ricks Clips (la montaña rusa del lazo doblado; "más de 7 millones de vistas", según él) y le pidió a su app de pago (Creatorize) que hiciera el video desde cero con un solo mensaje de 4 párrafos: el estilo, el audio, "no toques el audio", "cada toma con su palabra", personajes graciosos que actúan lo que dice el narrador, "la física explicada para que la entienda un niño", "engánchame en 2 s", "hazlo de punta a punta sin preguntarme nada". El mismo mensaje con Opus 5.5 y con Fable 5.2, los dos en esfuerzo medio.
+
+| | Opus 5.5 | Fable 5.2 |
+|---|---|---|
+| Tiempo total | 115 min (20 min menos) | 135 min |
+| Construcción | 48 min | 46 min |
+| Pasada del escenario | 21 min | 45 min (de ahí sale casi toda la diferencia) |
+| Tokens de salida | ~447.000 | ~382.000 |
+| Tokens en total (casi todo leído de caché) | 127 M | 78 M |
+| Imágenes compradas (Higgsfield) | 7 | 10 |
+| Tomas | 36 | 36 |
+| ¿Dejó el audio intacto? | **No**: salió 1 s más corto y con efectos de sonido encima (lo avisó al final; hubo que arreglarlo a mano) | **Sí**: vio antes de empezar que el estilo recorta pausas y mete efectos por defecto, y trabajó sobre el archivo original |
+| Golpes del martillo | a segundos fijos | **atados a las palabras** del narrador ("beats", "bottom", "long", "lazy") |
+| El lazo y la física | en la toma del apretón el lazo queda casi a oscuras | **lazo entero en cuadro** (se ve cómo se vuelve alto y flaco) y, en la explicación, **verde donde la curva es suave y rojo donde es cerrada**, con el carrito que se arrastra arriba |
+| Mejor en (según él) | el muñeco aplastado (un resorte por cabeza) y **el chiste del final** (el rival en su carrito aplastado) | el apretón y la explicación de la física |
+
+Ninguno hizo preguntas; los dos escribieron primero un plan de tomas (36 cada uno, cada corte en una palabra) y la app revisaba cuadros y mandaba correcciones. Su veredicto: subiría el de Fable (hizo lo que pedía el mensaje, se entiende mejor la física y gastó menos tokens). **Cuidado al leerlo**: es una sola prueba, de un solo intento por modelo, los dos corrieron a la vez en la misma PC, y la hace el dueño de la app que vende (en los comentarios se habla de planes de $67 y $97 además de Claude).
+
+**El guion original medido** (lo pasa entero al final, 5:34–6:40): 237 palabras en ~63 s = **3,76 palabras/s**; 36 tomas = **una imagen nueva cada 1,75 s**; 15 frases (~16 palabras cada una); "You see," dos veces para girar a la explicación. Es la fórmula de 11.2 al pie de la letra, y tiene dos cosas que todavía no usamos:
+- **El rival que sabotea y el sabotaje lo salva**: el rival copia el lazo, se ríe, entra de noche a apretarlo para que se rompa… y eso es justo lo que lo arregla, mientras al rival le pasa lo que le iba a pasar al dueño. Encaja con "el de enfrente" (trama B desde el Cap 8).
+- **Chiste seco de pregunta y respuesta**: "Does he know what he's doing? Not really." Dos frases de 5 y 2 palabras.
+
+Lo que dicen los comentarios (59): casi todos preguntan cuánto cuesta y si alcanza Claude Pro o hace falta Max; "no compres, el skill es gratis"; "el original parece hecho en Blender, lo tuyo es parecido, no igual". Confirma 11.1: ese estilo se está llenando de copias.
+
+### 13.2 LABS, "Hice 10 videos virales en Claude en 10 minutos" (qvFERA5avmc, 11:49, 132,9 mil vistas, 8 nov; el último añadido a la playlist) y su skill gratis
+Canal en portugués de Brasil (el audio en español es doblaje automático). Rehízo el estilo de Ricks Clips ("un canal nuevo de 200 M de vistas con 80 videos", según él) en 9 pasos:
+1. Entender qué lo hace funcionar: historias reales y absurdas en ~1 min, personaje 2D en mundo 3D con contorno negro. Las copias copian el personaje y olvidan **la cámara que nunca se queda quieta, las sombras que siguen a la luz y el color de cada escena** ("si no, parece una presentación de diapositivas").
+2. ~20 referencias, solo las mejores. Error común: "analiza este video" (Claude mira pocos cuadros y se pierde el movimiento → movimientos duros y genéricos). Hay que sacarle un cuadro por segundo. (Dice que 20 videos de 1 min son "casi 36.000 cuadros": eso es a 30 por segundo; a 1 por segundo serían 1.200.)
+3. Convertir lo visto en números con 3 herramientas: hoja con 60 cuadros juntos, medida del movimiento de cámara (acerca, aleja, corta) y medida de color, brillo, contraste y saturación. "La cámara se mueve despacio" es vago; "el zoom empieza en el cerdo, va lento y luego toma a los soldados" es una instrucción.
+4. Hacer una receta. 5. Transcribir las referencias (**cuidado: al bajar de YouTube puede venir el doblaje automático en vez del audio original**). Patrón: absurdo resumido → año y lugar → el problema escala → giro con dos palabras ("You see,") → cierre irónico. Su ejemplo: "un cerdo casi empieza una guerra entre EE. UU. e Inglaterra" (isla San Juan, 1859) → "el único muerto de esa guerra fue el cerdo", en 86 palabras para ~30 s.
+6. Convertirlo en skill. 7. Pegar el pedido en el chat de Claude (dice que el plan Pro alcanza para "10 a 15" videos si ya tienes el skill). 8. Voz: gratis con Voicebox o de pago con ElevenLabs conectado a Claude. 9. Pedir "3 videos más así" para corregir de a poco y al final `/skill-creator`.
+
+**El skill gratis ("cartoon-audio-short", leído completo)** está construido sobre el de Mr omi (11.5 nº 2: three.js r160 + toon.ts, licencia MIT). Reglas con números que sirven aunque nuestro estilo sea otro:
+- Guion a **~3,7 palabras/s** (20 s ≈ 75 palabras, 30 s ≈ 110, 60 s ≈ 220), frases de 8–15 palabras, números escritos como se dicen, **"nunca describas lo que el espectador ya está viendo"**, el giro con "But when…" / "You see," y una comparación de la vida diaria, y el remate irónico como últimas palabras.
+- Ideas: siempre 10, cada una con gancho (una paradoja dicha como hecho), giro, los 2–3 momentos visuales grandes y **"¿verdad o leyenda?"**, comprobado con una búsqueda antes de ofrecerla. Historias y tomas siempre propias: "nunca rehagas toma por toma el video de otro".
+- Imagen: **cada reacción visual cae 0–3 cuadros antes de su palabra**; tamaños de plano que cambian (primer plano en el gancho → plano general → dos personajes → detalle del objeto clave → cara de reacción → movimiento del lugar para el remate); **luz por tramo** (día normal, dorada para el drama, azul noche para la explicación); salto de tiempo = destello blanco de 6 cuadros; **el giro lleva "golpe"**: se corta la música, golpe grave, acercamiento con 3–5° de giro; nada quieto 4 cuadros seguidos; los personajes respiran y parpadean siempre; cortes secos solo cuando cambia el lugar o el tiempo.
+- Sonido: música a la mitad de la voz (−6 dB), efectos a la mitad o menos y con picos ≤ 0,7 del pico de la voz; una sola ganancia y un limitador; −14 LUFS y −1 dB de pico (como nosotros). Nosotros bajamos la música unos −10 dB mientras habla el narrador (`audio.py`); son dos maneras, no se cambia sin datos.
+- Control final: busca **tramos congelados de 0,4 s o más** y cuadros negros, y manda una hoja de cuadros antes del render largo (nosotros ya hacemos la hoja).
+- Render en WebGL por CPU: 3–10 s por cuadro (un Short de 30 s son 900 cuadros, 45–150 min). Nuestro motor 2D es mucho más rápido: no conviene cambiarse.
+
+**Voicebox** (github.com/jamiepine/voicebox, revisado el 15 nov): app gratis de licencia MIT para clonar voces en la computadora (8 motores, entre ellos Qwen3-TTS, Chatterbox y Kokoro); funciona sin tarjeta NVIDIA "pero más lento"; la página no confirma el español ni la licencia de cada modelo para uso comercial. Kokoro ya se probó y en español sonó plano. **Se sigue con Mako** (decisión del 11 nov).
+
+### 13.3 Ale Ferr, "Claude me Monetizó Mi Canal con 1 Video" (PT4E_7lABM0, 20:04, 17,3 mil vistas, 13 nov; el penúltimo añadido a la playlist)
+Es sobre **videos largos**, no Shorts: un canal suyo llegó a las 4.000 horas con su 2.º video (en pantalla: 60 mil vistas, 4,3 mil horas, +1.067 suscriptores; dice 73.000 vistas y 47.000 "visitas interesadas" (las vistas comprometidas de Studio) × ~6 min de media ≈ 4.700 h, la cuenta cuadra). No dice que **desde el 1 feb 2027 los canales nuevos necesitan 8.000 horas en 365 días** (sección 4) y recuerda algo que nos toca: **un Short con 1 M de vistas suma 0 horas** a ese requisito. No muestra el canal ni cómo hace que Claude edite (remite a otros videos).
+Lo que sirve para nosotros:
+- **La prueba del espectador aburrido** (gratis, aplicable ya): con el guion escrito, pedirle a Claude que lo lea como un espectador que se aburre muy rápido y marque cada frase en la que deslizaría al siguiente video; cortar o reescribir esas frases antes de hacer la voz.
+- **Preguntas abiertas en cadena**: "cada vez que cierras una pregunta, abres otra", para que nunca haya un momento de "ya sé cómo termina". Él lo hace en 20 min; en 52 s alcanza con una: el gancho ya abre una (el anticipo) y el cruce abre la del capítulo siguiente; falta una en la mitad, cambiando una frase y no agregando palabras.
+- **Lo que promete el título se cumple en la primera frase** (el Cap 8 ya lo hace: título "Patrociné al PEOR equipo del país…" y gancho "Le pones tu marca al peor equipo del país…"). Pasa a ser regla del paquete de subida.
+- Voz: escuchar el arranque como espectador (si aburre, cambiar estilo o velocidad) y revisar números, nombres y palabras en otro idioma (ya escribimos los números como se dicen).
+- Algo nuevo en pantalla cada pocos segundos; sin relleno en la intro; no abandonar cuando la gráfica está plana: YouTube primero lo muestra a pocos y, si se quedan, a más (sección 6).
+- Ideas desde los datos (outliers, temas que se repiten en 3–5 canales y **los comentarios**): nosotros ya dejamos que los comentarios manden y respondemos preguntas de votantes (el Cap 7 le respondió a @mark56yt).
+Lo que no sirve: **su prueba A/B de títulos no existe para Shorts** (Ayuda de YouTube, consultada el 15 nov: "A/B testing is not available for Shorts"; es para videos largos). Para nosotros la prueba sigue siendo capítulo contra capítulo (12.6).
+Cuenta para cuando el dueño decida sobre un video largo de temporada (sección 4; 30 capítulos × ~52 s ≈ 26 min): con 6 min de media por vista, 8.000 h serían ~80.000 vistas comprometidas en un año. No cambia nada hoy.
+
+### 13.4 Lo que cambia (desde el Cap 9 / Ep 5)
+Ya van cambios del motor en el Cap 9 / Ep 5 (12.8: barras del voto, opciones dibujadas, HUD grande). Para no mezclar pruebas, los cambios de guion entran ya (no cambian la imagen) y los visuales esperan a medir esos capítulos.
+**Ya:**
+1. **Prueba del espectador aburrido** antes de hacer la voz (paso nuevo en RECETA). Que también tache lo que **describe lo que ya se ve** en pantalla.
+2. **Título = primera frase**: el gancho dice lo mismo que el título (regla del paquete de subida).
+3. Ritmo: el guion de Ricks Clips (3,76 palabras/s) y el skill (3,7) confirman lo de 11.2 (~4 palabras/s) y la meta de 11.4 (silencio ≤ 10 %, ningún hueco > 1 s). Nosotros estamos en 2,15–3,13 (11.3), y la diferencia está sobre todo en los huecos entre bloques, no en que la voz hable más rápido.
+4. Un chiste seco de pregunta y respuesta ("¿Sabes lo que haces? Para nada.") cuenta como uno de los chistes de 11.4.4.
+5. **Control de cuadros quietos**: `build.sh` imprime ahora los tramos de 0,4 s o más en los que la imagen no cambia (ffmpeg `freezedetect`; meta: ninguno, salvo una pausa a propósito).
+**Después de medir el Cap 9 / Ep 5 (una cosa por vez):**
+6. **El dato real se muestra dentro de la escena con código de color** (verde lo que funciona, rojo lo que falla) y con el objeto entero en cuadro, en vez de tarjetas de texto (como la física de Fable; refuerza 11.2.6).
+7. **Golpes en la palabra**: el motor ya sabe cuándo empieza cada palabra (lo usa para los subtítulos); hacer que los golpes clave (sellos, contadores, caídas) caigan 0–3 cuadros antes de su palabra en vez de a segundos fijos dentro de la frase.
+8. **"Golpe" en el giro** (se corta la música, golpe grave, acercamiento con un poco de giro) y **luz por tramo** (azul noche en el dato real).
+9. Una idea de historia para "el de enfrente": que su trampa le salga al revés.
+**Decide el dueño:** probar un capítulo hecho con **Claude Fable 5.2** (se elige en el selector de modelo) y comparar con los hechos con Opus 5.5: si respetó todo lo pedido, cuánto tardó y cuántas correcciones hicieron falta. Ojo: la prueba de g russ es de alguien que vende la app y nuestro trabajo es distinto (editar un motor que ya existe, no hacer un video de cero).
+
+### 13.5 Notas por video (sexta ronda)
+1. **g russ, "Claude Fable 5.2 vs Opus 5.5 Makes RicksClips Short (INSANE RESULTS)"** (bOjNZnDvjZw, 37,5 mil, 10 nov): resumen en 13.1. El formato del video (IA contra IA contra el original, "comenta cuál ganó") le dio casi 7 veces su número de suscriptores en vistas en 5 días.
+2. **LABS, "Hice 10 videos virales en Claude en 10 minutos (Tutorial completo)"** (qvFERA5avmc, 132,9 mil, 8 nov; original en portugués): resumen en 13.2. Vende un curso y una comunidad ("más de 100 miembros").
+3. **Ale Ferr, "Claude me Monetizó Mi Canal con 1 Video"** (PT4E_7lABM0, 17,3 mil, 13 nov): resumen en 13.3. Vende un club ("más de 400 creadores").
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
@@ -359,6 +437,7 @@ Se mantienen las de 12.6, con estos cambios y agregados:
 16. **Lo que saben los canales sin rostro que más crecen** (FltNsyPXNdo, 31 jul): cuatro palancas, que son nicho con buen pago por anuncio (finanzas arriba), un formato repetible, autoridad prestada y videos largos para horas de reproducción.
 
 ## Fuentes
+- Sexta ronda (15 nov): https://www.youtube.com/watch?v=bOjNZnDvjZw · https://www.youtube.com/watch?v=qvFERA5avmc · https://www.youtube.com/watch?v=PT4E_7lABM0 · skill gratis de LABS: https://docs.google.com/document/d/1yhaHiQE2xSYkxWp666lvyFHSNe2shiZOQiizJOEiwkQ/mobilebasic · Voicebox: https://github.com/jamiepine/voicebox · Ayuda de YouTube, pruebas A/B de títulos y miniaturas (no disponibles para Shorts): https://support.google.com/youtube/answer/16391400
 - Cuarta ronda (13 nov):
   - Studio de los 4 capítulos (13 nov ~00:40): Cap 7 j7JK2UHwU_4, Ep 3 VCvlpZbgMb0, Cap 8 3bKZCITVevE, Ep 4 EuLlvr9OOFQ.
   - Series interactivas: https://www.youtube.com/@hazdev1/shorts · https://www.youtube.com/@Notstoferr/shorts · https://www.youtube.com/shorts/2v1kwSCphoI (raxdflipnote) · https://www.youtube.com/@raxdflipnote/shorts · https://www.youtube.com/shorts/3WtDfVOff0g (Koenigsegg)

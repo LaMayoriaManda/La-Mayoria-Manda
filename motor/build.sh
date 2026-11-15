@@ -24,4 +24,7 @@ echo "== 6/6 final";        ffmpeg -y -v error -i out/video.mp4 -i out/audio_fin
 node ../motor/render.js thumb
 ffmpeg -nostats -i out/final.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tail -2 | tr -s " " | paste -sd" " | sed "s/^/volumen (meta −14 LUFS, pico < −1 dB):/" || true
 python3 ../motor/medir.py || true
+# cuadros quietos: tramos de 0,4 s o más sin cambio de imagen (ESTUDIO_SHORTS.md 13.4; meta: ninguno, salvo una pausa a propósito)
+QUIETOS=$(ffmpeg -nostats -i out/final.mp4 -map 0:v -vf "freezedetect=n=-60dB:d=0.4" -f null - 2>&1 | grep -oE "freeze_(start|duration): [0-9.]+" | awk '{print $2}' | paste -d" " - - | awk '{printf "en el s %.1f (%.1f s) · ", $1, $2}' || true)
+echo "cuadros quietos ≥ 0,4 s (meta: ninguno): ${QUIETOS:-ninguno}"
 ffprobe -v error -show_entries format=duration -of csv=p=0 out/final.mp4 | xargs printf "listo: out/final.mp4 (%.1f s) + out/miniatura.jpg\n"
