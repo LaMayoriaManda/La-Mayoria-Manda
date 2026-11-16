@@ -63,5 +63,19 @@ def align_words(wav, words, lang):
     for wd, a, b in segs:
         base = re.sub(r'\(\d+\)$', '', wd)
         if k < len(toks) and base == toks[k]: out.append((words[k], a, b)); k += 1
+    miss = len(words) - k
+    if 0 < miss <= 3 and k > 0:
+        # (15 nov) A veces el decodificador no encuentra las últimas 1–3 palabras de la toma aunque se oyen (Cap 9: "tu letra").
+        # Se reparten, junto con la última palabra encontrada, hasta donde termina la voz (último tramo a menos de −35 dB del pico).
+        import numpy as np
+        x = np.frombuffer(raw, np.int16).astype(np.float64); fr = 160
+        e = np.sqrt(np.convolve(x * x, np.ones(fr) / fr, 'valid')[::fr]); pk = e.max()
+        t_end = (np.nonzero(e > pk * 10 ** (-35 / 20))[0][-1] + 1) * fr / 16000
+        w0, a0, _ = out.pop(); rest = [w0] + list(words[k:]); lens = [max(1, len(norm(w))) for w in rest]
+        t_end = max(t_end, a0 + .15 * len(rest)); acc = 0
+        for w, L in zip(rest, lens):
+            a = a0 + (t_end - a0) * acc / sum(lens); acc += L; out.append((w, a, a0 + (t_end - a0) * acc / sum(lens)))
+        print(f'(fa) las últimas {miss} palabras se repartieron hasta el final de la voz ({t_end:.2f} s)')
+        k = len(words)
     if k != len(words): raise RuntimeError(f'alineación incompleta: {k}/{len(words)} palabras')
     return out

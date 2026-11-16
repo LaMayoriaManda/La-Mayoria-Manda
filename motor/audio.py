@@ -199,6 +199,7 @@ LIB = {
     'crash': lambda: crash()[:int(.25 * SR)], 'ting': ting, 'swish': swish, 'boing': boing, 'chord': chord_mystery, 'tok': tok,
     'cashreg': cashreg, 'crunch': crunch, 'levelup': levelup, 'bling': blingc, 'cricket2': lambda: cricket(1.6),
     'crowd': lambda: env(crowd(2.2), [(0, 0), (.3, 1), (1.8, 1), (2.2, 0)]), 'applause': lambda: env(applause(2.0, 300), [(0, 0), (.2, 1), (1.6, .8), (2.0, 0)]),
+    'thunder': thunder, 'rain': lambda: env(rain(3.0), [(0, 0), (.4, 1), (2.6, 1), (3.0, 0)]),   # desde el Ep 5 (tormenta)
 }
 # señales automáticas del motor
 for t0 in ST['hops']: hop(t0)
@@ -222,7 +223,9 @@ for t0, name, g in ST['sfx']: add(fx, t0, LIB[name](), g)
 voice = np.zeros(N)
 for b, t0 in _W['starts'].items():
     _sr, v = wavfile.read(f'voice/p{int(b):02d}.wav'); v = v.astype(np.float64) / 32768
-    i = int(round(float(t0) * SR)); j = min(N, i + len(v)); voice[i:j] += v[:j - i]
+    i = int(round(float(t0) * SR))
+    if i < 0: v = v[-i:]; i = 0                 # (15 nov) el primer trozo puede empezar en −0,02 s (warp.py lo permite): se recorta
+    j = min(N, i + len(v)); voice[i:j] += v[:j - i]
 voice *= .84 / (np.abs(voice).max() + 1e-9)
 env_v = np.abs(voice); k = int(.25 * SR)
 env_v = np.convolve(env_v, np.ones(k) / k, mode='same'); env_v = np.minimum(1, env_v / (env_v.max() * .15 + 1e-9))

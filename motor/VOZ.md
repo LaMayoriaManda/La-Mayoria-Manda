@@ -51,7 +51,15 @@ b.onclick=async()=>{ const s=document.querySelector('audio').src; const i=s.inde
 document.body.appendChild(b);
 ```
 
-## 3. GitHub (página de subida de la rama de trabajo)
+**Cambio del 15 nov:** al terminar de generar, el `<audio>` de la página trae solo un trocito (0,04 s): la toma completa se reproduce aparte. Pulsar una vez **Play** en el reproductor de abajo (y pausar) hace que el `<audio>` cargue la toma entera (`data:audio/wav`, ~3,2 MB de texto para ~50 s); recién ahí sirve el botón COPIAR AUDIO. El reproductor queda tapado por el aviso de cookies: se puede ocultar con JavaScript (`.glue-cookie-notification-bar`) sin aceptarlo. El botón de descarga (Download) no responde a clics por código.
+
+### En la PC del dueño (Windows, desde el 15 nov): sin GitHub
+Con el motor instalado en la PC (ver RECETA, "Entorno local"), el audio va del portapapeles al archivo con PowerShell, después del clic real en COPIAR AUDIO:
+```powershell
+$c = Get-Clipboard -Raw; $p = 'LMMWAV:capN:'; if ($c.StartsWith($p)) { [IO.File]::WriteAllBytes('...\capN\voice\mako_raw.wav', [Convert]::FromBase64String($c.Substring($p.Length).Trim())) }; Set-Clipboard -Value ' '
+```
+
+## 3. GitHub (página de subida de la rama de trabajo; solo en el entorno de la nube)
 Abrir `https://github.com/LaMayoriaManda/La-Mayoria-Manda/upload/<rama>/capN/voice`, ejecutar esto, pulsar Ctrl+V:
 ```js
 window.__got=null; document.addEventListener('paste', e=>{ window.__got = e.clipboardData.getData('text/plain'); e.preventDefault(); }, true);
