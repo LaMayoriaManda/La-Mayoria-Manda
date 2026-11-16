@@ -1,0 +1,89 @@
+<template>
+  <style>
+    /* tintas: papel crema, azul marino (contorno y texto), cobalto, rosa (sombra corrida), amarillo (palabra clave), rojo (sellos) */
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f3e6c8; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .hl { position: absolute; left: 64px; white-space: nowrap; line-height: .92; font-family: "Playfair Display", serif; font-weight: 900;
+      color: #1b2340; text-shadow: 9px 9px 0 rgba(255, 79, 139, .85); }
+    #root .chip { position: absolute; top: 300px; height: 58px; padding: 16px 20px 0; border-radius: 10px; font-family: "JetBrains Mono", monospace;
+      font-weight: 800; font-size: 26px; line-height: 1; }
+    #root .cap { position: absolute; left: 60px; top: 1104px; width: 820px; padding: 24px 28px 20px; border-radius: 44px; background: #1b2340;
+      box-shadow: 9px 9px 0 #ff4f8b; color: #f3e6c8; font-size: 50px; line-height: 1.08; text-align: center; }
+    #root .cap b { color: #ffd23f; font-weight: 400; }
+    #root .stamp { position: absolute; left: 140px; top: 860px; width: 600px; height: 210px; border-radius: 26px; border: 12px solid #e8402c;
+      outline: 6px solid #e8402c; outline-offset: 10px; color: #e8402c; text-align: center; font-size: 104px; line-height: 186px; opacity: .93; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-scene" class="clip layer" data-start="0" data-duration="6.4">
+      <div id="hk-cam" class="layer">
+        <canvas id="hk-paper" width="1080" height="1920" style="position:absolute;left:0;top:0"></canvas>
+        <canvas id="hk-dots" width="1080" height="1920" style="position:absolute;left:0;top:0;mix-blend-mode:multiply"></canvas>
+        <!-- tabla de estatura de la foto de ficha -->
+        <div id="hk-chart" style="position:absolute;left:150px;top:760px;width:660px;height:420px;mix-blend-mode:multiply">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(#1b2340 0 4px, transparent 4px 60px)"></div>
+          <div style="position:absolute;left:8px;top:6px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:26px;color:#1b2340;line-height:60px">30 cm<br>25<br>20<br>15<br>10<br>5</div>
+        </div>
+        <img id="hk-rock" src="assets/img/rock.png" style="position:absolute;left:250px;top:790px;width:440px;height:330px" />
+        <div id="hk-plate" style="position:absolute;left:300px;top:1188px;width:480px;height:0px"></div>
+        <div id="hk-h1" class="hl" style="top:356px;font-size:88px">VENDIÓ</div>
+        <div id="hk-h2" class="hl" style="top:486px;font-size:136px"><span style="background:#ffd23f;padding:6px 14px 0">PIEDRAS</span></div>
+        <div id="hk-h3" class="hl" style="top:652px;font-size:80px">COMO MASCOTAS</div>
+      </div>
+      <div class="chip" style="left:60px;background:#1b2340;color:#f3e6c8">EXP. Nº 1975-001</div>
+      <div class="chip" style="left:420px;background:#2f5fd0;color:#f3e6c8">HISTORIA REAL</div>
+      <div id="hk-rec" class="chip" style="left:700px;background:#f3e6c8;color:#e8402c;border:4px solid #e8402c;padding-top:12px">● 1975</div>
+      <div id="hk-cap1" class="cap">Un hombre vendió <b>piedras</b>… como mascotas</div>
+      <div id="hk-cap2" class="cap">…y se hizo <b>millonario</b></div>
+      <div id="hk-stamp" class="stamp">MILLONARIO</div>
+      <div id="hk-flash" class="layer" style="background:#ffffff;opacity:0"></div>
+      <canvas id="hk-wipe" width="1080" height="1920" style="position:absolute;left:0;top:0"></canvas>
+    </div>
+  </div>
+  <script>
+    // papel (una vez): manchas suaves, grano, viñeta y un pliegue; todo con semilla fija
+    const rnd = (() => { let s = 1975; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+    { const c = document.querySelector("#hk-paper").getContext("2d");
+      c.fillStyle = "#f3e6c8"; c.fillRect(0, 0, 1080, 1920);
+      for (let i = 0; i < 70; i++) { const x = rnd() * 1080, y = rnd() * 1920, r = 80 + rnd() * 260; const g = c.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, rnd() < .5 ? "rgba(214,188,140,.18)" : "rgba(255,250,235,.22)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+      for (let i = 0; i < 2600; i++) { c.fillStyle = rnd() < .8 ? "rgba(120,96,60,.10)" : "rgba(27,35,64,.18)"; c.fillRect(rnd() * 1080, rnd() * 1920, 2, 2); }
+      const v = c.createRadialGradient(540, 960, 500, 540, 960, 1250); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(90,60,30,.32)"); c.fillStyle = v; c.fillRect(0, 0, 1080, 1920);
+      c.fillStyle = "rgba(120,90,50,.10)"; c.fillRect(538, 0, 4, 1920); }
+    // tramas de puntos: rosa en halo detrás de la piedra (15°) y cobalto apretado en los bordes (45°), sobreimpresas
+    function halftone(c, ang, step, col, dens) {
+      c.save(); c.translate(540, 960); c.rotate(ang * Math.PI / 180); c.fillStyle = col; c.beginPath();
+      for (let gy = -1400; gy < 1400; gy += step) for (let gx = -1400; gx < 1400; gx += step) {
+        const ca = Math.cos(ang * Math.PI / 180), sa = Math.sin(ang * Math.PI / 180), x = 540 + gx * ca - gy * sa, y = 960 + gx * sa + gy * ca;
+        const d = dens(x, y); if (d <= .02) continue; const r = Math.min(.72, d) * step * .7; c.moveTo(gx + r, gy); c.arc(gx, gy, r, 0, 7); }
+      c.fill(); c.restore();
+    }
+    { const c = document.querySelector("#hk-dots").getContext("2d");
+      halftone(c, 15, 24, "rgba(255,79,139,.75)", (x, y) => Math.max(0, 1 - Math.hypot(x - 540, (y - 990) * .8) / 520) * .9);
+      halftone(c, 45, 22, "rgba(47,95,208,.75)", (x, y) => { const e = Math.min(x, 1080 - x, y, 1920 - y); return Math.max(0, 1 - e / 110) * .7; }); }
+    // barrido de puntos (salida)
+    const wipe = document.querySelector("#hk-wipe").getContext("2d"), W = { k: 0 };
+    function drawWipe() { wipe.clearRect(0, 0, 1080, 1920); if (W.k <= 0) return; wipe.fillStyle = "#1b2340"; wipe.beginPath();
+      for (let y = 0; y < 2000; y += 90) for (let x = 0; x < 1160; x += 90) { const d = (x / 1080 + y / 1920) / 2, k = Math.max(0, Math.min(1, W.k * 2 - d)); if (k <= 0) continue; const r = k * 66; wipe.moveTo(x + r, y); wipe.arc(x, y, r, 0, 7); }
+      wipe.fill(); }
+    const tl = gsap.timeline({ paused: true });
+    // vida: empuje lento de cámara y un pulso al ritmo (0,6 %)
+    tl.fromTo("#hk-cam", { scale: 1, transformOrigin: "50% 52%" }, { scale: 1.06, duration: 6.4, ease: "none" }, 0);
+    tl.to("#hk-rock", { keyframes: { scaleY: [1, .96, 1.02, 1], scaleX: [1, 1.03, .99, 1] }, transformOrigin: "50% 90%", duration: .54, ease: "none", repeat: 10 }, 0);
+    tl.to("#hk-rec", { keyframes: { opacity: [1, .25, 1] }, duration: .8, ease: "none", repeat: 7 }, 0);
+    // "piedras": la foto de ficha (flash) y un acercamiento rápido
+    tl.fromTo("#hk-flash", { opacity: 0 }, { keyframes: { opacity: [.5, 0] }, duration: .3, ease: "power2.out" }, 2.42);
+    tl.to("#hk-cam", { keyframes: { x: [0, -10, 8, -4, 0] }, duration: .3, ease: "none" }, 2.42);
+    tl.fromTo("#hk-h2", { scale: 1 }, { keyframes: { scale: [1.12, 1] }, transformOrigin: "0% 50%", duration: .3, ease: "back.out(2)" }, 2.42);
+    tl.fromTo("#hk-cap1", { y: 0, opacity: 1 }, { keyframes: { y: [0, -8, 0] }, duration: .4, ease: "none" }, 0.12);
+    // "…y se hizo millonario": cambia el subtítulo y cae el sello
+    tl.fromTo("#hk-cap1", { opacity: 1 }, { opacity: 0, duration: .04, immediateRender: false }, 4.55);
+    tl.fromTo("#hk-cap2", { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: .38, ease: "back.out(1.8)" }, 4.55);
+    tl.fromTo("#hk-stamp", { opacity: 0, scale: 2.6, rotation: -14 }, { opacity: .93, scale: 1, rotation: -9, duration: .09, ease: "power2.in" }, 5.16);
+    tl.to("#hk-stamp", { keyframes: { scale: [1, 1.05, .98, 1] }, duration: .3, ease: "none" }, 5.25);
+    tl.to("#hk-cam", { keyframes: { x: [0, 22, -18, 12, -7, 3, 0], y: [0, -14, 10, -6, 3, 0, 0] }, duration: .45, ease: "none" }, 5.25);
+    tl.fromTo("#hk-flash", { opacity: 0 }, { keyframes: { opacity: [.4, 0] }, duration: .25, ease: "power2.out", immediateRender: false }, 5.25);
+    // salida con barrido de puntos
+    tl.fromTo(W, { k: 0 }, { k: 1, duration: .44, ease: "power2.in", onUpdate: drawWipe }, 5.95);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
