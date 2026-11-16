@@ -24,7 +24,7 @@ Orden de llegada (Studio solo da "hace N días"; dentro del mismo día, el orden
 5. @Nanally-b7g A (retenido para revisión, hace 2 días)
 6. @Abdiel-q3u A (retenido para revisión, hace 2 días)
 7. @tomategamesYT B ("La b", hace 12 h)
-Los 3 retenidos (@Rafael-h9u1m, @Nanally-b7g, @Abdiel-q3u) siguen "en espera" en Studio: aprobarlos solo con el OK del dueño.
+Los 3 retenidos (@Rafael-h9u1m, @Nanally-b7g, @Abdiel-q3u) se aprobaron en Studio el 15 nov, ~8:30 p. m. (OK del dueño). Ya publicados, Studio los ordena por hora real: Rafael, uhh_ahh, HolaXD, Nanally, MateoDuarte, Abdiel, tomategamesYT.
 Tres votantes pidieron "comprar más fábricas": es la opción A del Cruce 9 ("Lo piden en los comentarios…").
 
 ## Título

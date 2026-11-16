@@ -27,7 +27,7 @@ Order of arrival (Studio only shows "N days ago"; within the same day, the order
 7. @somerandomguyt A
 8. @n00bz-grug C (held for review, 2 days ago)
 9. @Iceydrago_ugvr C ("C please I was the first one on the last vid", edited, 1 day ago)
-The 4 held comments are still "held" in Studio: approve them only with the owner's OK.
+The 4 held comments were approved in Studio on Nov 15, ~8:30 pm (owner's OK).
 
 ## Title
 It Rained on Game Night… and I Sold Out ⛈️ Can the Comments Make $1M? (Ep. 5)
