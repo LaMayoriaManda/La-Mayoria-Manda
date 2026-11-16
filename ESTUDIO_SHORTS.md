@@ -418,6 +418,47 @@ Ya van cambios del motor en el Cap 9 / Ep 5 (12.8: barras del voto, opciones dib
 2. **LABS, "Hice 10 videos virales en Claude en 10 minutos (Tutorial completo)"** (qvFERA5avmc, 132,9 mil, 8 nov; original en portugués): resumen en 13.2. Vende un curso y una comunidad ("más de 100 miembros").
 3. **Ale Ferr, "Claude me Monetizó Mi Canal con 1 Video"** (PT4E_7lABM0, 17,3 mil, 13 nov): resumen en 13.3. Vende un club ("más de 400 creadores").
 
+## 14. Séptima ronda (15 nov, noche): cómo hacerlos más virales, para aplicar desde el Cap 10 / Ep 6
+Fuente: las guías instaladas `youtube-shorts` (ganchos, retención, subtítulos), `hook-writer` (11 mecanismos de gancho) y `viral-reverse-engineering` (por qué se comparte algo: Berger y Milkman, STEPPS). El dueño pidió estudiar con lo último del límite semanal y aplicarlo cuando se renueve.
+
+### 14.1 Lo que nos falta, dicho con nuestros números
+- **Viral = que lo compartan**, no que lo vean. Un video con buen gancho y **sin un motivo para mandárselo a alguien** se queda en vistas y se frena: es justo nuestro techo de 1.000–1.400.
+- Nuestros capítulos tienen el gancho (pregunta del voto) pero **ningún disparador para compartir**: para entenderlos hace falta haber visto el anterior, y nadie manda a un amigo el capítulo 9 de algo.
+- "Se quedaron para mirar": en el Ep 4 solo el 57 % (43 % pasó de largo; meta ≥ 75 %); % visto ~32–35 % (meta ≥ 70 %). Lo primero se arregla en el primer segundo; lo segundo, con un cambio cada 1–2 s y un video más corto.
+
+### 14.2 Los 6 disparadores para compartir (elegir y nombrar al menos uno por capítulo)
+1. **Emoción fuerte**: risa, asombro, nervios o indignación. "Qué lindo" no se comparte; "¡no puede ser!" sí.
+2. **Quedar bien** (moneda social): el "Dato real" sorprendente es esto si se dice como algo que nadie sabe.
+3. **Identidad**: "yo habría elegido la B": el voto ya lo tiene; hay que **decir en pantalla qué tipo de persona elige cada letra** ("A = arriesgado, B = prudente").
+4. **Utilidad**: un truco de dinero real que se pueda usar (una línea, con fuente).
+5. **"Ese eres tú"**: una situación que todos vivieron ("cuando el cliente dice 'te pago la otra semana'").
+6. **Historia**: que se pueda contar en una frase a otro ("un tipo empezó con $100 y los comentarios deciden si llega al millón").
+
+### 14.3 El gancho son 3 cosas a la vez en el primer segundo (y tiene que funcionar sin sonido)
+- **Imagen**: el personaje ya en plena acción, algo moviéndose; nunca un plano que "presenta" el lugar.
+- **Voz**: la primera frase ya es el gancho; nada de "en el capítulo anterior…".
+- **Texto en pantalla**: el gancho escrito, que se entienda solo, sin audio.
+- Escribir **5 ganchos por capítulo** con mecanismos distintos y quedarse con el mejor según la rúbrica 9.9:
+  curiosidad ("lo que pasó con el dinero no tiene nada que ver con la tienda"), contrario ("ahorrar fue el peor error de Leo"), números exactos ("$425.000 y solo quedan 6 capítulos"), escena en marcha ("son las 3 a. m. y la tienda está en llamas"), lo que está en juego ("si sale mal, vuelve a $0").
+- Regla de oro: **lo que promete el gancho tiene que pagarse** dentro del video. Prometer y no cumplir hace que YouTube lo muestre menos.
+
+### 14.4 Retención (que lo vean hasta el final)
+- Cortar el primer medio segundo si no pasa nada.
+- **Algo nuevo cada 1–2 s** (ya lo controla `freezedetect` en `build.sh`; en HyperFrames, mirar la hoja de cuadros).
+- El pedido de comentar dura **≤ 1,5 s** (3 s son el 10 % de un video de 30 s).
+- **Bucle**: la última frase lleva a la primera ("…¿y tú qué harías?" → primer cuadro con la misma pregunta abierta), para que al repetirse se vea entero dos veces.
+- Duración: 15–35 s (el Cap 10 a ~30 s, como estaba previsto).
+- Subtítulos: 2 líneas como máximo, 32–42 letras por línea, lejos de los bordes y de los botones de Shorts.
+
+### 14.5 Lista para el Cap 10 / Ep 6 (aplicar cuando se renueve el límite)
+1. Gancho real y de fecha: **"¡CAMBIO DE REGLAS: solo quedan 6 capítulos!"** (inglés: **"NEW RULE: double it or lose it"**), con el personaje en plena acción y el número grande en pantalla. Escribir los otros 4 ganchos y elegir con la rúbrica.
+2. Nombrar el disparador para compartir en el guion (en el Cap 10: emoción fuerte por el cambio de reglas + identidad en las opciones: "A = arriesgado…").
+3. Subtítulos que digan quién es el personaje en 3 palabras para el que llega nuevo, sin explicar los capítulos anteriores.
+4. Un chiste fuerte en la mitad (risa = emoción fuerte).
+5. Pedido de comentar ≤ 1,5 s y bucle al primer cuadro.
+6. Título = primera frase con palabras que se buscan (dinero, millón, reto).
+7. Medir a las 48 h en `datos/capitulos.csv`: "se quedaron" ≥ 75 % y % visto ≥ 50 % sería la primera mejora visible.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
