@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Archivo Black", sans-serif; }
+    #root .chip { position: absolute; top: 300px; height: 84px; padding: 22px 30px 0; border-radius: 42px; background: rgba(22, 32, 46, .92);
+      border: 6px solid #16202e; color: #ffffff; font-size: 38px; line-height: 1; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <!-- solo desde que termina el gancho: el primer cuadro queda limpio -->
+    <div id="hud-bar" class="clip" data-start="4.45" data-duration="8.95" style="position:absolute;left:0;top:0;width:1080px;height:400px">
+      <div id="hud-cap" class="chip" style="left:60px">CAP. 9 · <span style="color:#ff4f8b">QUEDAN 22</span></div>
+      <div id="hud-m1" class="chip" style="right:200px;color:#ffd23f">$125.000</div>
+      <div id="hud-m2" class="chip" style="right:200px;color:#3ccf7a;border-color:#3ccf7a">$325.000</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hud-cap", { y: -140 }, { y: 0, duration: 0.3, ease: "power3.out" }, 4.5);
+    tl.fromTo("#hud-m1", { y: -140 }, { y: 0, duration: 0.3, ease: "power3.out" }, 4.56);
+    tl.fromTo("#hud-m2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 6.4);
+    tl.fromTo("#hud-m1", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 6.4);
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

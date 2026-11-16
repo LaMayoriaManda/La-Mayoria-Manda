@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #86c5ff; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .bubble { position: absolute; left: 60px; top: 400px; width: 820px; padding: 30px 20px 24px; border-radius: 60px; background: #ffffff;
+      border: 9px solid #16202e; text-align: center; color: #16202e; font-size: 92px; line-height: 1.02; }
+    #root .tail { position: absolute; left: 410px; top: 664px; width: 0; height: 0; border-left: 40px solid transparent; border-right: 40px solid transparent;
+      border-top: 70px solid #16202e; }
+    #root .tail2 { position: absolute; left: 422px; top: 658px; width: 0; height: 0; border-left: 28px solid transparent; border-right: 28px solid transparent;
+      border-top: 52px solid #ffffff; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-scene" class="clip layer" data-start="0" data-duration="1.42">
+      <div id="s3-cam" class="layer">
+        <img id="s3-bg" class="img" src="assets/img/bg_out_blur.png" style="left:0;top:0;width:1080px;height:1920px" />
+        <img id="s3-rival" class="img" src="assets/img/rival_laugh.png" style="left:-85px;top:330px;width:1250px;height:1528px" />
+      </div>
+      <div id="s3-say">
+        <div class="tail"></div>
+        <div class="bubble"><span style="color:#9b6bff">¡AHORA TODO</span><br />ES MÍO!</div>
+        <div class="tail2"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // primer plano: se ríe en tu cara (golpe de zoom + temblor)
+    tl.fromTo("#s3-bg", { scale: 1.0, transformOrigin: "50% 50%" }, { scale: 1.05, duration: 1.42, ease: "none" }, 0);
+    tl.fromTo("#s3-rival", { scale: 1.0, transformOrigin: "50% 45%" }, { scale: 1.2, duration: 1.42, ease: "power1.out" }, 0);   // paralaje: él se viene encima, el fondo casi no
+    tl.fromTo("#s3-rival", { y: 0 }, { y: -26, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+    tl.to("#s3-cam", { keyframes: { x: [0, -14, 12, -8, 6, 0] }, duration: 0.3, ease: "none" }, 0.06);
+    tl.fromTo("#s3-say", { opacity: 0, scale: 0.5, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.6)" }, 0.04);
+    tl.to("#s3-say", { keyframes: { rotation: [0, -2, 2, -1, 0] }, duration: 0.8, ease: "none" }, 0.3);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

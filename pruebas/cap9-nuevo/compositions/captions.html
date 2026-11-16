@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Archivo Black", sans-serif; }
+    #root .grp { position: absolute; left: 0; width: 936px; text-align: center; white-space: nowrap; font-size: 80px; line-height: 1;
+      color: #ffffff; -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; opacity: 0; }
+    #root .grp span { display: inline-block; margin: 0 12px; }
+  </style>
+  <!-- Subtítulos en grupos de 2–4 palabras (frases de la voz del Cap 9); la palabra que suena se enciende. Tiempos: assets/audio/words.json -->
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-g1" class="grp" style="top:1110px;font-size:70px"><span id="cap-w1">TE</span><span id="cap-w2">PAGA</span><span id="cap-w3">$200.000…</span></div>
+    <div id="cap-g2" class="grp" style="top:1110px"><span id="cap-w4">Y</span><span id="cap-w5">PINTA</span><span id="cap-w6">SU</span><span id="cap-w7">NOMBRE</span></div>
+    <div id="cap-g3" class="grp" style="top:1110px"><span id="cap-w8">EN</span><span id="cap-w9">TU</span><span id="cap-w10">FÁBRICA</span></div>
+    <div id="cap-g4" class="grp" style="top:1110px"><span id="cap-w11">PERO</span><span id="cap-w12">HAY</span><span id="cap-w13">ALGO</span></div>
+    <div id="cap-g5" class="grp" style="top:1110px"><span id="cap-w14">QUE</span><span id="cap-w15">NO</span><span id="cap-w16">COMPRÓ</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // [grupo, entra, sale, [[palabra, empieza, color al sonar]]]
+    const G = [
+      ["#cap-g1", 4.86, 7.36, [["#cap-w1", 4.92, "#ffd23f"], ["#cap-w2", 5.01, "#ffd23f"], ["#cap-w3", 5.33, "#3ccf7a"]]],
+      ["#cap-g2", 7.44, 8.2, [["#cap-w4", 7.5, "#ffd23f"], ["#cap-w5", 7.56, "#ffd23f"], ["#cap-w6", 7.84, "#ffd23f"], ["#cap-w7", 7.98, "#c7b3ff"]]],
+      ["#cap-g3", 8.2, 9.14, [["#cap-w8", 8.24, "#ffd23f"], ["#cap-w9", 8.33, "#ffd23f"], ["#cap-w10", 8.43, "#c7b3ff"]]],
+      ["#cap-g4", 10.64, 11.32, [["#cap-w11", 10.68, "#ffd23f"], ["#cap-w12", 10.87, "#ffd23f"], ["#cap-w13", 11.09, "#ffd23f"]]],
+      ["#cap-g5", 11.32, 11.98, [["#cap-w14", 11.36, "#ffd23f"], ["#cap-w15", 11.54, "#ff5a5a"], ["#cap-w16", 11.94, "#ff5a5a"]]],
+    ];
+    for (const [g, a, b, ws] of G) {
+      tl.fromTo(g, { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2.4)" }, a);
+      for (const [w, t0, col] of ws) {
+        tl.fromTo(w, { color: "#ffffff", scale: 1 }, { color: col, scale: 1.14, duration: 0.08, ease: "power2.out" }, t0);
+        tl.fromTo(w, { scale: 1.14 }, { scale: 1, duration: 0.18, ease: "power2.out", immediateRender: false }, t0 + 0.08);
+      }
+      tl.to(g, { opacity: 0, duration: 0.1, ease: "power2.in" }, b - 0.1);
+      tl.set(g, { opacity: 0, visibility: "hidden" }, b);
+    }
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

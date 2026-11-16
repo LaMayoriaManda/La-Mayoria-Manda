@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #86c5ff; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .num { position: absolute; left: 0; width: 936px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; }
+    #root .card { position: absolute; left: 60px; top: 560px; width: 800px; padding: 34px 40px 30px; border-radius: 36px;
+      background: rgba(15, 20, 35, .9); border: 7px solid #16202e; }
+    #root .stamp { display: block; margin: 0 auto 26px; width: max-content; padding: 16px 40px 10px; border-radius: 18px; background: #ffffff;
+      border: 9px solid #2f9e5a; color: #2f9e5a; font-size: 84px; line-height: 1; }
+    #root .row { position: relative; height: 92px; margin-top: 16px; }
+    #root .row .lab { position: absolute; left: 24px; top: 24px; color: #fff; font-size: 40px; line-height: 1; z-index: 2; }
+    #root .row .pct { position: absolute; right: 24px; top: 20px; color: #fff; font-size: 48px; line-height: 1; z-index: 2; }
+    #root .row .track { position: absolute; inset: 0; border-radius: 22px; background: rgba(255, 255, 255, .12); }
+    #root .row .fill { position: absolute; left: 0; top: 0; height: 92px; border-radius: 22px; transform-origin: 0 50%; }
+    #root .handles { margin-top: 22px; text-align: center; color: #c9d1de; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.25; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="s2-scene" class="clip layer" data-start="0" data-duration="4.75">
+      <div id="s2-cam" class="layer">
+        <img id="s2-bg" class="img" src="assets/img/bg_out.png" style="left:0;top:0;width:1080px;height:1920px" />
+        <img id="s2-sign" class="img" src="assets/img/sign_tu.png" style="left:198px;top:604px;width:684px;height:198px" />
+        <div id="s2-wipe" style="position:absolute;left:198px;top:604px;width:684px;height:198px;overflow:hidden">
+          <img id="s2-sign2" class="img" src="assets/img/sign_rival.png" style="left:0;top:0;width:684px;height:198px" />
+        </div>
+        <img id="s2-roller" class="img" src="assets/img/roller.png" style="left:150px;top:560px;width:90px;height:324px" />
+        <div id="s2-fg" class="layer">
+          <img id="s2-you" class="img" src="assets/img/you_give.png" style="left:-150px;top:900px;width:760px;height:929px" />
+          <img id="s2-you2" class="img" src="assets/img/you_up.png" style="left:-150px;top:900px;width:760px;height:929px" />
+          <div id="s2-rivalwrap" style="position:absolute;left:470px;top:900px;width:760px;height:929px">
+            <img id="s2-rival" class="img" src="assets/img/rival_give.png" style="left:0;top:0;width:760px;height:929px" />
+          </div>
+          <img id="s2-cheque" class="img" src="assets/img/cheque.png" style="left:520px;top:1230px;width:360px;height:175px" />
+        </div>
+      </div>
+      <!-- monedas que saltan cuando entra el dinero -->
+      <div id="s2-coins" class="layer" data-layout-ignore style="z-index:5">
+        <img id="s2-c1" class="img" src="assets/img/coin.png" style="left:400px;top:540px;width:96px;height:96px;opacity:0" />
+        <img id="s2-c2" class="img" src="assets/img/coin.png" style="left:400px;top:540px;width:96px;height:96px;opacity:0" />
+        <img id="s2-c3" class="img" src="assets/img/coin.png" style="left:400px;top:540px;width:96px;height:96px;opacity:0" />
+        <img id="s2-c4" class="img" src="assets/img/coin.png" style="left:400px;top:540px;width:96px;height:96px;opacity:0" />
+        <img id="s2-c5" class="img" src="assets/img/coin.png" style="left:400px;top:540px;width:96px;height:96px;opacity:0" />
+        <img id="s2-c6" class="img" src="assets/img/coin.png" style="left:400px;top:540px;width:96px;height:96px;opacity:0" />
+        <img id="s2-c7" class="img" src="assets/img/coin.png" style="left:400px;top:540px;width:96px;height:96px;opacity:0" />
+        <img id="s2-c8" class="img" src="assets/img/coin.png" style="left:400px;top:540px;width:96px;height:96px;opacity:0" />
+      </div>
+      <!-- el dinero: contador grande, sobre una tarjeta oscura para que se lea encima del letrero -->
+      <div id="s2-cash" style="position:absolute;left:60px;top:430px;width:800px;height:300px;border-radius:36px;background:rgba(15,20,35,.97);border:7px solid #16202e"></div>
+      <div id="s2-money" class="num" style="top:470px;font-size:130px;color:#ffffff">$125.000</div>
+      <div id="s2-plus" class="num" style="top:622px;font-size:70px;color:#3ccf7a;-webkit-text-stroke:12px #16202e">+$200.000</div>
+      <!-- resultado del voto: 1,2 s, sin voz -->
+      <div id="s2-vote" class="card">
+        <div class="stamp">¡GANÓ LA A!</div>
+        <div class="row"><div class="track"></div><div id="s2-barA" class="fill" style="width:100%;background:#ffd23f"></div>
+          <div class="lab" style="color:#16202e">A · VENDER</div><div class="pct" style="color:#16202e">71 %</div></div>
+        <div class="row"><div class="track"></div><div id="s2-barB" class="fill" style="width:100%;background:#ff5a5a"></div>
+          <div class="lab">B · NO VENDER</div><div class="pct">29 %</div></div>
+        <div class="handles">@uhh_ahh · @HolaXD-n7g · @Rafael-h9u1m · @MateoDuarte-q6s · @Nanally-b7g</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // voto: entra de golpe, las barras crecen, se va a los 1,2 s
+    tl.fromTo("#s2-vote", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, 0);
+    tl.fromTo("#s2-barA", { scaleX: 0 }, { scaleX: 0.71, duration: 0.45, ease: "power3.out" }, 0.12);
+    tl.fromTo("#s2-barB", { scaleX: 0 }, { scaleX: 0.29, duration: 0.45, ease: "power3.out" }, 0.18);
+    tl.fromTo("#s2-vote", { y: 0 }, { y: -40, opacity: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, 1.1);
+    // cámara: plano general que se acerca despacio del de enfrente a ti
+    tl.fromTo("#s2-cam", { scale: 1.05, x: -30, transformOrigin: "50% 70%" }, { scale: 1.12, x: 30, duration: 2.9, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s2-rival", { y: 0 }, { y: -12, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+    tl.set("#s2-rivalwrap", { scaleX: -1 }, 0);   // mira hacia ti
+    // el cheque vuela de su mano a la tuya ("Te paga…")
+    tl.set("#s2-cheque", { rotation: 8 }, 0);
+    tl.to("#s2-cheque", { keyframes: { x: [0, -170, -330], y: [0, -150, -20], rotation: [8, -6, -10] }, duration: 0.6, ease: "power2.inOut" }, 0.5);
+    // tú: cuando te llega el cheque cambias de pose (brazos arriba) con un salto
+    tl.fromTo("#s2-you2", { opacity: 0 }, { opacity: 1, duration: 0.04 }, 1.08);
+    tl.fromTo("#s2-you", { opacity: 1 }, { opacity: 0, duration: 0.04, immediateRender: false }, 1.08);
+    tl.to("#s2-you2", { keyframes: { y: [0, -60, 0, -26, 0], scaleY: [0.9, 1.08, 0.94, 1.03, 1] }, transformOrigin: "50% 95%", duration: 0.8, ease: "none" }, 1.08);
+    // paralaje: los personajes se deslizan distinto que el fondo y el letrero
+    tl.fromTo("#s2-fg", { x: 30 }, { x: -30, duration: 2.9, ease: "sine.inOut" }, 0);
+    // monedas
+    [[-330, -90], [-230, -170], [-110, -210], [30, -220], [160, -200], [280, -150], [360, -60], [-380, 10]].forEach(([dx, dy], i) => {
+      tl.to(`#s2-c${i + 1}`, { keyframes: { x: [dx * 0.6, dx], y: [dy, dy + 520], rotation: [i * 40, i * 90], opacity: [1, 0], scale: [1, 0.9] }, duration: 0.9, ease: "power1.in" }, 1.95 + i * 0.02);
+    });
+    tl.to("#s2-cheque", { keyframes: { y: [-80, -20, -46, -20] }, duration: 0.7, ease: "none" }, 1.12);   // el cheque salta contigo
+    // el contador: $125.000 → $325.000
+    const money = { v: 125000 };
+    const fmt = v => "$" + String(Math.round(v / 1000) * 1000).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    tl.fromTo("#s2-cash", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 1.16);
+    tl.fromTo("#s2-money", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 1.18);
+    tl.fromTo(money, { v: 125000 }, { v: 325000, duration: 0.75, ease: "power2.out",
+      onUpdate: () => { document.querySelector("#s2-money").textContent = fmt(money.v); } }, 1.2);
+    tl.fromTo("#s2-money", { color: "#ffffff" }, { color: "#3ccf7a", duration: 0.08, immediateRender: false }, 1.95);
+    tl.fromTo("#s2-plus", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, 1.95);
+    tl.fromTo(["#s2-money", "#s2-plus", "#s2-cash"], { opacity: 1 }, { opacity: 0, duration: 0.18, immediateRender: false }, 2.75);
+    // "y pinta su nombre en tu fábrica": la cámara sube al letrero y el rodillo lo pinta de morado
+    tl.fromTo("#s2-cam", { scale: 1.12, x: 30, y: 0 }, { scale: 1.45, x: 0, y: 345, duration: 0.45, ease: "power3.inOut", immediateRender: false }, 2.9);
+    tl.fromTo("#s2-wipe", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "none" }, 3.1);
+    tl.fromTo("#s2-roller", { x: 0, opacity: 0 }, { x: 684, opacity: 1, duration: 1.2, ease: "none" }, 3.1);
+    tl.fromTo("#s2-roller", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 4.3);
+    tl.to("#s2-sign2", { keyframes: { scale: [1, 1.08, 1] }, duration: 0.3, ease: "power2.out" }, 4.3);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>
