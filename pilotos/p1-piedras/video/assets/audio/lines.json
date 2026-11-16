@@ -1,0 +1,682 @@
+{
+ "duration": 39.77,
+ "lines": [
+  {
+   "line": 1,
+   "text": "En mil novecientos setenta y cinco, un hombre vendió piedras… como mascotas.",
+   "start": 0.17,
+   "end": 4.33,
+   "words": [
+    {
+     "text": "En",
+     "start": 0.17,
+     "end": 0.32
+    },
+    {
+     "text": "mil",
+     "start": 0.32,
+     "end": 0.49
+    },
+    {
+     "text": "novecientos",
+     "start": 0.49,
+     "end": 0.93
+    },
+    {
+     "text": "setenta",
+     "start": 0.93,
+     "end": 1.23
+    },
+    {
+     "text": "y",
+     "start": 1.23,
+     "end": 1.28
+    },
+    {
+     "text": "cinco,",
+     "start": 1.28,
+     "end": 1.75
+    },
+    {
+     "text": "un",
+     "start": 1.75,
+     "end": 1.86
+    },
+    {
+     "text": "hombre",
+     "start": 1.86,
+     "end": 2.09
+    },
+    {
+     "text": "vendió",
+     "start": 2.09,
+     "end": 2.44
+    },
+    {
+     "text": "piedras…",
+     "start": 2.44,
+     "end": 3.21
+    },
+    {
+     "text": "como",
+     "start": 3.56,
+     "end": 3.74
+    },
+    {
+     "text": "mascotas.",
+     "start": 3.74,
+     "end": 4.33
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "text": "Y se hizo millonario.",
+   "start": 4.59,
+   "end": 6.21,
+   "words": [
+    {
+     "text": "Y",
+     "start": 4.59,
+     "end": 4.72
+    },
+    {
+     "text": "se",
+     "start": 4.72,
+     "end": 4.9
+    },
+    {
+     "text": "hizo",
+     "start": 4.9,
+     "end": 5.18
+    },
+    {
+     "text": "millonario.",
+     "start": 5.18,
+     "end": 6.21
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "text": "Sus amigos se quejaban de sus mascotas.",
+   "start": 6.47,
+   "end": 8.15,
+   "words": [
+    {
+     "text": "Sus",
+     "start": 6.47,
+     "end": 6.64
+    },
+    {
+     "text": "amigos",
+     "start": 6.64,
+     "end": 6.93
+    },
+    {
+     "text": "se",
+     "start": 6.93,
+     "end": 6.99
+    },
+    {
+     "text": "quejaban",
+     "start": 6.99,
+     "end": 7.37
+    },
+    {
+     "text": "de",
+     "start": 7.37,
+     "end": 7.43
+    },
+    {
+     "text": "sus",
+     "start": 7.43,
+     "end": 7.59
+    },
+    {
+     "text": "mascotas.",
+     "start": 7.59,
+     "end": 8.15
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "text": "Él dijo: «Yo tengo la mascota perfecta: una piedra.»",
+   "start": 8.41,
+   "end": 11.5,
+   "words": [
+    {
+     "text": "Él",
+     "start": 8.41,
+     "end": 8.52
+    },
+    {
+     "text": "dijo:",
+     "start": 8.52,
+     "end": 8.82
+    },
+    {
+     "text": "«Yo",
+     "start": 8.96,
+     "end": 9.09
+    },
+    {
+     "text": "tengo",
+     "start": 9.09,
+     "end": 9.34
+    },
+    {
+     "text": "la",
+     "start": 9.34,
+     "end": 9.41
+    },
+    {
+     "text": "mascota",
+     "start": 9.41,
+     "end": 9.79
+    },
+    {
+     "text": "perfecta:",
+     "start": 9.79,
+     "end": 10.32
+    },
+    {
+     "text": "una",
+     "start": 10.84,
+     "end": 11.08
+    },
+    {
+     "text": "piedra.»",
+     "start": 11.08,
+     "end": 11.5
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "text": "Todos se rieron.",
+   "start": 11.76,
+   "end": 12.57,
+   "words": [
+    {
+     "text": "Todos",
+     "start": 11.76,
+     "end": 11.99
+    },
+    {
+     "text": "se",
+     "start": 11.99,
+     "end": 12.14
+    },
+    {
+     "text": "rieron.",
+     "start": 12.14,
+     "end": 12.57
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "text": "Pero la metió en una cajita con agujeros… y le escribió un manual.",
+   "start": 12.83,
+   "end": 16.28,
+   "words": [
+    {
+     "text": "Pero",
+     "start": 12.83,
+     "end": 13.07
+    },
+    {
+     "text": "la",
+     "start": 13.07,
+     "end": 13.15
+    },
+    {
+     "text": "metió",
+     "start": 13.15,
+     "end": 13.46
+    },
+    {
+     "text": "en",
+     "start": 13.46,
+     "end": 13.53
+    },
+    {
+     "text": "una",
+     "start": 13.53,
+     "end": 13.81
+    },
+    {
+     "text": "cajita",
+     "start": 13.81,
+     "end": 14.2
+    },
+    {
+     "text": "con",
+     "start": 14.2,
+     "end": 14.36
+    },
+    {
+     "text": "agujeros…",
+     "start": 14.36,
+     "end": 14.87
+    },
+    {
+     "text": "y",
+     "start": 15.15,
+     "end": 15.25
+    },
+    {
+     "text": "le",
+     "start": 15.25,
+     "end": 15.33
+    },
+    {
+     "text": "escribió",
+     "start": 15.33,
+     "end": 15.8
+    },
+    {
+     "text": "un",
+     "start": 15.8,
+     "end": 15.86
+    },
+    {
+     "text": "manual.",
+     "start": 15.86,
+     "end": 16.28
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "text": "Se sienta. Se queda quieta. Venir… le cuesta más.",
+   "start": 16.54,
+   "end": 19.89,
+   "words": [
+    {
+     "text": "Se",
+     "start": 16.54,
+     "end": 16.66
+    },
+    {
+     "text": "sienta.",
+     "start": 16.66,
+     "end": 17.16
+    },
+    {
+     "text": "Se",
+     "start": 17.33,
+     "end": 17.43
+    },
+    {
+     "text": "queda",
+     "start": 17.43,
+     "end": 17.63
+    },
+    {
+     "text": "quieta.",
+     "start": 17.63,
+     "end": 18.13
+    },
+    {
+     "text": "Venir…",
+     "start": 18.77,
+     "end": 19.14
+    },
+    {
+     "text": "le",
+     "start": 19.14,
+     "end": 19.3
+    },
+    {
+     "text": "cuesta",
+     "start": 19.3,
+     "end": 19.61
+    },
+    {
+     "text": "más.",
+     "start": 19.61,
+     "end": 19.89
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "text": "¿Quién iba a pagar por eso?",
+   "start": 20.15,
+   "end": 21.26,
+   "words": [
+    {
+     "text": "¿Quién",
+     "start": 20.15,
+     "end": 20.35
+    },
+    {
+     "text": "iba",
+     "start": 20.35,
+     "end": 20.52
+    },
+    {
+     "text": "a",
+     "start": 20.52,
+     "end": 20.55
+    },
+    {
+     "text": "pagar",
+     "start": 20.55,
+     "end": 20.84
+    },
+    {
+     "text": "por",
+     "start": 20.84,
+     "end": 21.02
+    },
+    {
+     "text": "eso?",
+     "start": 21.02,
+     "end": 21.26
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "text": "Vendió un millón y medio.",
+   "start": 21.74,
+   "end": 23.42,
+   "words": [
+    {
+     "text": "Vendió",
+     "start": 21.74,
+     "end": 22.31
+    },
+    {
+     "text": "un",
+     "start": 22.31,
+     "end": 22.52
+    },
+    {
+     "text": "millón",
+     "start": 22.52,
+     "end": 22.9
+    },
+    {
+     "text": "y",
+     "start": 22.9,
+     "end": 22.98
+    },
+    {
+     "text": "medio.",
+     "start": 22.98,
+     "end": 23.42
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "text": "La piedra le costaba un centavo. La vendía a casi cuatro dólares.",
+   "start": 23.68,
+   "end": 27.05,
+   "words": [
+    {
+     "text": "La",
+     "start": 23.68,
+     "end": 23.76
+    },
+    {
+     "text": "piedra",
+     "start": 23.76,
+     "end": 24.02
+    },
+    {
+     "text": "le",
+     "start": 24.02,
+     "end": 24.12
+    },
+    {
+     "text": "costaba",
+     "start": 24.12,
+     "end": 24.64
+    },
+    {
+     "text": "un",
+     "start": 24.64,
+     "end": 24.79
+    },
+    {
+     "text": "centavo.",
+     "start": 24.79,
+     "end": 25.28
+    },
+    {
+     "text": "La",
+     "start": 25.46,
+     "end": 25.57
+    },
+    {
+     "text": "vendía",
+     "start": 25.57,
+     "end": 25.85
+    },
+    {
+     "text": "a",
+     "start": 25.85,
+     "end": 25.88
+    },
+    {
+     "text": "casi",
+     "start": 25.88,
+     "end": 26.12
+    },
+    {
+     "text": "cuatro",
+     "start": 26.12,
+     "end": 26.56
+    },
+    {
+     "text": "dólares.",
+     "start": 26.56,
+     "end": 27.05
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "text": "Dato real: no vendía piedras. Vendía un chiste para regalar.",
+   "start": 27.43,
+   "end": 30.81,
+   "words": [
+    {
+     "text": "Dato",
+     "start": 27.43,
+     "end": 27.67
+    },
+    {
+     "text": "real:",
+     "start": 27.67,
+     "end": 27.97
+    },
+    {
+     "text": "no",
+     "start": 28.18,
+     "end": 28.35
+    },
+    {
+     "text": "vendía",
+     "start": 28.35,
+     "end": 28.67
+    },
+    {
+     "text": "piedras.",
+     "start": 28.67,
+     "end": 29.1
+    },
+    {
+     "text": "Vendía",
+     "start": 29.1,
+     "end": 29.59
+    },
+    {
+     "text": "un",
+     "start": 29.59,
+     "end": 29.76
+    },
+    {
+     "text": "chiste",
+     "start": 29.76,
+     "end": 30.15
+    },
+    {
+     "text": "para",
+     "start": 30.15,
+     "end": 30.35
+    },
+    {
+     "text": "regalar.",
+     "start": 30.35,
+     "end": 30.81
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "text": "Después de Navidad, la moda se acabó… pero él ya era millonario.",
+   "start": 31.07,
+   "end": 34.32,
+   "words": [
+    {
+     "text": "Después",
+     "start": 31.07,
+     "end": 31.32
+    },
+    {
+     "text": "de",
+     "start": 31.32,
+     "end": 31.38
+    },
+    {
+     "text": "Navidad,",
+     "start": 31.38,
+     "end": 31.91
+    },
+    {
+     "text": "la",
+     "start": 31.91,
+     "end": 32.04
+    },
+    {
+     "text": "moda",
+     "start": 32.04,
+     "end": 32.25
+    },
+    {
+     "text": "se",
+     "start": 32.25,
+     "end": 32.34
+    },
+    {
+     "text": "acabó…",
+     "start": 32.34,
+     "end": 32.71
+    },
+    {
+     "text": "pero",
+     "start": 32.86,
+     "end": 33.07
+    },
+    {
+     "text": "él",
+     "start": 33.07,
+     "end": 33.23
+    },
+    {
+     "text": "ya",
+     "start": 33.41,
+     "end": 33.53
+    },
+    {
+     "text": "era",
+     "start": 33.53,
+     "end": 33.69
+    },
+    {
+     "text": "millonario.",
+     "start": 33.69,
+     "end": 34.32
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "text": "¿Tú habrías comprado una? A: sí. B: jamás.",
+   "start": 34.7,
+   "end": 37.62,
+   "words": [
+    {
+     "text": "¿Tú",
+     "start": 34.7,
+     "end": 34.83
+    },
+    {
+     "text": "habrías",
+     "start": 34.83,
+     "end": 35.09
+    },
+    {
+     "text": "comprado",
+     "start": 35.09,
+     "end": 35.5
+    },
+    {
+     "text": "una?",
+     "start": 35.5,
+     "end": 35.67
+    },
+    {
+     "text": "A:",
+     "start": 36.09,
+     "end": 36.36
+    },
+    {
+     "text": "sí.",
+     "start": 36.36,
+     "end": 36.71
+    },
+    {
+     "text": "B:",
+     "start": 36.87,
+     "end": 37.0
+    },
+    {
+     "text": "jamás.",
+     "start": 37.19,
+     "end": 37.62
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "text": "Comenta tu letra.",
+   "start": 37.88,
+   "end": 38.6,
+   "words": [
+    {
+     "text": "Comenta",
+     "start": 37.88,
+     "end": 38.17
+    },
+    {
+     "text": "tu",
+     "start": 38.17,
+     "end": 38.29
+    },
+    {
+     "text": "letra.",
+     "start": 38.29,
+     "end": 38.6
+    }
+   ]
+  }
+ ]
+}

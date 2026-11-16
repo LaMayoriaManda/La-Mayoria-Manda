@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e9dcc0; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .tagl { position: absolute; padding: 14px 24px 10px; border-radius: 30px; background: #16202e; color: #f6e7c8; font-size: 34px; line-height: 1; }
+    #root .card { position: absolute; left: 70px; top: 330px; width: 800px; padding: 28px 40px 22px; border-radius: 30px; background: #fff4dd;
+      border: 8px solid #16202e; }
+    #root .card .hd { text-align: center; font-family: "League Gothic", sans-serif; font-size: 84px; line-height: 1; color: #e8772e;
+      -webkit-text-stroke: 8px #16202e; paint-order: stroke fill; margin-bottom: 14px; }
+    #root .row { display: flex; justify-content: space-between; align-items: center; height: 104px; border-top: 4px dashed #c9a67a;
+      font-size: 56px; color: #16202e; }
+    #root .row .mk { font-size: 64px; }
+  </style>
+  <div id="root" data-composition-id="p3" data-width="1080" data-height="1920">
+    <div id="p3-scene" class="clip layer" data-start="0" data-duration="7.25">
+      <img id="p3-bg" class="img" src="assets/img/bg_bench.png" style="left:0;top:0;width:1080px;height:1920px" />
+      <div id="p3-fg" class="layer">
+        <img id="p3-boxc" class="img" src="assets/img/box_closed.png" style="left:230px;top:960px;width:600px;height:429px" />
+        <img id="p3-boxo" class="img" src="assets/img/box.png" style="left:230px;top:744px;width:600px;height:600px;opacity:0" />
+        <img id="p3-rock" class="img" src="assets/img/rock.png" style="left:390px;top:860px;width:300px;height:225px;opacity:0" />
+        <img id="p3-man" class="img" src="assets/img/manual.png" style="left:640px;top:880px;width:300px;height:375px;opacity:0" />
+      </div>
+      <div id="p3-holes" class="tagl" style="left:250px;top:800px">AGUJEROS PARA RESPIRAR ↓</div>
+      <div id="p3-card" class="card">
+        <div class="hd">MANUAL DE TU PIEDRA</div>
+        <div id="p3-r1" class="row"><span>SIÉNTATE</span><span class="mk" style="color:#2a9d8f">✓</span></div>
+        <div id="p3-r2" class="row"><span>QUÉDATE QUIETA</span><span class="mk" style="color:#2a9d8f">✓</span></div>
+        <div id="p3-r3" class="row"><span>VEN</span><span class="mk" style="color:#e85a4f">✗</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p3-bg", { scale: 1.03 }, { scale: 1.07, duration: 7.25, ease: "none" }, 0);
+    tl.fromTo("#p3-fg", { scale: 1, transformOrigin: "50% 62%" }, { scale: 1.12, duration: 3.6, ease: "power1.inOut" }, 0);
+    // la caja cae en la mesa
+    tl.fromTo("#p3-boxc", { y: -1100 }, { y: 0, duration: 0.35, ease: "power2.in" }, 0.05);
+    tl.to("#p3-boxc", { keyframes: { scaleY: [0.86, 1.06, 1], scaleX: [1.1, 0.96, 1] }, transformOrigin: "50% 95%", duration: 0.3, ease: "none" }, 0.4);
+    // "cajita": la piedra cae adentro y la caja se abre con paja
+    tl.fromTo("#p3-rock", { opacity: 0, y: -900, rotation: -30 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "power2.in" }, 0.95);
+    tl.fromTo("#p3-rock", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 1.35);
+    tl.fromTo("#p3-boxo", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 1.35);
+    tl.fromTo("#p3-boxc", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 1.35);
+    tl.to("#p3-boxo", { keyframes: { scaleY: [0.9, 1.05, 1] }, transformOrigin: "50% 95%", duration: 0.3, ease: "none" }, 1.36);
+    // "agujeros"
+    tl.fromTo("#p3-holes", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 1.6);
+    tl.fromTo("#p3-holes", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 2.5);
+    // "le escribió un manual"
+    tl.fromTo("#p3-man", { opacity: 0, x: 500, rotation: 20 }, { opacity: 1, x: 0, rotation: 8, duration: 0.35, ease: "power3.out" }, 2.55);
+    // el manual se abre: la tarjeta con lo que "aprende"
+    tl.fromTo("#p3-card", { opacity: 0, scale: 0.4, rotation: 8 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.3, ease: "back.out(1.8)" }, 3.55);
+    [["#p3-r1", 3.88], ["#p3-r2", 4.85], ["#p3-r3", 5.99]].forEach(([id, t0]) => {
+      tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.18, ease: "power3.out" }, t0);
+    });
+    tl.to("#p3-r3", { keyframes: { x: [0, -16, 14, -10, 8, 0] }, duration: 0.4, ease: "none" }, 6.82);   // "le cuesta más"
+    tl.to("#p3-boxo", { keyframes: { rotation: [0, -3, 3, -2, 0] }, transformOrigin: "50% 95%", duration: 0.5, ease: "none" }, 6.82);
+    window.__timelines["p3"] = tl;
+  </script>
+</template>

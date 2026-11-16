@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Archivo Black", sans-serif; }
+    #root .grp { position: absolute; left: 0; top: 1092px; width: 936px; text-align: center; white-space: nowrap; font-size: 74px; line-height: 1;
+      color: #ffffff; -webkit-text-stroke: 15px #16202e; paint-order: stroke fill; opacity: 0; }
+    #root .grp span { display: inline-block; margin: 0 11px; }
+  </style>
+  <!-- Generado por tools/captions.cjs desde assets/audio/lines.json -->
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-g1" class="grp"><span id="cap-w1">SUS</span><span id="cap-w2">AMIGOS</span></div>
+    <div id="cap-g2" class="grp"><span id="cap-w3">SE</span><span id="cap-w4">QUEJABAN</span></div>
+    <div id="cap-g3" class="grp"><span id="cap-w5">DE</span><span id="cap-w6">SUS</span><span id="cap-w7">MASCOTAS.</span></div>
+    <div id="cap-g4" class="grp"><span id="cap-w8">TODOS</span><span id="cap-w9">SE</span><span id="cap-w10">RIERON.</span></div>
+    <div id="cap-g5" class="grp"><span id="cap-w11">PERO</span><span id="cap-w12">LA</span><span id="cap-w13">METIÓ</span></div>
+    <div id="cap-g6" class="grp"><span id="cap-w14">EN</span><span id="cap-w15">UNA</span><span id="cap-w16">CAJITA</span></div>
+    <div id="cap-g7" class="grp"><span id="cap-w17">CON</span><span id="cap-w18">AGUJEROS…</span></div>
+    <div id="cap-g8" class="grp"><span id="cap-w19">Y</span><span id="cap-w20">LE</span><span id="cap-w21">ESCRIBIÓ</span></div>
+    <div id="cap-g9" class="grp"><span id="cap-w22">UN</span><span id="cap-w23">MANUAL.</span></div>
+    <div id="cap-g10" class="grp"><span id="cap-w24">DESPUÉS</span><span id="cap-w25">DE</span><span id="cap-w26">NAVIDAD,</span></div>
+    <div id="cap-g11" class="grp"><span id="cap-w27">LA</span><span id="cap-w28">MODA</span><span id="cap-w29">SE</span><span id="cap-w30">ACABÓ…</span></div>
+    <div id="cap-g12" class="grp"><span id="cap-w31">PERO</span><span id="cap-w32">ÉL</span></div>
+    <div id="cap-g13" class="grp"><span id="cap-w33">YA</span><span id="cap-w34">ERA</span><span id="cap-w35">MILLONARIO.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const G = [
+      ["#cap-g1", 6.42, 6.91, [["#cap-w1", 6.47], ["#cap-w2", 6.64]]],
+      ["#cap-g2", 6.88, 7.35, [["#cap-w3", 6.93], ["#cap-w4", 6.99]]],
+      ["#cap-g3", 7.32, 8.38, [["#cap-w5", 7.37], ["#cap-w6", 7.43], ["#cap-w7", 7.59]]],
+      ["#cap-g4", 11.71, 12.80, [["#cap-w8", 11.76], ["#cap-w9", 11.99], ["#cap-w10", 12.14]]],
+      ["#cap-g5", 12.78, 13.44, [["#cap-w11", 12.83], ["#cap-w12", 13.07], ["#cap-w13", 13.15]]],
+      ["#cap-g6", 13.41, 14.18, [["#cap-w14", 13.46], ["#cap-w15", 13.53], ["#cap-w16", 13.81]]],
+      ["#cap-g7", 14.15, 15.13, [["#cap-w17", 14.2], ["#cap-w18", 14.36]]],
+      ["#cap-g8", 15.10, 15.78, [["#cap-w19", 15.15], ["#cap-w20", 15.25], ["#cap-w21", 15.33]]],
+      ["#cap-g9", 15.75, 16.51, [["#cap-w22", 15.8], ["#cap-w23", 15.86]]],
+      ["#cap-g10", 31.02, 31.89, [["#cap-w24", 31.07], ["#cap-w25", 31.32], ["#cap-w26", 31.38]]],
+      ["#cap-g11", 31.86, 32.84, [["#cap-w27", 31.91], ["#cap-w28", 32.04], ["#cap-w29", 32.25], ["#cap-w30", 32.34]]],
+      ["#cap-g12", 32.81, 33.39, [["#cap-w31", 32.86], ["#cap-w32", 33.07]]],
+      ["#cap-g13", 33.36, 34.55, [["#cap-w33", 33.41], ["#cap-w34", 33.53], ["#cap-w35", 33.69]]],
+    ];
+    for (const [g, a, b, ws] of G) {
+      tl.fromTo(g, { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2.4)" }, a);
+      for (const [w, t0] of ws) {
+        tl.fromTo(w, { color: "#ffffff", scale: 1 }, { color: "#e8b730", scale: 1.14, duration: 0.08, ease: "power2.out" }, t0);
+        tl.fromTo(w, { scale: 1.14 }, { scale: 1, duration: 0.18, ease: "power2.out", immediateRender: false }, t0 + 0.08);
+      }
+      tl.to(g, { opacity: 0, duration: 0.08, ease: "power2.in" }, b - 0.08);
+      tl.set(g, { opacity: 0, visibility: "hidden" }, b);
+    }
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f2d7a6; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .bub { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: #ffffff; border: 7px solid #16202e; }
+    #root .bub img { position: absolute; left: 20px; top: 30px; width: 140px; height: auto; }
+    #root .say { position: absolute; left: 70px; top: 470px; width: 800px; padding: 26px 20px 20px; border-radius: 50px; background: #ffffff;
+      border: 8px solid #16202e; text-align: center; color: #16202e; font-size: 62px; line-height: 1.05; }
+    #root .ha { position: absolute; font-size: 64px; color: #e85a4f; -webkit-text-stroke: 10px #16202e; paint-order: stroke fill; }
+  </style>
+  <div id="root" data-composition-id="p2" data-width="1080" data-height="1920">
+    <div id="p2-scene" class="clip layer" data-start="0" data-duration="6.4">
+      <img id="p2-bg" class="img" src="assets/img/bg_bar.png" style="left:0;top:0;width:1080px;height:1920px" />
+      <div id="p2-fg" class="layer">
+        <img id="p2-f1" class="img" src="assets/img/f1.png" style="left:-120px;top:980px;width:600px;height:733px" />
+        <img id="p2-f1l" class="img" src="assets/img/f1_laugh.png" style="left:-120px;top:980px;width:600px;height:733px;opacity:0" />
+        <img id="p2-f2" class="img" src="assets/img/f2.png" style="left:600px;top:980px;width:600px;height:733px" />
+        <img id="p2-f2l" class="img" src="assets/img/f2_laugh.png" style="left:600px;top:980px;width:600px;height:733px;opacity:0" />
+        <img id="p2-gary" class="img" src="assets/img/gary_say.png" style="left:160px;top:960px;width:760px;height:929px;opacity:0" />
+      </div>
+      <div id="p2-b1" class="bub" style="left:60px;top:760px"><img src="assets/img/bowl.png" style="top:48px" /></div>
+      <div id="p2-b2" class="bub" style="left:420px;top:640px"><img src="assets/img/poop.png" style="left:35px;top:20px;width:120px" /></div>
+      <div id="p2-b3" class="bub" style="left:720px;top:760px"><img src="assets/img/leash.png" style="top:40px" /></div>
+      <div id="p2-say1" class="say">«TENGO LA MASCOTA<br /><span style="color:#c95f20">PERFECTA…»</span></div>
+      <div id="p2-say2" class="say">«…<span style="color:#c95f20">UNA PIEDRA</span>»<img src="assets/img/rock.png" style="display:block;margin:6px auto 0;width:240px;height:180px" /></div>
+      <div id="p2-ha1" class="ha" style="left:70px;top:820px">¡JA, JA!</div>
+      <div id="p2-ha2" class="ha" style="left:610px;top:760px">¡JAJAJA!</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p2-bg", { scale: 1.04, x: 0 }, { scale: 1.08, x: -20, duration: 6.4, ease: "none" }, 0);
+    tl.fromTo("#p2-fg", { scale: 1, x: 0, transformOrigin: "50% 80%" }, { scale: 1.08, x: 10, duration: 6.4, ease: "none" }, 0);
+    // sus amigos se quejan: tres burbujas (comida, caca, correa)
+    [["#p2-b1", 0.5], ["#p2-b2", 0.8], ["#p2-b3", 1.1]].forEach(([id, t0]) => {
+      tl.fromTo(id, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, t0);
+      tl.fromTo(id, { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 1.95);
+    });
+    tl.to(["#p2-f1", "#p2-f2"], { keyframes: { y: [0, 8, 0, 8, 0] }, duration: 1.6, ease: "none" }, 0.2);
+    // él entra: "Yo tengo la mascota perfecta… una piedra"
+    tl.fromTo("#p2-gary", { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 1.95);
+    tl.fromTo("#p2-say1", { opacity: 0, scale: 0.5, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 2.55);
+    tl.fromTo("#p2-say1", { opacity: 1 }, { opacity: 0, duration: 0.08, immediateRender: false }, 4.45);
+    tl.fromTo("#p2-say2", { opacity: 0, scale: 0.6, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.6)" }, 4.47);
+    tl.to("#p2-gary", { keyframes: { scaleY: [1, 0.92, 1.06, 1] }, transformOrigin: "50% 95%", duration: 0.35, ease: "none" }, 4.5);
+    tl.fromTo("#p2-say2", { opacity: 1 }, { opacity: 0, duration: 0.12, immediateRender: false }, 5.4);
+    // todos se ríen
+    tl.fromTo(["#p2-f1l", "#p2-f2l"], { opacity: 0 }, { opacity: 1, duration: 0.04 }, 5.4);
+    tl.fromTo(["#p2-f1", "#p2-f2"], { opacity: 1 }, { opacity: 0, duration: 0.04, immediateRender: false }, 5.4);
+    tl.to(["#p2-f1l", "#p2-f2l"], { keyframes: { y: [0, -30, 0, -30, 0, -20, 0] }, duration: 0.9, ease: "none" }, 5.42);
+    tl.fromTo(["#p2-ha1", "#p2-ha2"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.6)", stagger: 0.1 }, 5.45);
+    window.__timelines["p2"] = tl;
+  </script>
+</template>

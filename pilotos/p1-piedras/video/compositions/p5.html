@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #123c3a; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .big { position: absolute; left: 0; width: 936px; text-align: center; white-space: nowrap; line-height: .95;
+      font-family: "League Gothic", sans-serif; -webkit-text-stroke: 12px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 936px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 14px 28px 10px; border-radius: 40px; border: 6px solid #16202e; line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="p5" data-width="1080" data-height="1920">
+    <div id="p5-scene" class="clip layer" data-start="0" data-duration="7.25">
+      <!-- A: el dato real -->
+      <div id="p5-a" class="layer">
+        <div class="pill" style="top:320px"><span style="background:#e8b730;color:#16202e;font-size:46px">DATO REAL</span></div>
+        <div id="p5-t1" class="big" style="top:420px;font-size:120px;color:#f6e7c8">NO VENDÍA PIEDRAS</div>
+        <div id="p5-rockx" style="position:absolute;left:330px;top:560px;width:280px;height:210px">
+          <img src="assets/img/rock_plain.png" style="position:absolute;left:0;top:0;width:280px;height:210px" />
+          <div id="p5-x" style="position:absolute;left:30px;top:-10px;width:220px;height:220px;font-size:220px;line-height:1;color:#e85a4f;text-align:center;-webkit-text-stroke:10px #16202e;paint-order:stroke fill">✗</div>
+        </div>
+        <div id="p5-t2" class="big" style="top:810px;font-size:116px;color:#e8b730">VENDÍA UN CHISTE</div>
+        <div id="p5-t3" class="big" style="top:930px;font-size:116px;color:#e8b730">PARA REGALAR</div>
+        <img id="p5-gift" class="img" src="assets/img/gift.png" style="left:340px;top:1040px;width:260px;height:260px" />
+      </div>
+      <!-- B: Navidad, enero de 1976, liquidación… pero millonario -->
+      <div id="p5-b" class="layer" style="opacity:0;background:#f6e7c8">
+        <div id="p5-snow" class="layer" data-layout-ignore></div>
+        <img id="p5-tree" class="img" src="assets/img/tree.png" style="left:310px;top:560px;width:320px;height:560px" />
+        <img id="p5-g1" class="img" src="assets/img/gift.png" style="left:190px;top:1000px;width:170px;height:170px" />
+        <img id="p5-g2" class="img" src="assets/img/gift.png" style="left:600px;top:1010px;width:150px;height:150px" />
+        <div id="p5-cal" style="position:absolute;left:250px;top:360px;width:440px;height:330px;border-radius:24px;background:#ffffff;border:8px solid #16202e;text-align:center;overflow:hidden">
+          <div style="height:96px;background:#e85a4f;border-bottom:8px solid #16202e;color:#fff;font-size:58px;line-height:100px">ENERO</div>
+          <div style="font-family:'League Gothic',sans-serif;font-size:190px;line-height:220px;color:#16202e">1976</div>
+        </div>
+        <img id="p5-bin" class="img" src="assets/img/bin.png" style="left:230px;top:800px;width:480px;height:366px" />
+        <img id="p5-gary" class="img" src="assets/img/gary_up.png" style="left:120px;top:560px;width:700px;height:856px" />
+        <img id="p5-bills1" class="img" src="assets/img/bills.png" style="left:120px;top:1140px;width:340px;height:288px" />
+        <img id="p5-bills2" class="img" src="assets/img/bills.png" style="left:480px;top:1150px;width:340px;height:288px" />
+        <div id="p5-rich" class="pill" style="top:380px"><span style="background:#e8b730;color:#16202e;font-size:76px">MILLONARIO</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // nieve determinista para Navidad
+    const snow = document.querySelector("#p5-snow");
+    for (let i = 0; i < 28; i++) {
+      const d = document.createElement("div"); d.id = "p5-s" + i; const x = (i * 137) % 1040, s = 10 + (i * 7) % 14;
+      Object.assign(d.style, { position: "absolute", left: x + "px", top: "-40px", width: s + "px", height: s + "px", borderRadius: "50%", background: "#ffffff", border: "3px solid #c9d1de" });
+      snow.appendChild(d);
+      tl.fromTo(d, { y: -((i * 53) % 400) }, { y: 2000, duration: 3.0 + (i % 5) * 0.3, ease: "none" }, 3.8);
+    }
+    // A: dato real (con un acercamiento lento: nunca quieto)
+    tl.fromTo("#p5-a", { scale: 1, transformOrigin: "50% 40%" }, { scale: 1.1, duration: 3.8, ease: "none" }, 0);
+    tl.fromTo("#p5-t1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, 0.9);
+    tl.fromTo("#p5-rockx", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 0.95);
+    tl.fromTo("#p5-x", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power3.in" }, 1.35);
+    tl.fromTo("#p5-t2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 1.82);
+    tl.fromTo("#p5-t3", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 2.9);
+    tl.fromTo("#p5-gift", { opacity: 0, y: 200, rotation: -20 }, { opacity: 1, y: 0, rotation: 4, duration: 0.3, ease: "back.out(2)" }, 2.95);
+    tl.fromTo("#p5-a", { opacity: 1 }, { opacity: 0, duration: 0.08, immediateRender: false }, 3.78);
+    // B: Navidad → enero → liquidación → millonario
+    tl.fromTo("#p5-b", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.78);
+    tl.fromTo(["#p5-tree", "#p5-g1", "#p5-g2"], { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(1.8)", stagger: 0.06 }, 3.82);
+    tl.fromTo("#p5-cal", { opacity: 0, rotationX: -90, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, duration: 0.3, ease: "back.out(1.6)" }, 4.75);
+    tl.fromTo(["#p5-tree", "#p5-g1", "#p5-g2"], { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 5.05);
+    tl.fromTo("#p5-bin", { opacity: 0, y: 300 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(1.8)" }, 5.07);
+    tl.fromTo(["#p5-cal", "#p5-bin"], { opacity: 1 }, { opacity: 0, duration: 0.12, immediateRender: false }, 5.6);
+    tl.fromTo(["#p5-bills1", "#p5-bills2"], { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(2)", stagger: 0.05 }, 5.62);
+    tl.fromTo("#p5-gary", { opacity: 0, y: 400 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 5.65);
+    tl.to("#p5-gary", { keyframes: { y: [0, -50, 0, -40, 0, -30, 0] }, duration: 1.4, ease: "none" }, 6.0);
+    tl.fromTo("#p5-rich", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.24, ease: "back.out(2.2)" }, 6.42);
+    window.__timelines["p5"] = tl;
+  </script>
+</template>

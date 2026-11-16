@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6e7c8; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .big { position: absolute; left: 0; width: 936px; text-align: center; white-space: nowrap; line-height: .95;
+      font-family: "League Gothic", sans-serif; -webkit-text-stroke: 12px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 936px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 14px 28px 10px; border-radius: 40px; border: 6px solid #16202e; line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="p1" data-width="1080" data-height="1920">
+    <div id="p1-scene" class="clip layer" data-start="0" data-duration="6.35">
+      <div id="p1-rays" style="position:absolute;left:-560px;top:-140px;width:2200px;height:2200px;border-radius:50%;
+        background:repeating-conic-gradient(#f6e7c8 0deg 9deg, #f2d29a 9deg 18deg)"></div>
+      <div style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 560px 520px at 540px 1060px, rgba(255,255,255,.55), rgba(255,255,255,0) 70%)"></div>
+      <div id="p1-stage" class="layer">
+        <img id="p1-box" class="img" src="assets/img/box.png" style="left:200px;top:700px;width:680px;height:680px" />
+      </div>
+      <div id="p1-tag" class="pill" style="top:300px"><span style="background:#16202e;color:#f6e7c8;font-size:28px">NEGOCIOS QUE NO DEBERÍAN FUNCIONAR</span></div>
+      <div id="p1-t1" class="big" style="top:372px;font-size:150px;color:#e8772e">VENDIÓ PIEDRAS</div>
+      <div id="p1-t2" class="big" style="top:516px;font-size:124px;color:#ffffff">COMO MASCOTAS</div>
+      <div id="p1-year" class="pill" style="top:650px"><span style="background:#e8b730;color:#16202e;font-size:40px">1975 · HISTORIA REAL</span></div>
+      <div id="p1-rich" class="pill" style="top:650px"><span style="background:#2a9d8f;color:#ffffff;font-size:52px">…Y SE HIZO MILLONARIO</span></div>
+      <div id="p1-coins" class="layer" data-layout-ignore>
+        <img id="p1-c1" class="img" src="assets/img/coin.png" style="left:490px;top:1000px;width:100px;height:100px;opacity:0" />
+        <img id="p1-c2" class="img" src="assets/img/coin.png" style="left:490px;top:1000px;width:100px;height:100px;opacity:0" />
+        <img id="p1-c3" class="img" src="assets/img/coin.png" style="left:490px;top:1000px;width:100px;height:100px;opacity:0" />
+        <img id="p1-c4" class="img" src="assets/img/coin.png" style="left:490px;top:1000px;width:100px;height:100px;opacity:0" />
+        <img id="p1-c5" class="img" src="assets/img/coin.png" style="left:490px;top:1000px;width:100px;height:100px;opacity:0" />
+        <img id="p1-c6" class="img" src="assets/img/coin.png" style="left:490px;top:1000px;width:100px;height:100px;opacity:0" />
+        <img id="p1-b1" class="img" src="assets/img/bills.png" style="left:120px;top:1150px;width:240px;height:203px;opacity:0" />
+        <img id="p1-b2" class="img" src="assets/img/bills.png" style="left:700px;top:1150px;width:240px;height:203px;opacity:0" />
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p1-rays", { rotation: 0 }, { rotation: 24, duration: 6.35, ease: "none" }, 0);
+    tl.fromTo("#p1-stage", { scale: 1, transformOrigin: "50% 60%" }, { scale: 1.1, duration: 6.35, ease: "none" }, 0);
+    // la caja aterriza (cuadro 0 ya legible) y la piedra rebota en "piedras"
+    tl.to("#p1-box", { keyframes: { scaleY: [0.9, 1.06, 1], scaleX: [1.08, 0.97, 1] }, transformOrigin: "50% 92%", duration: 0.35, ease: "power1.out" }, 0);
+    tl.to("#p1-box", { keyframes: { y: [0, -40, 0, -14, 0] }, duration: 0.55, ease: "none" }, 2.44);
+    tl.to("#p1-box", { keyframes: { y: [0, -30, 0] }, duration: 0.35, ease: "none" }, 3.74);
+    tl.fromTo("#p1-t1", { scale: 1 }, { scale: 1.08, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 2.44);
+    tl.fromTo("#p1-t2", { scale: 1 }, { scale: 1.08, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 3.74);
+    // "…y se hizo millonario"
+    tl.fromTo("#p1-year", { opacity: 1 }, { opacity: 0, duration: 0.1, immediateRender: false }, 4.55);
+    tl.fromTo("#p1-rich", { opacity: 0, scale: 1.6, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.24, ease: "back.out(2.2)" }, 4.59);
+    [[-420, -160], [-300, -240], [-150, -200], [170, -220], [330, -250], [440, -150]].forEach(([dx, dy], i) => {
+      tl.to(`#p1-c${i + 1}`, { keyframes: { x: [dx * 0.6, dx], y: [dy, dy + 900], rotation: [i * 60, i * 160], opacity: [1, 1] }, duration: 1.3, ease: "power1.in" }, 5.18 + i * 0.03);
+    });
+    tl.to(["#p1-b1", "#p1-b2"], { keyframes: { opacity: [1, 1], y: [-60, 0], rotation: [-8, 4] }, duration: 0.5, ease: "back.out(2)" }, 5.25);
+    window.__timelines["p1"] = tl;
+  </script>
+</template>
