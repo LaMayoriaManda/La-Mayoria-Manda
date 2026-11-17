@@ -15,7 +15,7 @@ Cuándo: 17 nov, 4:00 p. m. de Caracas (o cuando diga el dueño). Video relacion
 **A 1 · B 2 · C 0 · D 1** (4 votos). Ganó la B: tu tienda en línea.
 1. @HolaXD-n7g B ("Mejor la B")
 2. @NachoGastonFranco B ("La B")
-3. @Blaiceryt A (**retenido para revisión** en Studio: falta aprobarlo; sale en las barras y en la tira de nombres)
+3. @Blaiceryt A (estaba retenido para revisión en Studio: aprobado con el OK del dueño, 17 nov ~0:15 a. m.)
 4. @XimenaCaballero-r6d D
 
 ## Título
