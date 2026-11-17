@@ -23,6 +23,7 @@ const OUT = path.resolve(outRel);
     R.you_point = png(900, 1100, you({ pose: 'give', face: 'happy' }));
     R.bills = png(360, 300, () => bills(180, 270, 1.8, 6));
     R.coin = png(120, 120, () => coin2(60, 60, 48, 0));
+    for (const c of ['blue', 'green', 'orange']) R['cust_' + c] = png(900, 1100, () => pawnChar(450, 1060, 3, { c, pose: 'up', face: 'happy', shadow: false, t }));
     if (typeof rival === 'function') {
       R.rival_laugh = png(900, 1100, () => rival(450, 1060, 3, t, { pose: 'up', face: 'happy', label: false }));
       R.rival_hard = png(900, 1100, () => rival(450, 1060, 3, t, { pose: 'hold', face: 'sad', sweat: true, hard: true, label: false }));

@@ -1,0 +1,201 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; color: #16202e; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .t { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 18px 36px 12px; border-radius: 60px; border: 8px solid #16202e; line-height: 1; }
+    /* voto */
+    #root .bar { position: absolute; left: 120px; width: 840px; height: 104px; border-radius: 26px; background: #232a45; border: 7px solid #16202e; overflow: hidden; }
+    #root .bar .fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 18px; transform-origin: 0 50%; }
+    #root .bar .lb { position: absolute; left: 26px; top: 26px; font-size: 44px; color: #ffffff; white-space: nowrap; }
+    #root .bar .pc { position: absolute; right: 26px; top: 26px; font-size: 44px; color: #ffffff; }
+    #root .names { position: absolute; left: 60px; width: 960px; top: 1110px; text-align: center; font: 30px/1.5 "Archivo Black", sans-serif; color: #c7d0ff; }
+    /* teléfono de la tienda */
+    #root .phone { position: absolute; left: 230px; top: 330px; width: 620px; height: 940px; border-radius: 70px; background: #16202e; padding: 26px; }
+    #root .screen { position: relative; width: 100%; height: 100%; border-radius: 48px; background: #fff7fb; overflow: hidden; }
+    #root .site { position: absolute; left: 0; top: 0; width: 100%; height: 120px; background: #ff4f8b; color: #fff; font-size: 44px; line-height: 132px; text-align: center; }
+    #root .stat { position: absolute; left: 30px; width: 508px; height: 110px; border-radius: 24px; border: 6px solid #16202e; background: #ffffff;
+      font-size: 40px; line-height: 104px; padding-left: 28px; white-space: nowrap; }
+    #root .stat b { position: absolute; right: 26px; top: 0; }
+    #root .notif { position: absolute; left: 22px; top: 18px; width: 524px; height: 150px; border-radius: 30px; background: #ffffff; border: 6px solid #16202e;
+      box-shadow: 0 14px 0 rgba(0,0,0,.25); font-size: 36px; padding: 26px 0 0 30px; line-height: 1.25; }
+    #root .notif small { display: block; font-size: 30px; color: #ff4f8b; }
+    #root .cart { position: absolute; width: 120px; height: 100px; }
+    /* opciones del cierre */
+    #root .opt { position: absolute; width: 450px; height: 330px; border-radius: 36px; border: 9px solid #16202e; background: #ffffff; text-align: center; }
+    #root .opt .L { display: block; margin: 22px auto 0; width: 104px; height: 104px; border-radius: 50%; border: 7px solid #16202e; font-size: 66px; line-height: 100px; color: #fff; }
+    #root .opt .n { display: block; margin-top: 18px; font-size: 40px; line-height: 1.05; padding: 0 18px; }
+    #root .opt .k { position: absolute; left: 0; bottom: 20px; width: 100%; font-size: 30px; letter-spacing: 2px; }
+  </style>
+  <div id="root" data-composition-id="historia" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="ic-cart" viewBox="0 0 120 100"><path d="M6 10h18l14 52h56l14-38H30" fill="none" stroke="#16202e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M34 22h76l-14 40H40z" fill="currentColor" stroke="#16202e" stroke-width="7" stroke-linejoin="round"/><circle cx="46" cy="84" r="10" fill="#16202e"/><circle cx="88" cy="84" r="10" fill="#16202e"/></symbol>
+    </svg>
+
+    <!-- V · el voto en 1,2 s (sin voz) -->
+    <div id="v" class="clip layer" data-start="0" data-duration="1.25" style="background:radial-gradient(ellipse at 50% 40%, #2b2160, #0b0e1a 70%)">
+      <div class="pill" style="top:250px"><span style="background:#ffffff;font-size:34px">DE $100 A $1M · LOS COMENTARIOS DECIDEN</span></div>
+      <div id="v-title" class="t" style="top:360px;font-size:120px;color:#3ccf7a">¡GANÓ LA B!</div>
+      <div class="bar" style="top:520px"><div id="v-fa" class="fill" style="width:25%;background:#5b7cff"></div><div class="lb">A · 2 fábricas más</div><div class="pc">25%</div></div>
+      <div class="bar" style="top:650px;border-color:#ffd23f"><div id="v-fb" class="fill" style="width:50%;background:#3ccf7a"></div><div class="lb">B · Tienda en línea</div><div class="pc">50%</div></div>
+      <div class="bar" style="top:780px"><div id="v-fc" class="fill" style="width:1%;background:#ff9f2e"></div><div class="lb">C · Zapatillas de correr</div><div class="pc">0%</div></div>
+      <div class="bar" style="top:910px"><div id="v-fd" class="fill" style="width:25%;background:#9b6bff"></div><div class="lb">D · Un famoso</div><div class="pc">25%</div></div>
+      <div id="v-names" class="names">@HolaXD-n7g · @NachoGastonFranco · @Blaiceryt · @XimenaCaballero-r6d</div>
+    </div>
+
+    <!-- A · la tienda: mil carritos, una compra (tu mamá) y el envío que espanta -->
+    <div id="a" class="clip layer" data-start="1.2" data-duration="9.4" style="background:linear-gradient(#ffd6e6, #ffb3cf)">
+      <div id="a-cam" class="layer">
+        <div class="phone"><div class="screen">
+          <div class="site">tuzapato.com</div>
+          <img class="img" src="assets/img/shoe.png" style="left:120px;top:150px;width:330px;height:176px" />
+          <div class="stat" style="top:380px">EN CARRITO <b id="a-carts">0</b></div>
+          <div class="stat" style="top:510px">COMPRAS <b id="a-buys" style="color:#ff2d2d">0</b></div>
+          <div id="a-ship" class="stat" style="top:640px;background:#ff2d2d;color:#fff;opacity:0">ENVÍO <b>$15</b></div>
+          <div id="a-notif" class="notif">NUEVO PEDIDO<small>de: Mamá ♥</small></div>
+        </div></div>
+        <div id="a-fly" class="layer"></div>
+        <img id="a-you" class="img" src="assets/img/you_hold.png" style="left:-60px;top:900px;width:460px;height:562px" />
+        <img id="a-you2" class="img" src="assets/img/you_sweat.png" style="left:-60px;top:900px;width:460px;height:562px;opacity:0" />
+      </div>
+      <div id="a-uno" class="t" style="top:250px;font-size:96px;color:#ffffff;opacity:0">COMPRAS: 1</div>
+    </div>
+
+    <!-- D · dato real: 7 de cada 10 carritos se abandonan -->
+    <div id="d" class="clip layer" data-start="10.55" data-duration="6.7" style="background:#16202e">
+      <div id="d-pill" class="pill" style="top:300px"><span style="background:#ffd23f;font-size:48px">DATO REAL</span></div>
+      <div id="d-big" class="t" style="top:430px;font-size:118px;color:#ffffff">7 DE CADA 10</div>
+      <div style="position:absolute;left:100px;top:610px;width:880px;height:380px;border-radius:40px;background:#ffffff;border:8px solid #0b0e1a"></div>
+      <div id="d-grid" class="layer"></div>
+      <div id="d-sub" class="t" style="top:1030px;font-size:56px;color:#ff8a8a;-webkit-text-stroke:10px #16202e">CARRITOS ABANDONADOS</div>
+      <div id="d-stamp" class="pill" style="top:1130px;opacity:0"><span style="background:#ff2d2d;color:#fff;font-size:58px">#1: COSTOS EXTRA</span></div>
+      <div class="t" style="top:1240px;font-size:26px;color:#8c96c8;-webkit-text-stroke:0">Fuente: Baymard Institute (promedio de 50 estudios: 70 %)</div>
+    </div>
+
+    <!-- E · envío gratis: 8.000 pares -->
+    <div id="e" class="clip layer" data-start="17.2" data-duration="3.95" style="background:radial-gradient(ellipse at 50% 45%, #6ee7a0, #1f9d5a 75%)">
+      <div id="e-btn" class="pill" style="top:330px"><span style="background:#ffd23f;font-size:84px;border-width:10px">ENVÍO GRATIS</span></div>
+      <div id="e-num" class="t" style="top:560px;font-size:190px;color:#ffffff">0</div>
+      <div id="e-lbl" class="t" style="top:770px;font-size:64px;color:#16202e;-webkit-text-stroke:0">PARES VENDIDOS</div>
+      <div id="e-boxes" class="layer"></div>
+      <img id="e-you" class="img" src="assets/img/you_happy.png" style="left:290px;top:860px;width:500px;height:611px" />
+    </div>
+
+    <!-- R · ¿y quién los fabrica? el de enfrente (trama B) -->
+    <div id="r" class="clip layer" data-start="21.05" data-duration="2.3">
+      <div id="r-cam" class="layer">
+        <img class="img" src="assets/img/bg_fact_blur.png" style="left:0;top:0;width:1080px;height:1920px" />
+        <img id="r-m" class="img" src="assets/img/machine.png" style="left:10px;top:820px;width:700px;height:503px" />
+        <img id="r-s1" class="img" src="assets/img/shoe.png" style="left:150px;top:1180px;width:200px;height:107px" />
+        <img id="r-s2" class="img" src="assets/img/shoe.png" style="left:150px;top:1180px;width:200px;height:107px" />
+        <img id="r-s3" class="img" src="assets/img/shoe.png" style="left:150px;top:1180px;width:200px;height:107px" />
+        <img id="r-riv" class="img" src="assets/img/rival_hard.png" style="left:360px;top:560px;width:860px;height:1051px" />
+      </div>
+      <div class="pill" style="top:300px"><span style="background:#ffffff;font-size:52px">¿Y QUIÉN LOS FABRICA?</span></div>
+      <div id="r-tag" class="pill" style="top:430px;opacity:0"><span style="background:#9b6bff;color:#fff;font-size:64px">EL DE ENFRENTE</span></div>
+    </div>
+
+    <!-- M · el dinero -->
+    <div id="m" class="clip layer" data-start="23.25" data-duration="2.15" style="background:radial-gradient(ellipse at 50% 40%, #3a2a6e, #0b0e1a 70%)">
+      <div id="m-plus" class="pill" style="top:330px"><span style="background:#3ccf7a;font-size:60px">+$80.000</span></div>
+      <div id="m-num" class="t" style="top:470px;font-size:170px;color:#ffd23f;-webkit-text-stroke:20px #16202e">$425.000</div>
+      <div id="m-coins" class="layer"></div>
+      <img id="m-you" class="img" src="assets/img/you_happy.png" style="left:240px;top:760px;width:600px;height:733px" />
+    </div>
+
+    <!-- C · cierre: quedan 5, las opciones con "qué tipo de persona elige cada una" -->
+    <div id="c" class="clip layer" data-start="25.35" data-duration="3.15" style="background:radial-gradient(ellipse at 50% 35%, #2b2160, #0b0e1a 70%)">
+      <div id="c-left" class="pill" style="top:250px"><span style="background:#ff4f8b;color:#fff;font-size:46px">QUEDAN 5 PARA EL MILLÓN</span></div>
+      <div id="c-q" class="t" style="top:370px;font-size:112px;color:#ffd23f">¿QUÉ HACES?</div>
+      <div id="c-o1" class="opt" style="left:60px;top:540px"><span class="L" style="background:#5b7cff">A</span><span class="n">Tiendas en otros países</span><span class="k" style="color:#5b7cff">AMBICIOSO</span></div>
+      <div id="c-o2" class="opt" style="left:570px;top:540px"><span class="L" style="background:#ff2d2d">B</span><span class="n">Recomprar la fábrica</span><span class="k" style="color:#ff2d2d">VENGATIVO</span></div>
+      <div id="c-o3" class="opt" style="left:60px;top:900px"><span class="L" style="background:#ff9f2e">C</span><span class="n">Zapatillas con luces</span><span class="k" style="color:#ff9f2e">CREATIVO</span></div>
+      <div id="c-o4" class="opt" style="left:570px;top:900px"><span class="L" style="background:#3ccf7a">D</span><span class="n">Guardar en el banco</span><span class="k" style="color:#1f9d5a">PRUDENTE</span></div>
+      <div id="c-ask" class="pill" style="top:1290px;opacity:0"><span style="background:#ffffff;font-size:56px">COMENTA TU LETRA ↓</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const $ = s => document.querySelector(s);
+    const count = (sel, a, b, t0, d, fmt) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: 'power2.out', onUpdate: () => { $(sel).textContent = fmt(o.v); } }, t0); };
+    const es = n => Math.round(n).toLocaleString('es-CL');
+    const punch = (sel, t0, s = 1.35) => tl.fromTo(sel, { scale: s }, { scale: 1, duration: .24, ease: 'back.out(2.6)', immediateRender: false }, t0);
+    const shake = (sel, t0, a = 16) => tl.to(sel, { keyframes: { x: [0, -a, a * .8, -a * .5, a * .3, 0] }, duration: .3, ease: 'none' }, t0);
+
+    // V · barras que se llenan y el título golpea (cuadro limpio: título, barras, nombres)
+    ['#v-fa', '#v-fb', '#v-fc', '#v-fd'].forEach((s, i) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, .05 + i * .05));
+    punch('#v-title', 0, 1.5);
+    tl.to('#v-fb', { keyframes: { opacity: [1, .5, 1, .5, 1] }, duration: .5, ease: 'none' }, .6);
+
+    // A · tienda (tiempos = voz del cuerpo + 1,0)
+    tl.fromTo('#a-cam', { scale: 1.08, transformOrigin: '50% 40%' }, { scale: 1, duration: 1.6, ease: 'power2.out' }, 1.2);
+    count('#a-carts', 0, 1000, 2.6, 2.3, es);                                   // "mil personas meten tus zapatos al carrito"
+    for (let i = 0; i < 8; i++) {                                                 // carritos que vuelan hacia el teléfono
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); c.setAttribute('class', 'cart gcart'); c.setAttribute('viewBox', '0 0 120 100');
+      c.innerHTML = '<use href="#ic-cart"/>'; c.style.cssText = `left:${[60, 900, 80, 880, 40, 920, 120, 860][i]}px;top:${380 + i * 95}px;color:#3ccf7a`;
+      $('#a-fly').appendChild(c);
+      // entran al teléfono y desaparecen (no tapan los números)
+      tl.fromTo(c, { x: 0, y: 0, opacity: 1, scale: 1 }, { x: (i % 2 ? -1 : 1) * 340, y: 60 - i * 30, opacity: 0, scale: .3, duration: .55, ease: 'power2.in' }, 2.75 + i * .2);
+    }
+    tl.fromTo('#a-notif', { y: -220 }, { y: -220, duration: .01 }, 1.2);
+    tl.fromTo('#a-uno', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .2, ease: 'back.out(2)' }, 7.2);               // "Uno…"
+    tl.set('#a-buys', { textContent: '1' }, 7.25); punch('#a-buys', 7.25, 1.8);
+    tl.to('#a-notif', { y: 0, duration: .3, ease: 'back.out(1.6)' }, 7.95);                                                         // "…tu mamá"
+    tl.set('#a-you', { opacity: 0 }, 8.1); tl.set('#a-you2', { opacity: 1 }, 8.1);
+    tl.fromTo('#a-you2', { rotation: 0, transformOrigin: '50% 90%' }, { rotation: -6, duration: .2, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 8.1);
+    tl.to('#a-uno', { opacity: 0, duration: .15 }, 8.9);
+    tl.to('#a-notif', { y: -220, duration: .25, ease: 'power2.in' }, 9.0);
+    tl.fromTo('#a-ship', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.4)' }, 9.95);           // "el envío"
+    shake('#a-ship', 10.15);
+    count('#a-carts', 1000, 1, 10.1, .45, es);
+
+    // D · dato real: 10 carritos, 7 se caen en "abandonan"
+    punch('#d-pill', 10.6); tl.fromTo('#d-big', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 12.0);
+    for (let i = 0; i < 10; i++) {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); c.setAttribute('class', 'cart'); c.setAttribute('viewBox', '0 0 120 100');
+      c.innerHTML = '<use href="#ic-cart"/>'; c.style.cssText = `left:${135 + (i % 5) * 170}px;top:${640 + Math.floor(i / 5) * 170}px;width:150px;height:125px;color:#3ccf7a`;
+      $('#d-grid').appendChild(c);
+      tl.fromTo(c, { scale: 0 }, { scale: 1, duration: .2, ease: 'back.out(2)' }, 12.1 + i * .05);
+      if (i < 7) { tl.to(c, { color: '#ff2d2d', duration: .05 }, 13.9 + i * .06); tl.to(c, { y: 60, rotation: i % 2 ? 25 : -25, opacity: .55, duration: .35, ease: 'power2.in' }, 13.92 + i * .06); }
+    }
+    tl.fromTo('#d-stamp', { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: .25, ease: 'back.out(2.2)' }, 15.15);   // "número uno"
+
+    // E · envío gratis → 8.000 pares
+    tl.fromTo('#e-btn', { scale: 0, rotation: -10 }, { scale: 1, rotation: -3, duration: .3, ease: 'back.out(2.4)' }, 17.9);            // "gratis"
+    count('#e-num', 0, 8000, 18.95, 1.3, es);                                                                                          // "vendes ocho mil pares"
+    for (let i = 0; i < 10; i++) {
+      const b = document.createElement('img'); b.src = 'assets/img/box.png'; b.className = 'img'; b.style.cssText = `left:${40 + (i * 97) % 960}px;top:-240px;width:190px;height:176px`;
+      $('#e-boxes').appendChild(b);
+      tl.fromTo(b, { y: 0, rotation: 0 }, { y: 2300, rotation: (i % 2 ? 1 : -1) * 200, duration: 1.6, ease: 'power1.in' }, 18.95 + i * .12);
+    }
+    tl.fromTo('#e-you', { y: 0 }, { y: -40, duration: .18, ease: 'sine.out', yoyo: true, repeat: 9 }, 17.3);
+
+    // R · el de enfrente, trabajando para ti a toda máquina
+    tl.fromTo('#r-cam', { scale: 1.15, transformOrigin: '60% 50%' }, { scale: 1, duration: 2.3, ease: 'power1.out' }, 21.05);
+    tl.to('#r-m', { keyframes: { x: [0, 5, -5, 5, -5, 4, -4, 0] }, duration: 2.2, ease: 'none' }, 21.05);
+    tl.fromTo('#r-riv', { y: 0 }, { y: 12, duration: .12, ease: 'sine.inOut', yoyo: true, repeat: 17 }, 21.05);
+    [['#r-s1', 21.2], ['#r-s2', 21.6], ['#r-s3', 22.0]].forEach(([s, t0], i) => tl.fromTo(s, { x: 0, y: 0, opacity: 0 }, { x: -200 + i * 40, y: -200 + i * 50, rotation: -25, opacity: 1, duration: .4, ease: 'power2.out' }, t0));
+    tl.fromTo('#r-tag', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.4)' }, 22.3);             // "el de enfrente"
+
+    // M · $425.000 → $505.000
+    count('#m-num', 425000, 505000, 23.35, 1.1, n => '$' + es(n));
+    punch('#m-plus', 23.3, 1.6); tl.to('#m-num', { scale: 1.12, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }, 24.5);
+    for (let i = 0; i < 9; i++) {
+      const c = document.createElement('img'); c.src = 'assets/img/coin.png'; c.className = 'img'; c.style.cssText = `left:${60 + i * 110}px;top:-140px;width:110px;height:110px`;
+      $('#m-coins').appendChild(c);
+      tl.fromTo(c, { y: 0, rotation: 0 }, { y: 2200, rotation: 500 * (i % 2 ? 1 : -1), duration: 1.3, ease: 'power1.in' }, 23.3 + i * .09);
+    }
+    tl.fromTo('#m-you', { y: 0 }, { y: -36, duration: .17, ease: 'sine.out', yoyo: true, repeat: 5 }, 23.3);
+
+    // C · cierre: opciones en cascada, "comenta tu letra" en el último segundo y medio
+    punch('#c-left', 25.4, 1.5); tl.fromTo('#c-q', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2)' }, 26.35);
+    ['#c-o1', '#c-o2', '#c-o3', '#c-o4'].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .22, ease: 'back.out(1.8)' }, 25.5 + i * .14));
+    tl.fromTo('#c-ask', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 27.05);
+    tl.to('#c-ask', { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 27.3);
+    window.__timelines['historia'] = tl;
+  </script>
+</template>

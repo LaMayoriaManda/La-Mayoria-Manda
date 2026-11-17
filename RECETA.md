@@ -64,6 +64,17 @@ El Cap 9 y el Ep 5 se hicieron en la PC del dueño (Claude Code de escritorio), 
 - Subida: el archivo liviano (`out/subir.mp4`, 2 pasadas a 1300k + AAC 128k, ~9 MB, SSIM ≥ 0,985) entra directo al formulario de Studio desde la PC con la herramienta de subir archivos de Chrome (límite 10 MB por llamada); la miniatura igual, en el `file-input` que aparece después de subir el video. Sin ramas temporales.
 - Commits: esta PC no tiene `user.name` / `user.email` en git; se commitea como en el historial (`git -c user.name=Claude -c user.email=noreply@anthropic.com commit …`) sin tocar la configuración del dueño.
 
+## Cómo se hace un capítulo con el formato nuevo (desde el Cap 10 / Ep 6: HyperFrames)
+Cada capítulo es un proyecto HyperFrames (`cap10/`, `en6/`): `index.html` monta `compositions/gancho.html` (8 s), `historia.html` (voto, escenas y cierre) y `captions.html`, más una sola pista `assets/audio/mezcla.wav`.
+1. Copiar la carpeta del capítulo anterior del mismo idioma (sin `out/`, `voice/`, `assets/audio/`).
+2. Sprites del motor de canvas: `NODE_PATH=$(npm root -g) node motor/sprites.cjs cap9 cap11/assets/img` (cap9 trae al de enfrente; en5, al hermanito y los clientes).
+3. Guion en `GUION.md` / `SCRIPT.md` con la lista 14.5 (5 ganchos, disparador para compartir, chiste en la mitad, dato con fuente comprobada, cierre con identidad por opción). Puntuar ganchos en inglés con `hookscore.py` de youtube-agent y títulos con `title.py` (yt-package).
+4. Voz Mako en AI Studio: gancho y cuerpo en dos tomas (`voice/gancho.wav`, `voice/cuerpo.wav`), alineadas con `motor/fa.py` → `voice/*_words.json`.
+5. Escenas: los tiempos de cada animación = tiempo de la palabra + desfase (comentado en cada archivo). Subtítulos: `python motor/hf_captions.py capN voice/cuerpo_words.json <segundo donde arranca la toma>`.
+6. Sonido: `python motor/hf_audio.py capN` lee `capN/audio.json` (voz, cortes de música, efectos) y deja −14 LUFS.
+7. `npx hyperframes check`, `snapshot --at …` y mirar los cuadros; `render --output out/final.mp4`.
+8. Ideas: `python motor/outliers.py "tema"` busca Shorts que rompen la mediana de su canal (gratis, sin vidIQ).
+
 ## Cómo se hace un capítulo (desde el Cap 6 / Ep 2: motor compartido en `motor/`)
 0. Entorno nuevo: `pip install --break-system-packages pocketsphinx pyloudnorm`. Sin pyloudnorm el audio queda en ~−16/−17 LUFS en vez de −14 (el motor solo avisa con "sin pyloudnorm").
 1. Copiar la carpeta del capítulo anterior del mismo idioma (`cap6` → `cap7`, `en2` → `en3`): solo `ep.js` e `index.html`.
