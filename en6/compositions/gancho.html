@@ -1,0 +1,145 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .line { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 20px 40px 14px; border-radius: 60px; border: 8px solid #16202e; line-height: 1; }
+    /* plató de concurso */
+    #root .floor { position: absolute; left: -200px; top: 1380px; width: 1480px; height: 700px;
+      background: radial-gradient(ellipse 620px 160px at 740px 120px, #3a2a6e, #1a1638 60%, #0e0c22); }
+    #root .beam { position: absolute; top: -200px; width: 360px; height: 1900px; transform-origin: 50% 0;
+      background: linear-gradient(rgba(255, 236, 170, .34), rgba(255, 236, 170, 0)); filter: blur(6px); }
+    #root .siren { position: absolute; top: 210px; width: 120px; height: 120px; border-radius: 50%;
+      background: radial-gradient(circle, #ff8080, #ff2d2d 55%, #7a0000); border: 7px solid #16202e; }
+    #root .siren-glow { position: absolute; top: 90px; width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 45, 45, .6), rgba(255, 45, 45, 0) 65%); }
+    #root .board { position: absolute; left: 190px; top: 470px; width: 700px; height: 380px; border-radius: 34px;
+      background: #111527; border: 12px solid #16202e; box-shadow: 0 0 0 10px #ffd23f, 0 30px 0 10px rgba(0,0,0,.35); overflow: hidden; }
+    #root .board .lbl { position: absolute; left: 0; top: 34px; width: 676px; text-align: center; font-size: 66px; color: #ffd23f; letter-spacing: 6px; }
+    #root .board .win { position: absolute; left: 0; top: 112px; width: 676px; height: 230px; overflow: hidden; }
+    #root .board .roll div { height: 230px; text-align: center; font-size: 220px; line-height: 236px; color: #ffffff; }
+    #root .money { position: absolute; left: 0; top: 890px; width: 1080px; text-align: center; font-size: 150px; line-height: 1; color: #ffd23f;
+      -webkit-text-stroke: 18px #16202e; paint-order: stroke fill; }
+    /* toma B: el camino al millón */
+    #root .sky { position: absolute; inset: 0; background: linear-gradient(#1b1442, #3b2a7a 55%, #ff8a5c 100%); }
+    #root .ground { position: absolute; left: 0; top: 860px; width: 1080px; height: 1060px; background: linear-gradient(#2a1f5c, #120e2c); }
+    #root .tile { position: absolute; border-radius: 18%/30%; background: #f4e6c8; border: 8px solid #16202e; box-shadow: 0 10px 0 #b9a27a;
+      text-align: center; color: #16202e; }
+    #root .door { position: absolute; left: 290px; top: 480px; width: 500px; height: 380px; border-radius: 250px 250px 18px 18px;
+      background: linear-gradient(#ffe680, #ffb81f); border: 12px solid #16202e; text-align: center; }
+    #root .door b { display: block; margin-top: 175px; font-size: 64px; color: #16202e; }
+    #root .door-glow { position: absolute; left: 140px; top: 270px; width: 800px; height: 800px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 220, 90, .75), rgba(255, 220, 90, 0) 62%); }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <!-- Toma A: el plató; el gancho escrito desde el cuadro 0 -->
+    <div id="ga" class="clip layer" data-start="0" data-duration="4.42">
+      <div id="ga-cam" class="layer">
+        <div class="floor"></div>
+        <div id="ga-beam1" class="beam" style="left:120px"></div>
+        <div id="ga-beam2" class="beam" style="left:600px"></div>
+        <div id="ga-sg1" class="siren-glow" style="left:-60px"></div>
+        <div id="ga-sg2" class="siren-glow" style="left:780px"></div>
+        <div class="siren" style="left:60px"></div>
+        <div class="siren" style="left:900px"></div>
+        <div id="ga-board" class="board">
+          <div class="lbl" data-var-text="t-quedan">LEFT</div>
+          <div class="win"><div id="ga-roll" class="roll"></div></div>
+        </div>
+        <div id="ga-money" class="money">$0</div>
+        <div id="ga-coins" class="layer"></div>
+        <img id="ga-wow" class="img" src="assets/img/you_wow.png" style="left:140px;top:860px;width:800px;height:978px" />
+        <img id="ga-happy" class="img" src="assets/img/you_happy.png" style="left:140px;top:860px;width:800px;height:978px;opacity:0" />
+        <img id="ga-sweat" class="img" src="assets/img/you_sweat.png" style="left:140px;top:860px;width:800px;height:978px;opacity:0" />
+      </div>
+      <div id="ga-flash" class="layer" style="background:#ffffff;opacity:0"></div>
+      <div id="ga-pill" class="pill" style="top:290px"><span style="background:#ff2d2d;color:#ffffff;font-size:56px" data-var-text="t-gancho">NEW RULE!</span></div>
+    </div>
+    <!-- Toma B: 6 baldosas hasta la puerta del millón (paga la promesa del gancho) -->
+    <div id="gb" class="clip layer" data-start="4.3" data-duration="3.8">
+      <div id="gb-cam" class="layer">
+        <div class="sky"></div>
+        <div id="gb-glow" class="door-glow"></div>
+        <div id="gb-door" class="door"><b data-var-text="t-meta">$1,000,000</b></div>
+        <div class="ground"></div>
+        <div id="gb-path" class="layer"></div>
+        <img id="gb-you" class="img" src="assets/img/you_point.png" style="left:150px;top:1010px;width:370px;height:452px" />
+      </div>
+      <div id="gb-t1" class="line" style="top:262px;font-size:84px;color:#ffffff" data-var-text="t-b1">ONLY 6 EPISODES</div>
+      <div id="gb-t2" class="pill" style="top:370px"><span style="background:#ffd23f;color:#16202e;font-size:46px" data-var-text="t-b2">800× YOUR MONEY</span></div>
+    </div>
+    <div id="g-whip" class="clip layer" data-start="4.24" data-duration="0.4">
+      <div id="g-whip-bar" class="layer" style="background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9) 45%, rgba(255,255,255,.9) 55%, rgba(255,255,255,0))"></div>
+    </div>
+  </div>
+  <script>
+    // Tiempos = palabras de la voz (en6/voice/gancho_words.json, ya con el recorte inicial de 0,19 s)
+    const CFG = {
+      from: 26, to: 6,                 // 26 LEFT (regla vieja) → 6 (la serie en inglés termina en el Ep 11, junto con el Cap 15)
+      money: 1250, fmt: n => '$' + Math.round(n).toLocaleString('en-US'),
+      tiles: ['6', '7', '8', '9', '10', '11'],
+      tMoney: [1.28, 2.6], tPero: 2.8, tSlam: 3.35, tMeta: 5.07, tB2: 6.43, tWhip: 4.24, tB: 4.3, durB: 3.8,
+    };
+    // contador: columna de números (sin texto hecho por reloj: todo depende del tiempo de la línea)
+    const roll = document.querySelector('#ga-roll');
+    for (let n = CFG.from; n >= CFG.to; n--) { const d = document.createElement('div'); d.textContent = n; if (n === CFG.to) d.style.color = '#ff2d2d'; roll.appendChild(d); }
+    const steps = CFG.from - CFG.to;
+    const path = document.querySelector('#gb-path');
+    // perspectiva fingida: cada baldosa más lejos es más chica y está más arriba; la última toca la puerta (y ≈ 850)
+    CFG.tiles.forEach((label, i) => {
+      const k = Math.pow(.74, i), w = 660 * k, h = 150 * k, y = 1440 - 600 * (1 - Math.pow(.74, i)) / (1 - Math.pow(.74, CFG.tiles.length - 1)) * (1 - .0);
+      const d = document.createElement('div'); d.className = 'tile'; d.textContent = label;
+      d.style.cssText = `left:${540 - w / 2}px;top:${y - h}px;width:${w}px;height:${h}px;font-size:${96 * k}px;line-height:${h - 16 * k}px`;
+      path.prepend(d);
+    });
+    const coins = document.querySelector('#ga-coins');
+    for (let i = 0; i < 9; i++) { const c = document.createElement('img'); c.src = 'assets/img/coin.png'; c.className = 'img gc'; c.style.cssText = `left:${120 + i * 100}px;top:-140px;width:110px;height:110px`; coins.appendChild(c); }
+
+    const tl = gsap.timeline({ paused: true });
+    // A · cuadro 0 ya en marcha: sirenas, luces y el peón asustado
+    tl.fromTo('#ga-cam', { scale: 1.04, transformOrigin: '50% 45%' }, { scale: 1.0, duration: 4.4, ease: 'power1.out' }, 0);
+    tl.fromTo('#ga-beam1', { rotation: -24, transformOrigin: '50% 0%' }, { rotation: 18, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 0);
+    tl.fromTo('#ga-beam2', { rotation: 22, transformOrigin: '50% 0%' }, { rotation: -16, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 4 }, 0);
+    tl.fromTo(['#ga-sg1', '#ga-sg2'], { opacity: 1 }, { opacity: .15, duration: .22, ease: 'none', yoyo: true, repeat: 11 }, 0);
+    tl.fromTo('#ga-pill', { scale: 1.25, rotation: -4 }, { scale: 1, rotation: -2, duration: .3, ease: 'back.out(2.4)' }, 0.1);
+    tl.to('#ga-pill', { keyframes: { x: [0, -10, 9, -6, 4, 0] }, duration: .3, ease: 'none' }, 0.6);   // "reglas"
+    tl.fromTo('#ga-wow', { y: 0 }, { y: -18, duration: .16, ease: 'sine.inOut', yoyo: true, repeat: 7 }, 0);
+    // "Tienes 425 mil dólares": cuenta el dinero, el peón feliz y lluvia de monedas
+    tl.set('#ga-wow', { opacity: 0 }, CFG.tMoney[0]); tl.set('#ga-happy', { opacity: 1 }, CFG.tMoney[0]);
+    tl.fromTo('#ga-happy', { scaleY: .9, scaleX: 1.06, transformOrigin: '50% 95%' }, { scaleY: 1, scaleX: 1, duration: .3, ease: 'back.out(3)' }, CFG.tMoney[0]);
+    const m = { v: 0 };
+    tl.fromTo(m, { v: 0 }, { v: CFG.money, duration: CFG.tMoney[1] - CFG.tMoney[0], ease: 'power2.out',
+      onUpdate: () => { document.querySelector('#ga-money').textContent = CFG.fmt(m.v); } }, CFG.tMoney[0]);
+    tl.fromTo('#ga-money', { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .25, ease: 'back.out(2)' }, CFG.tMoney[0]);
+    tl.to('#ga-money', { scale: 1.12, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1 }, CFG.tMoney[1]);
+    document.querySelectorAll('.gc').forEach((c, i) => {
+      tl.fromTo(c, { y: 0, rotation: 0 }, { y: 2100, rotation: 540 * (i % 2 ? 1 : -1), duration: 1.5, ease: 'power1.in' }, CFG.tMoney[0] + .15 + i * .19);
+    });
+    // "pero": se apaga la fiesta, empuje al tablero
+    tl.to('#ga-cam', { scale: 1.22, y: 160, duration: .5, ease: 'power3.inOut' }, CFG.tPero);
+    tl.to(['#ga-beam1', '#ga-beam2'], { opacity: .25, duration: .2 }, CFG.tPero);
+    tl.to('#ga-money', { opacity: .35, duration: .2 }, CFG.tPero);
+    // el contador cae de 22 a 6 y golpea en "seis"
+    tl.fromTo('#ga-roll', { y: 0 }, { y: -230 * steps, duration: CFG.tSlam - CFG.tPero - .05, ease: 'power3.in' }, CFG.tPero);
+    tl.fromTo('#ga-flash', { opacity: .8 }, { opacity: 0, duration: .25, ease: 'power2.out', immediateRender: false }, CFG.tSlam);
+    tl.to('#ga-board', { keyframes: { x: [0, -22, 18, -12, 8, 0], rotation: [0, -2, 2, -1, 0, 0] }, duration: .36, ease: 'none' }, CFG.tSlam);
+    tl.fromTo('#ga-board', { scale: 1.12 }, { scale: 1, duration: .3, ease: 'back.out(3)', immediateRender: false }, CFG.tSlam);
+    tl.set('#ga-happy', { opacity: 0 }, CFG.tSlam); tl.set('#ga-sweat', { opacity: 1 }, CFG.tSlam);
+    tl.fromTo('#ga-sweat', { scaleY: 1.08, scaleX: .95, transformOrigin: '50% 95%' }, { scaleY: .92, scaleX: 1.05, duration: .3, ease: 'power2.out' }, CFG.tSlam);
+    // barrido a la toma B
+    tl.fromTo('#ga-cam', { x: 0 }, { x: -1000, duration: .22, ease: 'power2.in', immediateRender: false }, CFG.tWhip);
+    tl.fromTo('#g-whip-bar', { x: -1080 }, { x: 1080, duration: .34, ease: 'power1.inOut' }, CFG.tWhip);
+    // B · el camino: la cámara avanza hacia la puerta
+    tl.fromTo('#gb-cam', { x: 1000 }, { x: 0, duration: .3, ease: 'power3.out' }, CFG.tB);
+    tl.fromTo('#gb-cam', { scale: 1, transformOrigin: '50% 40%' }, { scale: 1.12, duration: CFG.durB, ease: 'none', immediateRender: false }, CFG.tB);
+    tl.fromTo('#gb-t1', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2)' }, CFG.tB + .09);
+    tl.fromTo('#gb-you', { y: 0 }, { y: -26, duration: .2, ease: 'sine.out', yoyo: true, repeat: 5 }, CFG.tB + .09);
+    tl.fromTo('#gb-glow', { scale: .8, opacity: .5 }, { scale: 1.25, opacity: 1, duration: .4, ease: 'power2.out' }, CFG.tMeta);
+    tl.fromTo('#gb-door', { scale: 1 }, { scale: 1.1, duration: .18, ease: 'power2.out', yoyo: true, repeat: 1 }, CFG.tMeta);
+    tl.fromTo('#gb-t2', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, CFG.tB2 - .1);
+    window.__timelines['gancho'] = tl;
+  </script>
+</template>
