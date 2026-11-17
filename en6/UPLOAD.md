@@ -1,5 +1,6 @@
 # Ep. 6 — upload package (Majority Rules)
 
+**Published: https://youtube.com/shorts/RBDXIKDboWc** (Nov 16, ~11:59 pm Caracas, owner's call; `out/subir.mp4` 6.5 MB, thumbnail, related video = Ep. 5, pinned comment posted and pinned as Majority Rules (Studio can't pin it from the other identity: pin it on the watch page after switching account), "Not made for kids", AI = "No", English, Entertainment).
 **First episode in the new format (HyperFrames).** Made Nov 16 at night on the owner's PC.
 File: `en6/out/final.mp4` (1080×1920, 38.6 s, −14.0 LUFS, peak −2.6 dB) · light: `en6/out/subir.mp4` · thumbnail: `en6/out/miniatura.jpg`.
 When: Nov 17, 4:00 pm Caracas (or when the owner says). Related video: Ep. 5 (https://youtube.com/shorts/y4dqrKd1KS8).

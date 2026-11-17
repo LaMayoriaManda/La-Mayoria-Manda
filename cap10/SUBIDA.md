@@ -1,5 +1,6 @@
 # Cap. 10 — paquete de subida (La Mayoría Manda)
 
+**Publicado: https://youtube.com/shorts/jloxxC_rPLY** (16 nov, ~11:55 p. m. Caracas, a pedido del dueño; `out/subir.mp4` 6,3 MB, miniatura, video relacionado = Cap. 9, comentario fijado, "No es para niños", IA = "No", sin promoción pagada, Español, Entretenimiento; hashtags como enlaces).
 **Primer capítulo con el formato nuevo (HyperFrames).** Hecho el 16 nov en la noche, en la PC del dueño.
 Archivo: `cap10/out/final.mp4` (1080×1920, 36,8 s, −14,0 LUFS, pico −2,6 dB) · liviano: `cap10/out/subir.mp4` · miniatura: `cap10/out/miniatura.jpg`.
 Cuándo: 17 nov, 4:00 p. m. de Caracas (o cuando diga el dueño). Video relacionado: Cap. 9 (https://youtube.com/shorts/IEEL9uix8T0).
