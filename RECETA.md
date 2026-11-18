@@ -128,6 +128,13 @@ Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** 
 ## Estudio del 17 nov, noche (ESTUDIO_SHORTS.md, sección 16)
 Los votos por cada 1.000 vistas cayeron de 15 (Ep 3) a 0,8 (Ep 6) a medida que se acortó el pedido de votar. YouTube ya tiene **encuestas de 2 opciones dentro del Short** (un toque, solo desde la app del celular) y **respuestas en video a comentarios**; las **series de Shorts** todavía no están habilitadas en nuestros canales. Para el Cap 12 / Ep 8: el dueño no quiere subir desde el celular, así que la encuesta queda fuera; el voto vuelve a la voz ("¿A, B, C o D? Comenta tu letra") y el guion sigue la fórmula de 16.3.
 
+## Responder a los votantes (autorizado por el dueño el 17 nov: "Sí, respóndeles"; en cada capítulo)
+Después de publicar cada capítulo, responder con texto a cada votante del capítulo anterior, desde la cuenta del canal (español como LaMayoriaManda; inglés como Majority Rules, cambiando de cuenta y volviendo después). Frases distintas para cada uno, sin enlaces: al que ganó "¡Tu voto ganó! … ya salió el Cap. N y sales en el voto. ¿Qué eliges ahora?"; al que perdió "¡Gracias por votar! Esta vez ganó la X, pero igual sales en el Cap. N 👀 ¿Le das revancha?". Hecho por primera vez el 17 nov con los votantes del Cap 10 (@HolaXD-n7g, @tomategamesYT, @uhh_ahh) y del Ep 6 (@Torieikermann).
+Cómo (Chrome del dueño, página del video):
+- Ordenar por "Más recientes" (con "Principales" no salen todos), poner un atributo al hilo del votante por JavaScript y hacer **clic real** en su botón Responder; antes de escribir, comprobar que el foco esté en `#contenteditable-root` **dentro de ese hilo**. Si se escribe sin foco, las letras disparan atajos del reproductor ("i" abre el mini reproductor) y no se publica nada.
+- Al reordenar, la página pública muestra respuestas en hilos equivocados (es solo la pantalla, YouTube reutiliza los bloques). Para verificar: Studio → Comentarios del video, con el filtro "Estado de respuesta: Sin respuesta": ahí no tiene que quedar ningún voto.
+- 17 nov: @TorimomEikermann ahora es **@Torieikermann** y editó su voto del Ep 6 a "C and b. c for candy, chip. B for a sports". Vale el primero (C). Desde el Ep 8, usar el nombre nuevo.
+
 ## Datos (17 nov, ~22 h, YouTube Studio): el primer formato HyperFrames
 | | Se quedaron | % visto | Vistas |
 |---|---|---|---|
