@@ -1,7 +1,7 @@
 # Ep. 7 — upload package (Majority Rules)
 
 **Not published.** Made Nov 17 at night on the owner's PC.
-File: `en7/out/final.mp4` (1080×1920, 42.8 s) · light: `en7/out/subir.mp4` · thumbnail: `en7/out/miniatura.jpg`.
+File: `en7/out/final.mp4` (1080×1920, 42.8 s, −14.0 LUFS, peak −1.5 dB, no frozen stretch ≥ 0.4 s) · light: `en7/out/subir.mp4` (7.5 MB, SSIM 0.998) · thumbnail: `en7/out/miniatura.jpg`.
 When: **Nov 18, 4:00 pm Caracas** (scheduled in Studio), or when the owner says. Related video: Ep. 6 (https://youtube.com/shorts/RBDXIKDboWc).
 
 ## What changes (visibly) and how it's measured
