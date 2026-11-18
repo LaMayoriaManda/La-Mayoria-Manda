@@ -476,6 +476,52 @@ Pedido del dueño: "revisa los anteriores, qué puedes cambiar, estudia y ve có
 4. Publicar a las 4 p. m. (Metricool), no de noche: los tres últimos salieron entre las 8 p. m. y la medianoche.
 5. **Medir a las 48 h:** "se quedaron" ≥ 70 % sin bajar del 60 % visto. Si el primer segundo mejora y las vistas igual se frenan en ~1.200, el límite es el tipo de serie (12.2) y el esfuerzo grande va a la serie nueva.
 
+## 16. Novena ronda (17 nov, noche): votos, herramientas nuevas de YouTube y cómo arman sus Shorts los que rompen
+Pedido del dueño: "estudia ahora mucho". Fuentes: la ayuda y el blog oficiales de YouTube, prensa sobre Made on YouTube 2026, nuestros datos de Studio, `motor/outliers.py`, búsquedas en YouTube y 3 transcripciones de Zack D. Films (panel "Mostrar transcripción"; las descargas de subtítulos con yt-dlp dieron error 429 por exceso de pedidos).
+
+### 16.1 Por qué se caen los votos (nuestros datos)
+| Capítulo | Votos | Vistas | Votos por 1.000 vistas | Cómo pedíamos el voto |
+|---|---|---|---|---|
+| Ep 3 (11 nov) | 14 | 935 | 15,0 | opciones leídas en voz + "comenta tu letra" + "los primeros salen…" + suscríbete |
+| Cap 7 (11 nov) | 11 | 1.147 | 9,6 | igual |
+| Cap 8 (12 nov) | 7 | 1.400 | 5,0 | sin suscríbete ni "los primeros salen" en la voz (2 opciones) |
+| Ep 4 (12 nov) | 9 | 1.300 | 6,9 | igual (3 opciones) |
+| Cap 9 (15 nov) | 4 | 1.300 | 3,1 | opciones dibujadas; voz "¿qué haces? comenta tu letra" |
+| Ep 5 (15 nov) | 2 | 321 | 6,2 | igual |
+| Cap 10 (16 nov) | 3 | 1.100 | 2,7 | HyperFrames: voz solo "¿qué haces?", opciones 2,5 s, "comenta" escrito 1,5 s |
+| Ep 6 (16 nov) | 1 | 1.200 | 0,8 | igual |
+
+**Cada vez que acortamos el pedido de votar, bajaron los votos**: de 15 a menos de 1 por cada 1.000 vistas. Cortarlo ayudó a la retención (el final ya no pierde gente) pero le quitó combustible al voto. Ojo: también puede pesar que la novedad se gasta y que los conteos se hicieron a horas distintas (22 h a 3 días). Seguimos por encima de la mediana de los Shorts (0,52 comentarios por 1.000, OverseerOS), pero una serie donde "la mayoría manda" con 1–3 votos pierde sentido.
+
+### 16.2 Lo que YouTube ya trae para esto (oficial)
+- **Encuesta dentro del Short** (ayuda de YouTube "Mejora tus Shorts"; blog oficial, 7 jul 2026): 2 opciones, se vota con **un toque** en el video, queda abierta mientras el Short esté publicado, se puede cambiar el voto y el creador ve % y cantidad exacta. El blog de YouTube la recomienda justamente para "dejar que voten qué viene después". **Solo se agrega desde la app del celular** (al subir: editor → Calcomanía → Encuesta); no funciona en Shorts privados o no listados. Los votos son anónimos: los nombres de los primeros votantes tendrían que seguir saliendo de los comentarios.
+- **Responder un comentario con un Short** (blog oficial): el Short nuevo sale con el comentario en una calcomanía, YouTube le avisa al que comentó y el video aparece dentro de los comentarios del anterior. Es el "comentario estrella" (12.6.4) hecho por YouTube, y además enlaza un capítulo con el siguiente. También es desde la app.
+- **Calcomanía de cuestionario** (2 respuestas, una correcta): sirve para el "Dato real" ("¿verdad o mentira?").
+- **Series de Shorts** (Made on YouTube, 23 sep 2026): temporadas y episodios con reproducción en orden. Es lo que más necesita esta serie (cada capítulo depende del anterior), pero **se está habilitando para canales del Programa de Socios**: en nuestro Studio el menú Crear no tiene "Nueva serie" (revisado el 17 nov). Una **playlist pública "Temporada 1"** es lo más parecido que tenemos hoy.
+- Desde agosto 2026 las vistas públicas cuentan desde el primer cuadro; Studio sigue dando las "vistas interesadas", que son las que valen para comparar.
+- "Se quedaron para mirar": no hay umbral oficial. Las guías de creadores ponen 70–79 % como bueno y 50–60 % como canales estancados. Estamos en 60–68 %.
+
+### 16.3 Cómo arma sus Shorts Zack D. Films (animación 3D, mediana de 8,5 M de vistas en sus últimos 80 Shorts)
+Transcripciones de 3 de sus más vistos:
+- **"What If Humans Had Hummingbird Hearts" (29 M, 37 s):** una sola pregunta absurda e imaginable en la primera frase → "Well, within moments…" (la consecuencia) → "Meaning," (lo bueno y lo malo) → remate irónico ("you'd have to spend most of the day eating"). Termina ahí, sin pedir nada.
+- **"How Food Companies Make You Eat More" (12 M, 55 s):** escena concreta con número ("He made 45 versions of the same pasta sauce") → lista rápida de imágenes → giro "But he wasn't a chef. He was a scientist." → "You see," → el concepto con nombre ("the bliss point") → **"ese eres tú" con alivio**: "cuando comes de más no es falta de voluntad".
+- **"The Vow Of Silence" (14 M, 81 s, ficción):** suspenso en escenas cortas; un video largo funciona cuando cada frase sube la tensión.
+- Títulos: 5–8 palabras, "What If…", "How X Works", "The X That/Who…", y un emoji al final. El primer cuadro siempre es la escena, nunca un título.
+Para nosotros: la primera frase es una **escena concreta con un número** (no un resumen); el giro con "Pero…"; el dato real con **nombre propio** ("el punto de felicidad", "la reactancia") y una frase de **"ese eres tú"**; y el remate irónico justo antes de la pregunta.
+
+### 16.4 La serie nueva ("Negocios que no deberían funcionar")
+En YouTube en español ya hay muchos canales chicos con historias de empresas ("La deuda que llevó a Blockbuster a la quiebra", "Fracasó… y luego fundó KFC", "¿Cómo pierde una empresa 97.000 millones…?"), casi todos con menos de 100 vistas (búsqueda del 17 nov). El tema solo no alcanza. Lo que la puede separar: el estilo 3D de juguete, historias **raras de verdad** (no las famosas), la fórmula de Zack (escena concreta → giro → nombre del concepto → "ese eres tú") y el voto con encuesta ("¿tú lo habrías hecho?" con un toque). En la búsqueda de outliers, los Shorts de historia curiosa con "The X Who…" rindieron 13–18 veces la mediana de su canal ("The King Who Hired Spies to Smell Your Coffee", Pase de lista).
+
+### 16.5 Primeras señales del Cap 11 y el Ep 7 (17 nov, a ~20 min)
+Datos de Studio hasta las 11:19 p. m.: Cap 11, 1 vista interesada; Ep 7, 23 vistas interesadas y 58,8 % se quedaron (unas 40 impresiones). No sirven todavía: se mide a las 48 h (19 nov).
+
+### 16.6 Lista para el Cap 12 / Ep 8 (una prueba grande y dos ajustes chicos)
+1. **Prueba grande (la decide el dueño): subir desde la app del celular** con la **encuesta** (A o B, un toque) y, si se puede, como **respuesta en video al comentario del primer votante**. Exige pasar a **2 opciones** en los dos canales y que el dueño suba el video desde su celular (unos 5 minutos; Claude deja el archivo, el texto de la encuesta y todo lo demás listo, y después completa descripción, etiquetas y video relacionado en Studio). Se mide en votos por 1.000 vistas contra la tabla de 16.1.
+2. **El pedido de votar vuelve a la voz**, corto (≈1,5 s): "¿A o B? Vota en la encuesta" (o "Comenta A o B" si no hay encuesta). Es lo que se quitó y coincide con la caída de votos.
+3. **Guion con la fórmula de 16.3**: primera frase = escena concreta con un número; el dato real con nombre propio y una frase de "ese eres tú".
+4. El gancho de "historia primero" del Cap 11 / Ep 7 se queda hasta medirlo a las 48 h; no se cambia de nuevo antes.
+5. Con el OK del dueño: playlist pública "Tu camino al millón · Temporada 1" (y "Majority Rules · Season 1") con todos los capítulos en orden, enlazada en la descripción y en el comentario fijado.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
