@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .line { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 18px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 20px 40px 14px; border-radius: 60px; border: 8px solid #16202e; line-height: 1; }
+    /* cuarto convertido en estudio: pared, aro de luz y piso */
+    #root .wall { position: absolute; inset: 0; background: linear-gradient(#8fd3ff, #5aa9e6 70%); }
+    #root .floorw { position: absolute; left: 0; top: 1330px; width: 1080px; height: 600px; background: linear-gradient(#e0a458, #b97a3a); border-top: 10px solid #16202e; }
+    #root .ring { position: absolute; left: 240px; top: 600px; width: 600px; height: 600px; border-radius: 50%; border: 34px solid #ffffff;
+      box-shadow: 0 0 60px 20px rgba(255, 255, 255, .8), inset 0 0 50px 10px rgba(255, 255, 255, .6); }
+    #root .corner { position: absolute; width: 90px; height: 90px; border: 0 solid #ffffff; }
+    #root .chip { position: absolute; width: 46px; height: 38px; border-radius: 50% 50% 46% 54%; background: #ffd23f; border: 5px solid #16202e; }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="sbox" viewBox="0 0 300 220">
+        <path d="M20 70 L0 20 L110 40 Z" fill="#b48cff" stroke="#16202e" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M280 70 L300 20 L190 40 Z" fill="#b48cff" stroke="#16202e" stroke-width="9" stroke-linejoin="round"/>
+        <rect x="20" y="60" width="260" height="150" rx="16" fill="#9b6bff" stroke="#16202e" stroke-width="10"/>
+        <rect x="55" y="110" width="190" height="56" rx="12" fill="#ffd23f" stroke="#16202e" stroke-width="7"/>
+        <text x="150" y="150" text-anchor="middle" font-family="Archivo Black" font-size="30" fill="#16202e">SNACKS</text>
+      </symbol>
+    </svg>
+
+    <!-- Toma única: grabando el anuncio; el hermanito ya se está comiendo la caja en el cuadro 0 -->
+    <div id="ga" class="clip layer" data-start="0" data-duration="5.1">
+      <div id="ga-cam" class="layer">
+        <div class="wall"></div>
+        <div id="ga-ring" class="ring"></div>
+        <div class="floorw"></div>
+        <img id="ga-bro" class="img" src="assets/img/bro_hold.png" style="left:190px;top:520px;width:700px;height:856px" />
+        <svg id="ga-box" class="img" style="left:410px;top:1040px;width:260px;height:191px" viewBox="0 0 300 220"><use href="#sbox"/></svg>
+        <div id="ga-chips" class="layer"></div>
+        <img id="ga-you" class="img" src="assets/img/you_sweat.png" style="left:-30px;top:1150px;width:380px;height:464px" />
+      </div>
+      <!-- visor de la cámara -->
+      <div class="corner" style="left:90px;top:560px;border-left-width:12px;border-top-width:12px"></div>
+      <div class="corner" style="left:900px;top:560px;border-right-width:12px;border-top-width:12px"></div>
+      <div class="corner" style="left:90px;top:1250px;border-left-width:12px;border-bottom-width:12px"></div>
+      <div class="corner" style="left:900px;top:1250px;border-right-width:12px;border-bottom-width:12px"></div>
+      <div id="ga-rec" style="position:absolute;left:130px;top:600px;font-size:46px;color:#ffffff;-webkit-text-stroke:8px #16202e;paint-order:stroke fill"><span style="color:#ff2d2d">●</span> REC</div>
+      <div id="ga-time" style="position:absolute;left:760px;top:600px;font-size:46px;color:#ffffff;-webkit-text-stroke:8px #16202e;paint-order:stroke fill">00:00</div>
+      <div id="ga-flash" class="layer" style="background:#ffffff;opacity:0"></div>
+      <div id="ga-sub" class="pill" style="top:250px"><span style="background:#ffffff;color:#16202e;font-size:44px" data-var-text="t-sub">ALL YOUR MONEY: ONE AD</span></div>
+      <div id="ga-title" class="line" style="top:368px;font-size:86px;color:#ff2d2d" data-var-text="t-gancho">HE ATE IT ALL!</div>
+    </div>
+    <div id="g-whip" class="clip layer" data-start="4.85" data-duration="0.3">
+      <div id="g-whip-bar" class="layer" style="background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9) 45%, rgba(255,255,255,.9) 55%, rgba(255,255,255,0))"></div>
+    </div>
+  </div>
+  <script>
+    // Tiempos = en7/voice/gancho_words.json menos el recorte inicial de 0,12 s (audio.json "from")
+    // "money" 0,83 · "one ad" 1,27–1,59 · "and your little brother" 2,32–2,86 · "eats" 3,28 · "the product" 3,76 · "on camera" 4,18–4,32
+    const CFG = { tAnd: 2.32, tEats: 3.28, tProduct: 3.76, tCamera: 4.32, tWhip: 4.85 };
+    const $ = s => document.querySelector(s);
+    const tl = gsap.timeline({ paused: true });
+    // reloj del visor (texto que depende solo del tiempo de la línea)
+    const clk = { v: 0 };
+    tl.fromTo(clk, { v: 0 }, { v: 5, duration: 5, ease: 'none', onUpdate: () => { $('#ga-time').textContent = '00:0' + Math.floor(clk.v); } }, 0);
+    tl.fromTo('#ga-rec span', { opacity: 1 }, { opacity: .15, duration: .3, ease: 'none', yoyo: true, repeat: 15 }, 0);
+    // papas que saltan de la caja a la boca (boca ≈ 547, 1000; caja ≈ 540, 1080), una tras otra desde el cuadro 0
+    for (let i = 0; i < 12; i++) {
+      const c = document.createElement('div'); c.className = 'chip'; c.style.cssText = `left:${500 + (i % 3) * 24}px;top:1080px;opacity:0`;
+      $('#ga-chips').appendChild(c);
+      const t0 = i * .3;
+      tl.fromTo(c, { x: 0, y: 0, opacity: 1, rotation: 0 }, { x: (i % 2 ? -1 : 1) * 30, y: -95, rotation: 220, duration: .26, ease: 'power2.out' }, t0);
+      tl.to(c, { opacity: 0, duration: .04 }, t0 + .26);
+    }
+    // migas que salen volando en "eats"
+    for (let i = 0; i < 10; i++) {
+      const c = document.createElement('div'); c.className = 'chip'; c.style.cssText = `left:525px;top:1010px;width:24px;height:20px;opacity:0`;
+      $('#ga-chips').appendChild(c);
+      tl.fromTo(c, { x: 0, y: 0, opacity: 1 }, { x: Math.cos(i * .63) * 320, y: Math.sin(i * .63) * 220 + 120, rotation: 300, opacity: 0, duration: .6, ease: 'power2.out' }, CFG.tEats + i * .02);
+    }
+    tl.fromTo('#ga-bro', { y: 0 }, { y: -14, duration: .12, ease: 'sine.inOut', yoyo: true, repeat: 19 }, 0);
+    tl.fromTo('#ga-box', { y: 0, rotation: 0 }, { y: -10, rotation: 4, duration: .15, ease: 'sine.inOut', yoyo: true, repeat: 11 }, 0);
+    tl.fromTo('#ga-ring', { scale: 1 }, { scale: 1.04, duration: .5, ease: 'sine.inOut', yoyo: true, repeat: 9 }, 0);
+    tl.fromTo('#ga-cam', { scale: 1.06, transformOrigin: '50% 55%' }, { scale: 1, duration: 4.2, ease: 'power1.out' }, 0);
+    tl.fromTo('#ga-title', { scale: 1.1 }, { scale: 1, duration: .26, ease: 'back.out(2.4)' }, 0);
+    tl.fromTo('#ga-sub', { scale: 1.15 }, { scale: 1, duration: .24, ease: 'back.out(2.4)' }, 0);
+    // "and your little brother": tú entras horrorizado por la izquierda
+    tl.fromTo('#ga-you', { x: -420 }, { x: 0, duration: .3, ease: 'back.out(1.6)' }, CFG.tAnd);
+    tl.fromTo('#ga-you', { rotation: 0, transformOrigin: '50% 90%' }, { rotation: -6, duration: .14, yoyo: true, repeat: 9, ease: 'sine.inOut', immediateRender: false }, CFG.tAnd + .3);
+    // "eats the product": la caja se aplasta, vacía
+    tl.fromTo('#ga-flash', { opacity: .5 }, { opacity: 0, duration: .2, ease: 'power2.out', immediateRender: false }, CFG.tEats);
+    tl.to('#ga-box', { scaleY: .45, scaleX: 1.1, transformOrigin: '50% 100%', duration: .2, ease: 'power3.in' }, CFG.tProduct);
+    tl.to('#ga-title', { keyframes: { x: [0, -16, 13, -9, 5, 0] }, duration: .3, ease: 'none' }, CFG.tProduct);
+    // "on camera": golpe de zoom al hermanito
+    tl.to('#ga-cam', { scale: 1.12, duration: .2, ease: 'power3.out' }, CFG.tCamera);
+    // barrido al voto
+    tl.fromTo('#ga-cam', { x: 0 }, { x: -1000, duration: .22, ease: 'power2.in', immediateRender: false }, CFG.tWhip);
+    tl.fromTo('#g-whip-bar', { x: -1080 }, { x: 1080, duration: .28, ease: 'power1.inOut' }, CFG.tWhip);
+    window.__timelines['gancho'] = tl;
+  </script>
+</template>

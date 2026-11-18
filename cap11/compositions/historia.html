@@ -1,0 +1,370 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; color: #16202e; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .t { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 18px 36px 12px; border-radius: 60px; border: 8px solid #16202e; line-height: 1; }
+    /* voto */
+    #root .bar { position: absolute; left: 120px; width: 840px; height: 104px; border-radius: 26px; background: #232a45; border: 7px solid #16202e; overflow: hidden; }
+    #root .bar .fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 18px; transform-origin: 0 50%; }
+    #root .bar .lb { position: absolute; left: 26px; top: 26px; font-size: 44px; color: #ffffff; white-space: nowrap; }
+    #root .bar .pc { position: absolute; right: 26px; top: 26px; font-size: 44px; color: #ffffff; }
+    #root .names { position: absolute; left: 60px; width: 960px; top: 1110px; text-align: center; font: 30px/1.5 "Archivo Black", sans-serif; color: #c7d0ff; }
+    /* cine */
+    #root .screen { position: absolute; left: 90px; top: 170px; width: 900px; height: 430px; border-radius: 24px; border: 10px solid #16202e;
+      background: linear-gradient(#dcecff, #8fb2ff); box-shadow: 0 0 120px 30px rgba(143, 178, 255, .35); }
+    #root .seats { position: absolute; left: -40px; width: 1160px; border-radius: 40px 40px 0 0; background: linear-gradient(#b3243e, #6e1226);
+      border: 9px solid #16202e; }
+    #root .bub { position: absolute; padding: 16px 30px 10px; border-radius: 40px; background: #ffffff; border: 8px solid #16202e; font-size: 52px; line-height: 1; }
+    #root .dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; border: 5px solid #16202e; }
+    #root .cone { position: absolute; left: 425px; top: 790px; width: 360px; height: 640px;
+      clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+      background: linear-gradient(rgba(255, 244, 170, .95), rgba(255, 244, 170, .3)); }
+    #root .uray { position: absolute; top: 300px; width: 70px; height: 760px; border-radius: 35px; filter: blur(12px); transform-origin: 50% 100%; }
+    #root .floor2 { position: absolute; left: 0; top: 1150px; width: 1080px; height: 770px; background: linear-gradient(#2a1d4d, #120d26); }
+    /* la queja */
+    #root .booth { position: absolute; left: 600px; top: 520px; width: 400px; height: 640px; border-radius: 26px; background: #ffffff; border: 10px solid #16202e; }
+    #root .booth .hd { position: absolute; left: -10px; top: -10px; width: 400px; height: 120px; border-radius: 26px 26px 0 0; background: #ff2d2d; border: 10px solid #16202e;
+      color: #ffffff; font-size: 66px; line-height: 108px; text-align: center; }
+    #root .booth .win { position: absolute; left: 40px; top: 150px; width: 300px; height: 300px; border-radius: 20px; background: #2a3550; border: 8px solid #16202e; overflow: hidden; }
+    /* los tres lugares */
+    #root .bld { position: absolute; top: 700px; width: 270px; height: 330px; border: 9px solid #16202e; border-radius: 18px; text-align: center; color: #ffffff; }
+    #root .bld b { position: absolute; left: 0; bottom: 22px; width: 100%; font-size: 38px; -webkit-text-stroke: 9px #16202e; paint-order: stroke fill; }
+    #root .bulb { position: absolute; top: 18px; width: 22px; height: 22px; border-radius: 50%; background: #ffe23b; border: 4px solid #16202e; }
+    /* la tienda con fila */
+    #root .shop { position: absolute; left: 160px; top: 330px; width: 760px; height: 560px; border-radius: 30px; border: 12px solid #16202e;
+      background: radial-gradient(ellipse at 50% 60%, #4b2c8e, #1a1440); box-shadow: 0 0 0 10px #ff4f8b, 0 0 90px 20px rgba(255, 79, 139, .6); }
+    /* dato real */
+    #root .tv { position: absolute; left: 190px; top: 590px; width: 700px; height: 520px; border-radius: 46px; background: #8a5a3c; border: 12px solid #16202e; }
+    #root .tv .scr { position: absolute; left: 40px; top: 40px; width: 480px; height: 400px; border-radius: 40px; background: radial-gradient(#5d6a8c, #232a45); border: 9px solid #16202e; overflow: hidden; }
+    #root .tv .knob { position: absolute; left: 560px; width: 70px; height: 70px; border-radius: 50%; background: #d9b38c; border: 8px solid #16202e; }
+    #root .censor { position: absolute; left: 30px; top: 200px; width: 420px; height: 90px; background: #0b0e1a; }
+    /* opciones del cierre */
+    #root .opt { position: absolute; width: 450px; height: 330px; border-radius: 36px; border: 9px solid #16202e; background: #ffffff; text-align: center; }
+    #root .opt .L { display: block; margin: 22px auto 0; width: 104px; height: 104px; border-radius: 50%; border: 7px solid #16202e; font-size: 66px; line-height: 100px; color: #fff; }
+    #root .opt .n { display: block; margin-top: 18px; font-size: 40px; line-height: 1.05; padding: 0 18px; }
+    #root .opt .k { position: absolute; left: 0; bottom: 20px; width: 100%; font-size: 30px; letter-spacing: 2px; }
+  </style>
+  <div id="root" data-composition-id="historia" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="sneaker" viewBox="0 0 600 330">
+        <path d="M58 236 L66 128 Q70 86 116 90 L222 104 Q252 60 300 70 L334 124 Q446 150 526 176 Q584 196 570 236 Z" fill="#ff9f2e" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M334 124 Q446 150 526 176 Q584 196 570 236 L470 236 Q470 186 400 160 Z" fill="#ffc25e" stroke="#16202e" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M230 112 L262 150 M256 100 L290 140 M282 92 L314 132" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="150" cy="168" r="40" fill="#ffffff" stroke="#16202e" stroke-width="9"/>
+        <path d="M150 146 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" fill="#ff4f8b" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M36 236 H572 Q596 236 592 266 Q588 300 552 300 H62 Q30 300 30 268 Z" fill="#ffffff" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+        <circle cx="110" cy="268" r="13" fill="#ff3b8b"/><circle cx="190" cy="268" r="13" fill="#3bd1ff"/><circle cx="270" cy="268" r="13" fill="#ffe23b"/>
+        <circle cx="350" cy="268" r="13" fill="#7cff6b"/><circle cx="430" cy="268" r="13" fill="#ff3b8b"/><circle cx="510" cy="268" r="13" fill="#3bd1ff"/>
+      </symbol>
+      <symbol id="popcorn" viewBox="0 0 240 300">
+        <circle cx="70" cy="70" r="40" fill="#fff4c9" stroke="#16202e" stroke-width="7"/><circle cx="125" cy="50" r="44" fill="#fff4c9" stroke="#16202e" stroke-width="7"/>
+        <circle cx="175" cy="78" r="38" fill="#fff4c9" stroke="#16202e" stroke-width="7"/><circle cx="105" cy="96" r="36" fill="#ffe28a" stroke="#16202e" stroke-width="7"/>
+        <path d="M30 100 H210 L186 290 H54 Z" fill="#ffffff" stroke="#16202e" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M66 100 L80 290 M120 100 V290 M174 100 L160 290" stroke="#ff2d2d" stroke-width="22"/>
+        <path d="M30 100 H210 L186 290 H54 Z" fill="none" stroke="#16202e" stroke-width="9" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="nope" viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="168" fill="none" stroke="#16202e" stroke-width="66"/>
+        <circle cx="200" cy="200" r="168" fill="none" stroke="#ff2d2d" stroke-width="44"/>
+        <path d="M82 318 L318 82" stroke="#16202e" stroke-width="66"/>
+        <path d="M86 314 L314 86" stroke="#ff2d2d" stroke-width="44"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 200 180">
+        <path d="M100 170 C 20 110 0 70 20 38 C 40 6 86 10 100 44 C 114 10 160 6 180 38 C 200 70 180 110 100 170 Z" fill="#ff4f8b" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+
+    <!-- V · el voto en 1,2 s (sin voz) -->
+    <div id="v" class="clip layer" data-start="0" data-duration="1.2" style="background:radial-gradient(ellipse at 50% 40%, #2b2160, #0b0e1a 70%)">
+      <div class="pill" style="top:250px"><span style="background:#ffffff;font-size:34px">DE $100 A $1M · LOS COMENTARIOS DECIDEN</span></div>
+      <div id="v-title" class="t" style="top:360px;font-size:120px;color:#ff9f2e">¡GANÓ LA C!</div>
+      <div class="bar" style="top:520px"><div id="v-fa" class="fill" style="width:33%;background:#5b7cff"></div><div class="lb">A · Otros países</div><div class="pc">33%</div></div>
+      <div class="bar" style="top:650px"><div id="v-fb" class="fill" style="width:1%;background:#ff2d2d"></div><div class="lb">B · Recomprar la fábrica</div><div class="pc">0%</div></div>
+      <div class="bar" style="top:780px;border-color:#ffd23f"><div id="v-fc" class="fill" style="width:67%;background:#ff9f2e"></div><div class="lb">C · Zapatillas con luces</div><div class="pc">67%</div></div>
+      <div class="bar" style="top:910px"><div id="v-fd" class="fill" style="width:1%;background:#3ccf7a"></div><div class="lb">D · Guardar en el banco</div><div class="pc">0%</div></div>
+      <div id="v-names" class="names">@HolaXD-n7g · @tomategamesYT · @uhh_ahh</div>
+      <div class="pill" style="top:1200px"><span style="background:#ff4f8b;color:#ffffff;font-size:40px">QUEDAN 5 PARA EL MILLÓN</span></div>
+    </div>
+
+    <!-- A1 · el cine se ilumina entero (las zapatillas brillan bajo las butacas) -->
+    <div id="a1" class="clip layer" data-start="1.15" data-duration="2.7">
+      <div id="a1-cam" class="layer">
+        <div class="screen"></div>
+        <img class="img" src="assets/img/cust_orange.png" style="left:40px;top:560px;width:300px;height:367px" />
+        <img class="img" src="assets/img/cust_blue.png" style="left:390px;top:560px;width:300px;height:367px" />
+        <img class="img" src="assets/img/cust_green.png" style="left:740px;top:560px;width:300px;height:367px" />
+        <div class="seats" style="top:760px;height:220px"></div>
+        <img class="img" src="assets/img/cust_green.png" style="left:-20px;top:780px;width:380px;height:464px" />
+        <img class="img" src="assets/img/cust_blue.png" style="left:720px;top:780px;width:380px;height:464px" />
+        <img id="a1-you" class="img" src="assets/img/you_happy.png" style="left:350px;top:780px;width:380px;height:464px" />
+        <div id="a1-rays" class="layer" style="opacity:0">
+          <div class="uray" style="left:120px;background:linear-gradient(0deg, rgba(255,59,139,.8), rgba(255,59,139,0))"></div>
+          <div class="uray" style="left:330px;background:linear-gradient(0deg, rgba(59,209,255,.8), rgba(59,209,255,0))"></div>
+          <div class="uray" style="left:520px;background:linear-gradient(0deg, rgba(255,226,59,.75), rgba(255,226,59,0))"></div>
+          <div class="uray" style="left:710px;background:linear-gradient(0deg, rgba(124,255,107,.75), rgba(124,255,107,0))"></div>
+          <div class="uray" style="left:900px;background:linear-gradient(0deg, rgba(255,59,139,.8), rgba(255,59,139,0))"></div>
+        </div>
+        <div class="seats" style="top:1030px;height:330px"></div>
+        <div id="a1-dots" class="layer"></div>
+        <div id="a1-amb" class="layer" style="opacity:0;background:radial-gradient(ellipse 700px 600px at 30% 80%, rgba(255,59,139,.8), rgba(255,59,139,0)), radial-gradient(ellipse 700px 600px at 75% 70%, rgba(59,209,255,.75), rgba(59,209,255,0)), radial-gradient(ellipse 600px 500px at 50% 40%, rgba(255,226,59,.5), rgba(255,226,59,0))"></div>
+      </div>
+      <div id="a1-sh1" class="bub" style="left:60px;top:520px;opacity:0">¡SHHH!</div>
+      <div id="a1-sh2" class="bub" style="left:760px;top:470px;opacity:0">¡SHHH!</div>
+    </div>
+
+    <!-- A2 · un señor usa la zapatilla de linterna para buscar sus palomitas -->
+    <div id="a2" class="clip layer" data-start="3.8" data-duration="2.95" style="background:radial-gradient(ellipse at 50% 55%, #2a1d55, #0b0e1a 70%)">
+      <div id="a2-cam" class="layer">
+        <div class="seats" style="top:880px;height:300px;opacity:.55"></div>
+        <div class="floor2"></div>
+        <svg id="a2-pop" class="img" style="left:90px;top:1050px;width:210px;height:263px" viewBox="0 0 240 300"><use href="#popcorn"/></svg>
+        <!-- sprite 900×1100 a escala 0,75: manos en (429, 803) y (780, 803); la zapatilla se apoya en las dos -->
+        <img id="a2-man" class="img" src="assets/img/cust_green.png" style="left:260px;top:420px;width:675px;height:825px" />
+        <svg id="a2-shoe" class="img" style="left:410px;top:600px;width:390px;height:215px" viewBox="0 0 600 330"><use href="#sneaker"/></svg>
+        <div id="a2-cone" class="cone"></div>
+      </div>
+    </div>
+
+    <!-- B1 · el de enfrente corre a quejarse (6,72–8,5) -->
+    <div id="b1" class="clip layer" data-start="6.7" data-duration="2.2" style="background:linear-gradient(#ffe7c2, #ffc98a)">
+      <div id="b1-cam" class="layer">
+        <div class="booth"><div class="hd">QUEJAS</div><div class="win"><img class="img" src="assets/img/cust_blue.png" style="left:-60px;top:20px;width:420px;height:513px" /></div></div>
+        <img id="b1-riv" class="img" src="assets/img/rival_give.png" style="left:-20px;top:700px;width:640px;height:782px" />
+      </div>
+      <div id="b1-tag" class="pill" style="top:290px"><span style="background:#9b6bff;color:#fff;font-size:60px">EL DE ENFRENTE</span></div>
+      <div id="b1-bub" class="bub" style="left:150px;top:470px;opacity:0;font-size:64px">¡MOLESTAN!</div>
+    </div>
+
+    <!-- B2 · prohibidas en cines, colegios y estadios (8,89–11,9) -->
+    <div id="b2" class="clip layer" data-start="8.85" data-duration="4.05" style="background:radial-gradient(ellipse at 50% 45%, #3a2a6e, #0b0e1a 75%)">
+      <div id="b2-title" class="t" style="top:300px;font-size:104px;color:#ff2d2d;opacity:0">¡PROHIBIDAS!</div>
+      <div class="bld" style="left:95px;background:#7a3fb0"><span class="bulb" style="left:30px"></span><span class="bulb" style="left:80px"></span><span class="bulb" style="left:130px"></span><span class="bulb" style="left:180px"></span><span class="bulb" style="left:230px"></span>
+        <div style="position:absolute;left:30px;top:70px;width:210px;height:150px;border-radius:12px;background:#dcecff;border:7px solid #16202e"></div><b>CINE</b></div>
+      <div class="bld" style="left:405px;background:#e0a458"><div style="position:absolute;left:85px;top:40px;width:100px;height:100px;border-radius:50%;background:#ffffff;border:7px solid #16202e"></div>
+        <div style="position:absolute;left:40px;top:170px;width:60px;height:60px;background:#9fd3ff;border:6px solid #16202e"></div><div style="position:absolute;left:170px;top:170px;width:60px;height:60px;background:#9fd3ff;border:6px solid #16202e"></div><b>COLEGIO</b></div>
+      <div class="bld" style="left:715px;background:#2f9e5a;border-radius:120px 120px 18px 18px"><div style="position:absolute;left:30px;top:60px;width:210px;height:120px;border-radius:50%;background:#6ee7a0;border:7px solid #16202e"></div><b>ESTADIO</b></div>
+      <svg id="b2-n1" class="img" style="left:80px;top:715px;width:300px;height:300px;opacity:0" viewBox="0 0 400 400"><use href="#nope"/></svg>
+      <svg id="b2-n2" class="img" style="left:390px;top:715px;width:300px;height:300px;opacity:0" viewBox="0 0 400 400"><use href="#nope"/></svg>
+      <svg id="b2-n3" class="img" style="left:700px;top:715px;width:300px;height:300px;opacity:0" viewBox="0 0 400 400"><use href="#nope"/></svg>
+      <img id="b2-riv" class="img" src="assets/img/rival_laugh.png" style="left:560px;top:1060px;width:420px;height:513px" />
+    </div>
+
+    <!-- C1 · ¿se acabó tu negocio? (12,9–13,36) -->
+    <div id="c1" class="clip layer" data-start="12.85" data-duration="1.2" style="background:linear-gradient(#5c6785, #2a3045)">
+      <img id="c1-you" class="img" src="assets/img/you_sweat.png" style="left:190px;top:560px;width:700px;height:856px" />
+      <div class="t" style="top:330px;font-size:84px;color:#ffffff">¿SE ACABÓ?</div>
+    </div>
+
+    <!-- C2 · para nada: todos las quieren (14,04–16,18) -->
+    <div id="c2" class="clip layer" data-start="14.0" data-duration="2.95" style="background:radial-gradient(ellipse at 50% 30%, #2b2160, #0b0e1a 75%)">
+      <div id="c2-cam" class="layer">
+        <div class="shop"></div>
+        <svg id="c2-shoe" class="img" style="left:250px;top:470px;width:580px;height:319px" viewBox="0 0 600 330"><use href="#sneaker"/></svg>
+        <div id="c2-crowd" class="layer"></div>
+      </div>
+      <div id="c2-tag" class="pill" style="top:180px;opacity:0"><span style="background:#3ccf7a;font-size:62px">¡TODOS LAS QUIEREN!</span></div>
+    </div>
+
+    <!-- D · dato real: lo prohibido se desea más; Nike, 1985 (16,93–24,3) -->
+    <div id="d" class="clip layer" data-start="16.9" data-duration="8.25" style="background:#16202e">
+      <div id="d-bgl" class="layer" style="background:radial-gradient(ellipse 620px 760px at 50% 52%, rgba(91,124,255,.42), rgba(91,124,255,0) 70%)"></div>
+      <div id="d-pill" class="pill" style="top:260px"><span style="background:#ffd23f;font-size:48px">DATO REAL</span></div>
+      <div id="d1" class="layer">
+        <div id="d-l1" class="t" style="top:400px;font-size:96px;color:#ffffff;opacity:0">LO PROHIBIDO</div>
+        <div id="d-l2" class="t" style="top:520px;font-size:96px;color:#ffd23f;opacity:0">SE DESEA MÁS</div>
+        <svg id="d-nope" class="img" style="left:290px;top:700px;width:500px;height:500px;opacity:0" viewBox="0 0 400 400"><use href="#nope"/></svg>
+        <svg id="d-heart" class="img" style="left:410px;top:830px;width:260px;height:234px;opacity:0" viewBox="0 0 200 180"><use href="#heart"/></svg>
+      </div>
+      <div id="d2" class="layer" style="opacity:0">
+        <div id="d-yr" class="t" style="top:400px;font-size:120px;color:#ffffff">NIKE · 1985</div>
+        <div id="d-tv" class="tv"><div class="scr">
+          <svg class="img" style="left:30px;top:110px;width:420px;height:231px" viewBox="0 0 600 330"><use href="#sneaker"/></svg>
+          <div id="d-bar" class="censor"></div>
+        </div><div class="knob" style="top:110px"></div><div class="knob" style="top:220px"></div></div>
+        <div id="d-stamp" class="pill" style="top:1140px;opacity:0"><span style="background:#ff2d2d;color:#fff;font-size:54px">"PROHIBIDAS POR LA NBA"</span></div>
+      </div>
+      <div class="t" style="top:1262px;font-size:24px;color:#8c96c8;-webkit-text-stroke:0">Fuentes: teoría de la reactancia (Brehm, 1966) · anuncio de Nike de 1985</div>
+    </div>
+
+    <!-- E1 · vendes doce mil pares (25,2–26,4) -->
+    <div id="e1" class="clip layer" data-start="25.1" data-duration="2.05" style="background:radial-gradient(ellipse at 50% 45%, #6ee7a0, #1f9d5a 75%)">
+      <div id="e-num" class="t" style="top:420px;font-size:200px;color:#ffffff">0</div>
+      <div class="t" style="top:640px;font-size:64px;color:#16202e;-webkit-text-stroke:0">PARES VENDIDOS</div>
+      <div id="e-boxes" class="layer"></div>
+      <img id="e-you" class="img" src="assets/img/you_happy.png" style="left:290px;top:820px;width:500px;height:611px" />
+    </div>
+
+    <!-- E2 · $625.000 (27,19–29,09) -->
+    <div id="e2" class="clip layer" data-start="27.1" data-duration="2.75" style="background:radial-gradient(ellipse at 50% 40%, #3a2a6e, #0b0e1a 70%)">
+      <div id="m-plus" class="pill" style="top:330px"><span style="background:#3ccf7a;font-size:60px">+$120.000</span></div>
+      <div id="m-num" class="t" style="top:470px;font-size:170px;color:#ffd23f;-webkit-text-stroke:20px #16202e">$505.000</div>
+      <div id="m-coins" class="layer"></div>
+      <img id="m-you" class="img" src="assets/img/you_happy.png" style="left:240px;top:760px;width:600px;height:733px" />
+    </div>
+
+    <!-- F · el de enfrente se compra un par a escondidas (29,88–31,65) -->
+    <div id="f" class="clip layer" data-start="29.8" data-duration="2.75" style="background:linear-gradient(#141a3a, #0b0e1a)">
+      <div id="f-cam" class="layer">
+        <div style="position:absolute;left:0;top:1180px;width:1080px;height:740px;background:#1c2246"></div>
+        <img id="f-riv" class="img" src="assets/img/rival_hold.png" style="left:150px;top:520px;width:780px;height:953px" />
+        <div id="f-glow" class="glow" style="position:absolute;left:290px;top:970px;width:500px;height:420px;border-radius:50%;opacity:0;background:radial-gradient(circle, rgba(255,226,59,.8), rgba(255,59,139,.35) 45%, rgba(59,209,255,0) 70%)"></div>
+        <svg id="f-shoe" class="img" style="left:380px;top:1090px;width:320px;height:176px" viewBox="0 0 600 330"><use href="#sneaker"/></svg>
+        <div id="f-spot" class="layer" style="opacity:0;background:radial-gradient(ellipse 380px 520px at 540px 960px, rgba(255,255,255,0), rgba(0,0,0,.65) 90%)"></div>
+      </div>
+      <div id="f-tag" class="pill" style="top:290px"><span style="background:#9b6bff;color:#fff;font-size:56px">¿Y EL DE ENFRENTE?</span></div>
+      <div id="f-shh" class="pill" style="top:410px;opacity:0"><span style="background:#ffffff;font-size:56px">…A ESCONDIDAS</span></div>
+    </div>
+
+    <!-- G · cierre: quedan 4 y las opciones con "qué tipo de persona elige cada una" -->
+    <div id="g" class="clip layer" data-start="32.5" data-duration="3.1" style="background:radial-gradient(ellipse at 50% 35%, #2b2160, #0b0e1a 70%)">
+      <div id="g-left" class="pill" style="top:250px"><span style="background:#ff4f8b;color:#fff;font-size:46px">QUEDAN 4 PARA EL MILLÓN</span></div>
+      <div id="g-q" class="t" style="top:370px;font-size:112px;color:#ffd23f;opacity:0">¿QUÉ HACES?</div>
+      <div id="g-o1" class="opt" style="left:60px;top:540px"><span class="L" style="background:#5b7cff">A</span><span class="n">Abrir 100 tiendas</span><span class="k" style="color:#5b7cff">AMBICIOSO</span></div>
+      <div id="g-o2" class="opt" style="left:570px;top:540px"><span class="L" style="background:#ff2d2d">B</span><span class="n">Zapatillas que se atan solas</span><span class="k" style="color:#ff2d2d">CREATIVO</span></div>
+      <div id="g-o3" class="opt" style="left:60px;top:900px"><span class="L" style="background:#ff9f2e">C</span><span class="n">Un desfile en París</span><span class="k" style="color:#ff9f2e">ATREVIDO</span></div>
+      <div id="g-o4" class="opt" style="left:570px;top:900px"><span class="L" style="background:#3ccf7a">D</span><span class="n">Guardar la mitad</span><span class="k" style="color:#1f9d5a">PRUDENTE</span></div>
+      <div id="g-ask" class="pill" style="top:1290px;opacity:0"><span style="background:#ffffff;font-size:56px">COMENTA TU LETRA ↓</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const $ = s => document.querySelector(s);
+    const punch = (sel, t0, s = 1.35) => tl.fromTo(sel, { scale: s }, { scale: 1, duration: .24, ease: 'back.out(2.6)', immediateRender: false }, t0);
+
+    // V · barras que se llenan y el título golpea
+    ['#v-fa', '#v-fb', '#v-fc', '#v-fd'].forEach((s, i) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, .05 + i * .05));
+    punch('#v-title', 0, 1.5);
+    tl.to('#v-fc', { keyframes: { opacity: [1, .5, 1, .5, 1] }, duration: .5, ease: 'none' }, .6);
+
+    // A1 · cine (tiempos = voz del cuerpo + 1,05): "En el cine" 1,24 · "iluminan" 1,97 · "toda la sala" 2,6–3,08
+    tl.fromTo('#a1-cam', { scale: 1.1, transformOrigin: '50% 45%' }, { scale: 1, duration: 2.6, ease: 'power1.out' }, 1.15);
+    const cols = ['#ff3b8b', '#3bd1ff', '#ffe23b', '#7cff6b'];
+    for (let i = 0; i < 14; i++) {                 // luces bajo las butacas
+      const d = document.createElement('div'); d.className = 'dot';
+      d.style.cssText = `left:${30 + i * 75}px;top:${i % 2 ? 1000 : 1018}px;background:${cols[i % 4]};box-shadow:0 0 30px 12px ${cols[i % 4]};opacity:0`;
+      $('#a1-dots').appendChild(d);
+      tl.to(d, { opacity: 1, duration: .06 }, 1.95 + (i % 7) * .03);
+      tl.fromTo(d, { scale: 1 }, { scale: .7, duration: .13, yoyo: true, repeat: 13, ease: 'none', immediateRender: false }, 2.05 + (i % 4) * .05);
+    }
+    tl.to('#a1-amb', { opacity: 1, duration: .25, ease: 'power2.out' }, 1.97);
+    tl.to('#a1-rays', { opacity: 1, duration: .2 }, 1.97);
+    document.querySelectorAll('#a1-rays .uray').forEach((r, i) => {
+      const a0 = (i - 2) * 9;
+      tl.fromTo(r, { rotation: a0 - 12 }, { rotation: a0 + 12, duration: .5, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 1.97 + i * .04);
+    });
+    tl.to('#a1-amb', { keyframes: { opacity: [1, .6, 1, .7, 1, .6, 1] }, duration: 1.6, ease: 'none' }, 2.25);
+    tl.fromTo('#a1-sh1', { opacity: 0, scale: .4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -6, duration: .2, ease: 'back.out(2.4)' }, 2.6);
+    tl.fromTo('#a1-sh2', { opacity: 0, scale: .4, rotation: 8 }, { opacity: 1, scale: 1, rotation: 6, duration: .2, ease: 'back.out(2.4)' }, 2.95);
+    tl.fromTo('#a1-you', { rotation: 0, transformOrigin: '50% 90%' }, { rotation: -5, duration: .2, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 2.6);
+
+    // A2 · "y un señor" 3,94 · "las usa de linterna" 4,46–4,73 · "para buscar" 5,42 · "sus palomitas" 5,83
+    tl.fromTo('#a2-cam', { scale: 1.12, transformOrigin: '50% 40%' }, { scale: 1, duration: 2.9, ease: 'power1.out' }, 3.8);
+    tl.fromTo('#a2-cone', { opacity: 0 }, { opacity: 1, duration: .15 }, 4.7);
+    // el cono sale de la suela (605, 790); las palomitas están en (195, 1180): ángulo 46°
+    tl.fromTo('#a2-cone', { rotation: -20, transformOrigin: '50% 0%' }, { rotation: 18, duration: .55, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 4.75);   // busca…
+    tl.to('#a2-cone', { rotation: 46, duration: .25, ease: 'power2.out' }, 5.86);                                                                          // …y encuentra
+    tl.fromTo(['#a2-shoe', '#a2-man'], { x: 0 }, { x: -18, duration: .55, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 4.75);
+    tl.to(['#a2-shoe', '#a2-man'], { x: 0, duration: .25 }, 5.85);
+    tl.fromTo('#a2-pop', { scale: 1, transformOrigin: '50% 100%' }, { scale: 1.3, duration: .16, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, 5.9);
+    tl.fromTo('#a2-pop', { rotation: 0 }, { rotation: 6, duration: .1, yoyo: true, repeat: 5, ease: 'none', immediateRender: false }, 6.2);
+    tl.fromTo(['#a2-man', '#a2-shoe'], { y: 0 }, { y: -22, duration: .18, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }, 6.12);
+
+    const es = n => Math.round(n).toLocaleString('es-CL');
+    const count = (sel, a, b, t0, d, fmt) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: 'power2.out', onUpdate: () => { $(sel).textContent = fmt(o.v); } }, t0); };
+    const shake = (sel, t0, a = 16) => tl.to(sel, { keyframes: { x: [0, -a, a * .8, -a * .5, a * .3, 0] }, duration: .3, ease: 'none' }, t0);
+    const stamp = (sel, t0) => tl.fromTo(sel, { opacity: 0, scale: 1.7, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: .22, ease: 'back.out(2.2)' }, t0);
+
+    // B1 · "El de enfrente" 6,72 · "corre" 7,52 · "a quejarse…" 8,06
+    tl.fromTo('#b1-cam', { scale: 1.1, transformOrigin: '40% 50%' }, { scale: 1, duration: 2.2, ease: 'power1.out' }, 6.7);
+    tl.fromTo('#b1-riv', { x: -760 }, { x: 0, duration: .4, ease: 'power3.out' }, 6.72);
+    tl.fromTo('#b1-riv', { y: 0 }, { y: -26, duration: .14, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, 7.1);
+    punch('#b1-tag', 6.75, 1.5);
+    tl.fromTo('#b1-bub', { opacity: 0, scale: .4, rotation: -10 }, { opacity: 1, scale: 1, rotation: -5, duration: .2, ease: 'back.out(2.4)' }, 7.55);
+    shake('#b1-bub', 8.06, 20);
+
+    // B2 · "las prohíben" 9,29 · "cines" 9,99 · "colegios" 10,79 · "estadios" 11,9
+    tl.fromTo('#b2-title', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.4)' }, 9.29);
+    [['#b2-n1', 9.99], ['#b2-n2', 10.79], ['#b2-n3', 11.9]].forEach(([s, t0]) => { stamp(s, t0); shake(s, t0 + .22, 12); });
+    tl.fromTo('#b2-riv', { y: 0 }, { y: -30, duration: .16, ease: 'sine.inOut', yoyo: true, repeat: 23 }, 9.3);
+    tl.to('#b2-title', { scale: 1.06, duration: .2, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 12.1);
+
+    // C1 · "¿Se acabó tu negocio?" 12,9–13,36
+    tl.fromTo('#c1-you', { scale: 1.12, transformOrigin: '50% 90%' }, { scale: 1, duration: .3, ease: 'power2.out' }, 12.85);
+    shake('#c1-you', 13.36, 10);
+    tl.to('#c1-you', { y: 60, duration: .7, ease: 'none' }, 13.66);
+
+    // C2 · "Para nada" 14,04 · "ahora todos" 15,09–15,36 · "las quieren" 16,18
+    tl.fromTo('#c2-cam', { scale: 1.08, transformOrigin: '50% 40%' }, { scale: 1, duration: 2.9, ease: 'power1.out' }, 14.0);
+    tl.fromTo('#c2-shoe', { y: 0, rotation: 0 }, { y: -20, rotation: -3, duration: .3, ease: 'sine.inOut', yoyo: true, repeat: 9 }, 14.0);
+    const crowd = ['cust_blue', 'cust_green', 'cust_orange'];
+    for (let i = 0; i < 12; i++) {
+      const row = Math.floor(i / 4), k = i % 4, w = 300 + row * 60, x = -40 + k * 280 + (row % 2) * 120, y = 860 + row * 150;
+      const im = document.createElement('img'); im.src = `assets/img/${crowd[(i + row) % 3]}.png`; im.className = 'img';
+      im.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${w * 1.222}px`; $('#c2-crowd').appendChild(im);
+      tl.fromTo(im, { y: 700 }, { y: 0, duration: .3, ease: 'back.out(1.6)' }, 15.05 + (i % 6) * .06);
+      tl.fromTo(im, { rotation: 0, transformOrigin: '50% 95%' }, { rotation: (i % 2 ? 6 : -6), duration: .18, ease: 'sine.inOut', yoyo: true, repeat: 5, immediateRender: false }, 15.5 + (i % 3) * .05);
+    }
+    tl.fromTo('#c2-tag', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.4)' }, 15.36);
+
+    // D · "Dato real" 16,93 · "lo prohibido" 17,83 · "se desea más" 18,75 · "Nike" 19,95 · "dijo" 22,15 · "prohibido" 23,67
+    punch('#d-pill', 16.95);
+    tl.fromTo('#d-bgl', { opacity: 1 }, { opacity: .3, duration: .35, ease: 'sine.inOut', yoyo: true, repeat: 23 }, 16.9);
+    tl.fromTo('#d1', { y: 0 }, { y: -40, duration: 3.0, ease: 'none' }, 16.9);
+    tl.fromTo('#d-tv', { scale: 1 }, { scale: 1.07, duration: 5.2, ease: 'none', immediateRender: false }, 19.95);
+    tl.fromTo('#d-l1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 17.75);
+    stamp('#d-nope', 17.83);
+    tl.fromTo('#d-l2', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 18.7);
+    tl.fromTo('#d-heart', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2.6)' }, 18.75);
+    tl.fromTo('#d-heart', { scale: 1 }, { scale: 1.18, duration: .16, ease: 'power2.out', yoyo: true, repeat: 3, immediateRender: false }, 19.05);
+    tl.to('#d1', { opacity: 0, duration: .12 }, 19.85);
+    tl.to('#d2', { opacity: 1, duration: .12 }, 19.85);
+    tl.fromTo('#d-yr', { scale: 1.4 }, { scale: 1, duration: .24, ease: 'back.out(2.4)' }, 19.95);
+    tl.fromTo('#d-tv', { y: 700 }, { y: 0, duration: .35, ease: 'back.out(1.4)' }, 19.9);
+    tl.fromTo('#d-bar', { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: .3, ease: 'power3.out' }, 22.15);
+    tl.fromTo('#d-stamp', { opacity: 0, scale: 1.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: .25, ease: 'back.out(2.2)' }, 23.67);
+    tl.fromTo('#d-tv', { rotation: 0 }, { rotation: 2, duration: .08, yoyo: true, repeat: 5, ease: 'none', immediateRender: false }, 23.9);
+    tl.to('#d-stamp', { scale: 1.07, duration: .2, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 24.3);
+
+    // E1 · "Vendes doce mil pares…" 25,2–26,4
+    count('#e-num', 0, 12000, 25.5, 1.2, es);
+    for (let i = 0; i < 10; i++) {
+      const b = document.createElement('img'); b.src = 'assets/img/box.png'; b.className = 'img'; b.style.cssText = `left:${40 + (i * 97) % 960}px;top:-240px;width:190px;height:176px`;
+      $('#e-boxes').appendChild(b);
+      tl.fromTo(b, { y: 0, rotation: 0 }, { y: 2300, rotation: (i % 2 ? 1 : -1) * 200, duration: 1.5, ease: 'power1.in' }, 25.5 + i * .1);
+    }
+    tl.fromTo('#e-you', { y: 0 }, { y: -40, duration: .18, ease: 'sine.out', yoyo: true, repeat: 9 }, 25.15);
+
+    // E2 · "seiscientos veinticinco mil dólares" 27,19–29,09
+    count('#m-num', 505000, 625000, 27.25, 1.7, n => '$' + es(n));
+    punch('#m-plus', 27.15, 1.6); tl.to('#m-num', { scale: 1.12, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }, 29.05);
+    for (let i = 0; i < 9; i++) {
+      const c = document.createElement('img'); c.src = 'assets/img/coin.png'; c.className = 'img'; c.style.cssText = `left:${60 + i * 110}px;top:-140px;width:110px;height:110px`;
+      $('#m-coins').appendChild(c);
+      tl.fromTo(c, { y: 0, rotation: 0 }, { y: 2200, rotation: 500 * (i % 2 ? 1 : -1), duration: 1.3, ease: 'power1.in' }, 27.2 + i * .1);
+    }
+    tl.fromTo('#m-you', { y: 0 }, { y: -36, duration: .17, ease: 'sine.out', yoyo: true, repeat: 15 }, 27.15);
+
+    // F · "¿Y el de enfrente?" 29,88 · "se compra un par…" 30,68–31,17 · "a escondidas" 31,65
+    tl.fromTo('#f-cam', { scale: 1.1, transformOrigin: '50% 55%' }, { scale: 1, duration: 2.7, ease: 'power1.out' }, 29.8);
+    punch('#f-tag', 29.85, 1.5);
+    tl.fromTo('#f-shoe', { y: 0 }, { y: -10, duration: .12, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 31.17);
+    tl.fromTo('#f-glow', { opacity: 0 }, { opacity: 1, duration: .15 }, 31.17);
+    tl.fromTo('#f-glow', { scale: 1 }, { scale: 1.15, duration: .14, yoyo: true, repeat: 7, ease: 'none', immediateRender: false }, 31.3);
+    tl.fromTo('#f-riv', { rotation: 0, transformOrigin: '50% 95%' }, { rotation: -7, duration: .16, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 31.6);
+    tl.fromTo('#f-shh', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 31.6);
+    tl.to('#f-spot', { opacity: 1, duration: .15 }, 31.65);
+
+    // G · "Quedan cuatro" 32,56 · "¿Qué haces?" 33,36; "comenta tu letra" los últimos 1,5 s
+    punch('#g-left', 32.56, 1.5);
+    ['#g-o1', '#g-o2', '#g-o3', '#g-o4'].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .22, ease: 'back.out(1.8)' }, 32.6 + i * .14));
+    tl.fromTo('#g-q', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2)' }, 33.36);
+    tl.to('#g-q', { scale: 1.06, duration: .22, ease: 'sine.inOut', yoyo: true, repeat: 7 }, 33.6);
+    tl.fromTo('#g-ask', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 34.1);
+    tl.to('#g-ask', { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 34.35);
+    window.__timelines['historia'] = tl;
+  </script>
+</template>

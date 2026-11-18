@@ -1,0 +1,337 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; color: #16202e; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .t { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 18px 36px 12px; border-radius: 60px; border: 8px solid #16202e; line-height: 1; }
+    #root .bub { position: absolute; padding: 16px 30px 10px; border-radius: 40px; background: #ffffff; border: 8px solid #16202e; font-size: 52px; line-height: 1; white-space: nowrap; }
+    /* voto */
+    #root .bar { position: absolute; left: 120px; width: 840px; height: 104px; border-radius: 26px; background: #232a45; border: 7px solid #16202e; overflow: hidden; }
+    #root .bar .fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 18px; transform-origin: 0 50%; }
+    #root .bar .lb { position: absolute; left: 26px; top: 26px; font-size: 44px; color: #ffffff; white-space: nowrap; }
+    #root .bar .pc { position: absolute; right: 26px; top: 26px; font-size: 44px; color: #ffffff; }
+    #root .names { position: absolute; left: 60px; width: 960px; top: 960px; text-align: center; font: 30px/1.5 "Archivo Black", sans-serif; color: #c7d0ff; }
+    /* cosas dibujadas */
+    #root .item { position: absolute; border: 8px solid #16202e; text-align: center; color: #ffffff; -webkit-text-stroke: 7px #16202e; paint-order: stroke fill; }
+    #root .cal { position: absolute; left: 700px; top: 380px; width: 300px; height: 300px; border-radius: 26px; background: #ffffff; border: 9px solid #16202e; text-align: center; }
+    #root .cal .top { height: 90px; border-radius: 16px 16px 0 0; background: #ff2d2d; border-bottom: 9px solid #16202e; }
+    #root .cal b { display: block; margin-top: 40px; font-size: 92px; }
+    #root .phone { position: absolute; border-radius: 60px; background: #16202e; padding: 24px; }
+    #root .screen { position: relative; width: 100%; height: 100%; border-radius: 40px; background: #fff7fb; overflow: hidden; }
+    #root .site { position: absolute; left: 0; top: 0; width: 100%; height: 110px; background: #9b6bff; color: #fff; font-size: 40px; line-height: 120px; text-align: center; }
+    #root .stat { position: absolute; left: 24px; right: 24px; height: 110px; border-radius: 24px; border: 6px solid #16202e; background: #ffffff;
+      font-size: 40px; line-height: 104px; padding-left: 26px; white-space: nowrap; }
+    #root .stat b { position: absolute; right: 26px; top: 0; }
+    #root .spot { position: absolute; left: 190px; top: -100px; width: 700px; height: 1600px; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+      background: linear-gradient(rgba(255, 244, 190, .75), rgba(255, 244, 190, .15)); }
+    #root .wall { position: absolute; inset: 0; background: linear-gradient(#8fd3ff, #5aa9e6 70%); }
+    #root .floorw { position: absolute; left: 0; top: 1330px; width: 1080px; height: 600px; background: linear-gradient(#e0a458, #b97a3a); border-top: 10px solid #16202e; }
+    #root .ring { position: absolute; left: 240px; top: 600px; width: 600px; height: 600px; border-radius: 50%; border: 34px solid #ffffff; box-shadow: 0 0 60px 20px rgba(255,255,255,.8); }
+    #root .chip { position: absolute; width: 46px; height: 38px; border-radius: 50% 50% 46% 54%; background: #ffd23f; border: 5px solid #16202e; }
+    #root .script { position: absolute; left: 600px; top: 640px; width: 400px; height: 520px; border-radius: 20px; background: #ffffff; border: 9px solid #16202e; padding: 30px; }
+    #root .script i { display: block; height: 18px; margin: 26px 0; border-radius: 9px; background: #c7d0ff; }
+    #root .clap { position: absolute; left: 300px; top: 520px; width: 480px; height: 300px; border-radius: 18px; background: #16202e; color: #ffffff; text-align: center; font-size: 88px; line-height: 330px; }
+    #root .order { position: absolute; left: 140px; width: 800px; height: 120px; border-radius: 30px; background: #ffffff; border: 8px solid #16202e; font-size: 44px; line-height: 108px; padding-left: 130px; white-space: nowrap; }
+    #root .order:before { content: ""; position: absolute; left: 26px; top: 18px; width: 70px; height: 70px; border-radius: 18px; background: #9b6bff; border: 6px solid #16202e; }
+    #root .card { position: absolute; top: 660px; width: 380px; height: 330px; border-radius: 34px; border: 9px solid #16202e; background: #ffffff; text-align: center; }
+    #root .card .h { display: block; margin-top: 24px; font-size: 40px; }
+    #root .card .p { position: absolute; left: 0; bottom: 28px; width: 100%; font-size: 76px; color: #ffd23f; -webkit-text-stroke: 12px #16202e; paint-order: stroke fill; }
+    /* opciones del cierre (3) */
+    #root .opt3 { position: absolute; left: 90px; width: 900px; height: 190px; border-radius: 36px; border: 9px solid #16202e; background: #ffffff; }
+    #root .opt3 .L { position: absolute; left: 26px; top: 34px; width: 110px; height: 110px; border-radius: 50%; border: 7px solid #16202e; font-size: 70px; line-height: 106px; color: #fff; text-align: center; }
+    #root .opt3 .n { position: absolute; left: 170px; top: 44px; font-size: 46px; white-space: nowrap; }
+    #root .opt3 .k { position: absolute; left: 170px; top: 110px; font-size: 32px; letter-spacing: 3px; }
+  </style>
+  <div id="root" data-composition-id="historia" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="sbox" viewBox="0 0 300 220">
+        <path d="M20 70 L0 20 L110 40 Z" fill="#b48cff" stroke="#16202e" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M280 70 L300 20 L190 40 Z" fill="#b48cff" stroke="#16202e" stroke-width="9" stroke-linejoin="round"/>
+        <rect x="20" y="60" width="260" height="150" rx="16" fill="#9b6bff" stroke="#16202e" stroke-width="10"/>
+        <rect x="55" y="110" width="190" height="56" rx="12" fill="#ffd23f" stroke="#16202e" stroke-width="7"/>
+        <text x="150" y="150" text-anchor="middle" font-family="Archivo Black" font-size="30" fill="#16202e">SNACKS</text>
+      </symbol>
+      <symbol id="cam" viewBox="0 0 300 380">
+        <path d="M150 230 L70 370 M150 230 L230 370 M150 230 L150 372" stroke="#16202e" stroke-width="14" stroke-linecap="round"/>
+        <rect x="20" y="70" width="210" height="150" rx="22" fill="#5b6385" stroke="#16202e" stroke-width="10"/>
+        <path d="M230 110 L290 80 L290 210 L230 180 Z" fill="#5b6385" stroke="#16202e" stroke-width="10" stroke-linejoin="round"/>
+        <circle cx="125" cy="145" r="46" fill="#232a45" stroke="#16202e" stroke-width="10"/><circle cx="110" cy="130" r="12" fill="#9fb3ff"/>
+        <circle cx="200" cy="96" r="12" fill="#ff2d2d" stroke="#16202e" stroke-width="5"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 200 180">
+        <path d="M100 170 C 20 110 0 70 20 38 C 40 6 86 10 100 44 C 114 10 160 6 180 38 C 200 70 180 110 100 170 Z" fill="#ff4f8b" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="play" viewBox="0 0 200 140">
+        <rect x="6" y="6" width="188" height="128" rx="30" fill="#ff2d2d" stroke="#16202e" stroke-width="10"/><path d="M80 40 L132 70 L80 100 Z" fill="#ffffff" stroke="#16202e" stroke-width="7" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+
+    <!-- V · el voto en 1,2 s (sin voz) -->
+    <div id="v" class="clip layer" data-start="0" data-duration="1.2" style="background:radial-gradient(ellipse at 50% 40%, #2b2160, #0b0e1a 70%)">
+      <div class="pill" style="top:250px"><span style="background:#ffffff;font-size:34px">FROM $100 TO $1M · THE COMMENTS DECIDE</span></div>
+      <div id="v-title" class="t" style="top:360px;font-size:120px;color:#3ccf7a">C WINS!</div>
+      <div class="bar" style="top:540px"><div id="v-fa" class="fill" style="width:1%;background:#5b7cff"></div><div class="lb">A · 2nd cart</div><div class="pc">0%</div></div>
+      <div class="bar" style="top:670px"><div id="v-fb" class="fill" style="width:1%;background:#ff4f8b"></div><div class="lb">B · Music festival</div><div class="pc">0%</div></div>
+      <div class="bar" style="top:800px;border-color:#ffd23f"><div id="v-fc" class="fill" style="width:100%;background:#3ccf7a"></div><div class="lb">C · Snack boxes</div><div class="pc">100%</div></div>
+      <div class="names">@TorimomEikermann</div>
+      <div class="pill" style="top:1080px"><span style="background:#ff4f8b;color:#ffffff;font-size:40px">5 LEFT TO $1M</span></div>
+    </div>
+
+    <!-- S1 · cajas sorpresa de snacks, cada mes (1,27–4,9) -->
+    <div id="s1" class="clip layer" data-start="1.15" data-duration="3.85" style="background:radial-gradient(ellipse at 50% 50%, #fff1b8, #ffc94a 80%)">
+      <div id="s1-cam" class="layer">
+        <div id="s1-items" class="layer">
+          <div id="s1-i1" class="item" style="left:330px;top:760px;width:170px;height:230px;border-radius:30px;background:#ff2d2d;font-size:40px;line-height:230px">CHIPS</div>
+          <div id="s1-i2" class="item" style="left:470px;top:760px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle, #ffffff 0 18%, #ff4f8b 19% 38%, #ffffff 39% 56%, #ff4f8b 57%)"></div>
+          <div id="s1-i3" class="item" style="left:590px;top:760px;width:130px;height:220px;border-radius:24px;background:#3bd1ff;font-size:34px;line-height:220px">SODA</div>
+        </div>
+        <svg id="s1-box" class="img" style="left:240px;top:760px;width:600px;height:440px" viewBox="0 0 300 220"><use href="#sbox"/></svg>
+        <div id="s1-lbl" class="pill" style="top:1030px;opacity:0"><span style="background:#ffffff;font-size:54px">SHIPPED ✓</span></div>
+        <div id="s1-cal" class="cal" style="opacity:0"><div class="top"></div><b id="s1-mon">JAN</b></div>
+      </div>
+      <div class="pill" style="top:250px"><span style="background:#9b6bff;color:#ffffff;font-size:50px">SURPRISE SNACK BOXES</span></div>
+    </div>
+
+    <!-- S2 · nadie te conoce: todo tu dinero en un anuncio (5,08–7,83) -->
+    <div id="s2" class="clip layer" data-start="4.95" data-duration="3.5" style="background:linear-gradient(#dfe6ff, #b9c6f5)">
+      <div id="s2-cam" class="layer">
+        <div class="phone" style="left:110px;top:430px;width:420px;height:720px"><div class="screen">
+          <div class="site">snackbox.shop</div>
+          <div class="stat" style="top:170px">ORDERS <b style="color:#ff2d2d">0</b></div>
+          <svg class="img" style="left:60px;top:330px;width:250px;height:183px" viewBox="0 0 300 220"><use href="#sbox"/></svg>
+        </div></div>
+        <svg id="s2-camera" class="img" style="left:600px;top:700px;width:400px;height:507px" viewBox="0 0 300 380"><use href="#cam"/></svg>
+        <div id="s2-bills" class="layer"></div>
+        <img id="s2-you" class="img" src="assets/img/you_sweat.png" style="left:-60px;top:1060px;width:420px;height:513px" />
+      </div>
+      <div id="s2-money" class="t" style="top:250px;font-size:130px;color:#3ccf7a">$4,450</div>
+    </div>
+
+    <!-- S3 · la estrella: tu hermanito (8,6–11,4) -->
+    <div id="s3" class="clip layer" data-start="8.4" data-duration="3.5" style="background:radial-gradient(ellipse at 50% 60%, #2b2160, #0b0e1a 75%)">
+      <div id="s3-spot" class="spot"></div>
+      <img id="s3-bro" class="img" src="assets/img/bro_happy.png" style="left:170px;top:560px;width:740px;height:904px" />
+      <div id="s3-tag" class="pill" style="top:260px"><span style="background:#ffd23f;font-size:62px">★ THE STAR? ★</span></div>
+      <div id="s3-bub" class="bub" style="left:150px;top:420px;opacity:0">BRO, I'M A NATURAL.</div>
+    </div>
+
+    <!-- S4 · toma 1: se come la caja entera; ¿estaba en el guion? (11,98–15,7) -->
+    <div id="s4" class="clip layer" data-start="11.85" data-duration="4.6">
+      <div id="s4-cam" class="layer">
+        <div class="wall"></div><div class="ring"></div><div class="floorw"></div>
+        <img id="s4-bro" class="img" src="assets/img/bro_hold.png" style="left:100px;top:520px;width:700px;height:856px" />
+        <svg id="s4-box" class="img" style="left:320px;top:1040px;width:260px;height:191px" viewBox="0 0 300 220"><use href="#sbox"/></svg>
+        <div id="s4-chips" class="layer"></div>
+        <div id="s4-script" class="script"><b style="font-size:40px">SCRIPT</b><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i><i></i></div>
+        <svg id="s4-x" class="img" style="left:610px;top:740px;width:380px;height:380px;opacity:0" viewBox="0 0 100 100"><path d="M18 18 L82 82 M82 18 L18 82" stroke="#16202e" stroke-width="24" stroke-linecap="round"/><path d="M18 18 L82 82 M82 18 L18 82" stroke="#ff2d2d" stroke-width="14" stroke-linecap="round"/></svg>
+      </div>
+      <div id="s4-clap" class="clap">TAKE 1</div>
+      <div id="s4-no" class="pill" style="top:260px;opacity:0"><span style="background:#ff2d2d;color:#ffffff;font-size:62px">NOT EVEN CLOSE</span></div>
+    </div>
+
+    <!-- S5 · lo subes igual. ¿Arruinado? (16,5–17,68) -->
+    <div id="s5" class="clip layer" data-start="16.4" data-duration="1.8" style="background:linear-gradient(#5c6785, #2a3045)">
+      <div id="s5-cam" class="layer">
+        <div class="phone" style="left:240px;top:480px;width:600px;height:440px"><div class="screen" style="background:#ffffff">
+          <div class="site">POSTING…</div>
+          <div style="position:absolute;left:40px;top:220px;width:472px;height:70px;border-radius:35px;background:#dfe6ff;border:6px solid #16202e;overflow:hidden"><div id="s5-bar" style="width:100%;height:100%;background:#3ccf7a;transform-origin:0 50%"></div></div>
+        </div></div>
+        <img id="s5-you" class="img" src="assets/img/you_sweat.png" style="left:240px;top:880px;width:600px;height:733px" />
+      </div>
+      <div id="s5-q" class="t" style="top:230px;font-size:110px;color:#ffffff;opacity:0">RUINED?</div>
+    </div>
+
+    <!-- S6 · dos millones de vistas y todos quieren la caja (18,32–21,9) -->
+    <div id="s6" class="clip layer" data-start="18.15" data-duration="4.0" style="background:radial-gradient(ellipse at 50% 35%, #ff7ab0, #9b2c6b 80%)">
+      <div id="s6-num" class="t" style="top:300px;font-size:150px;color:#ffffff">0</div>
+      <div class="t" style="top:470px;font-size:60px;color:#ffd23f">VIEWS</div>
+      <div id="s6-hearts" class="layer"></div>
+      <div id="s6-orders" class="layer"></div>
+      <img id="s6-bro" class="img" src="assets/img/bro_happy.png" style="left:600px;top:1230px;width:420px;height:513px" />
+    </div>
+
+    <!-- S7 · dato real: Dollar Shave Club, 2012 (22,19–29,06) -->
+    <div id="s7" class="clip layer" data-start="22.1" data-duration="7.5" style="background:#16202e">
+      <div id="s7-bgl" class="layer" style="background:radial-gradient(ellipse 620px 760px at 50% 52%, rgba(91,124,255,.42), rgba(91,124,255,0) 70%)"></div>
+      <div id="s7-pill" class="pill" style="top:250px"><span style="background:#ffd23f;font-size:48px">REAL FACT</span></div>
+      <div id="s7-yr" class="t" style="top:370px;font-size:140px;color:#ffffff;opacity:0">2012</div>
+      <div id="s7-name" class="t" style="top:540px;font-size:60px;color:#ffd23f;-webkit-text-stroke:12px #16202e;opacity:0">DOLLAR SHAVE CLUB</div>
+      <div id="s7-a" class="layer">
+        <div id="s7-c1" class="card" style="left:100px;opacity:0"><span class="h">1 FUNNY VIDEO</span><svg class="img" style="left:125px;top:80px;width:130px;height:91px" viewBox="0 0 200 140"><use href="#play"/></svg><span id="s7-p1" class="p">$4,500</span></div>
+        <div id="s7-c2" class="card" style="left:600px;opacity:0"><span class="h">YOU</span><img class="img" src="assets/img/you_happy.png" style="left:130px;top:62px;width:120px;height:147px" /><span class="p" style="font-size:66px">$4,450</span></div>
+      </div>
+      <div id="s7-b" class="layer" style="opacity:0">
+        <div id="s7-num" class="t" style="top:700px;font-size:170px;color:#3ccf7a">0</div>
+        <div class="t" style="top:900px;font-size:70px;color:#ffffff">ORDERS</div>
+        <div id="s7-days" class="pill" style="top:1020px;opacity:0"><span style="background:#ff2d2d;color:#ffffff;font-size:60px">IN 2 DAYS</span></div>
+      </div>
+      <div class="t" style="top:1262px;font-size:24px;color:#8c96c8;-webkit-text-stroke:0">Source: Dollar Shave Club launch video, March 2012</div>
+    </div>
+
+    <!-- S8a · tres mil pedidos (29,68–30,57) -->
+    <div id="s8a" class="clip layer" data-start="29.55" data-duration="1.7" style="background:radial-gradient(ellipse at 50% 45%, #c7b3ff, #6a3fd0 80%)">
+      <div id="s8-num" class="t" style="top:380px;font-size:190px;color:#ffffff">0</div>
+      <div class="t" style="top:590px;font-size:70px;color:#ffd23f">ORDERS</div>
+      <div id="s8-boxes" class="layer"></div>
+    </div>
+
+    <!-- S8b · $19,500 (31,23–32,72) -->
+    <div id="s8b" class="clip layer" data-start="31.2" data-duration="2.15" style="background:radial-gradient(ellipse at 50% 40%, #3a2a6e, #0b0e1a 70%)">
+      <div id="m-num" class="t" style="top:430px;font-size:180px;color:#ffd23f;-webkit-text-stroke:20px #16202e">$0</div>
+      <div id="m-coins" class="layer"></div>
+      <img id="m-you" class="img" src="assets/img/you_happy.png" style="left:240px;top:760px;width:600px;height:733px" />
+    </div>
+
+    <!-- S9 · y tu hermanito quiere un aumento (33,43–34,12) -->
+    <div id="s9" class="clip layer" data-start="33.3" data-duration="1.45" style="background:linear-gradient(#ffe7c2, #ffc98a)">
+      <img id="s9-bro" class="img" src="assets/img/bro_give.png" style="left:120px;top:560px;width:740px;height:904px" />
+      <div id="s9-bub" class="bub" style="left:500px;top:520px;opacity:0;font-size:64px">RAISE?</div>
+      <div class="pill" style="top:260px"><span style="background:#ffd23f;font-size:56px">LITTLE BRO WANTS A RAISE</span></div>
+    </div>
+
+    <!-- C · cierre: 4 left y las 3 opciones con "qué tipo de persona elige cada una" -->
+    <div id="c" class="clip layer" data-start="34.7" data-duration="3.0" style="background:radial-gradient(ellipse at 50% 35%, #2b2160, #0b0e1a 70%)">
+      <div id="c-left" class="pill" style="top:250px"><span style="background:#ff4f8b;color:#fff;font-size:46px">4 LEFT TO $1,000,000</span></div>
+      <div id="c-q" class="t" style="top:370px;font-size:84px;color:#ffd23f;opacity:0">WHAT DO YOU DO?</div>
+      <div id="c-o1" class="opt3" style="top:540px"><span class="L" style="background:#5b7cff">A</span><span class="n">Hire 10 kids to pack</span><span class="k" style="color:#5b7cff">GO BIG</span></div>
+      <div id="c-o2" class="opt3" style="top:760px"><span class="L" style="background:#ff4f8b">B</span><span class="n">Give Bro his own show</span><span class="k" style="color:#ff4f8b">FUNNY</span></div>
+      <div id="c-o3" class="opt3" style="top:980px"><span class="L" style="background:#3ccf7a">C</span><span class="n">Sell in real stores</span><span class="k" style="color:#1f9d5a">SMART</span></div>
+      <div id="c-ask" class="pill" style="top:1210px;opacity:0"><span style="background:#ffffff;font-size:56px">COMMENT YOUR LETTER ↓</span></div>
+    </div>
+  </div>
+  <script>
+    // Tiempos = voz del cuerpo (en7/voice/cuerpo_words.json, ya a tempo 1,06) + 1,05: la toma empieza en el s 6,15 del video y esta composición en el 5,1
+    const tl = gsap.timeline({ paused: true });
+    const $ = s => document.querySelector(s);
+    const us = n => Math.round(n).toLocaleString('en-US');
+    const count = (sel, a, b, t0, d, fmt) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: 'power2.out', onUpdate: () => { $(sel).textContent = fmt(o.v); } }, t0); };
+    const punch = (sel, t0, s = 1.35) => tl.fromTo(sel, { scale: s }, { scale: 1, duration: .24, ease: 'back.out(2.6)', immediateRender: false }, t0);
+    const shake = (sel, t0, a = 16) => tl.to(sel, { keyframes: { x: [0, -a, a * .8, -a * .5, a * .3, 0] }, duration: .3, ease: 'none' }, t0);
+    const pop = (sel, t0) => tl.fromTo(sel, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.4)' }, t0);
+
+    // V · la barra de la C se llena entera
+    ['#v-fa', '#v-fb', '#v-fc'].forEach((s, i) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, .05 + i * .05));
+    punch('#v-title', 0, 1.5);
+    tl.to('#v-fc', { keyframes: { opacity: [1, .5, 1, .5, 1] }, duration: .5, ease: 'none' }, .6);
+    tl.to('#v-title', { scale: 1.08, duration: .15, ease: 'sine.inOut', yoyo: true, repeat: 3 }, .55);
+
+    // S1 · "Your new business" 1,27 · "surprise" 2,25 · "snack boxes" 2,81–3,17 · "shipped" 3,75 · "every month" 4,24–4,5
+    tl.fromTo('#s1-cam', { scale: 1.1, transformOrigin: '50% 55%' }, { scale: 1, duration: 3.8, ease: 'power1.out' }, 1.15);
+    tl.fromTo('#s1-box', { y: 0 }, { y: -16, duration: .2, ease: 'sine.inOut', yoyo: true, repeat: 5 }, 1.2);
+    [['#s1-i1', -200, -300, -14], ['#s1-i2', 0, -330, 0], ['#s1-i3', 200, -300, 12]].forEach(([s, x, y, r], i) =>
+      tl.fromTo(s, { x: 0, y: 0, rotation: 0 }, { x, y, rotation: r, duration: .35, ease: 'back.out(1.8)' }, 2.25 + i * .12));
+    tl.fromTo('#s1-lbl', { opacity: 0, scale: 1.8, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: .22, ease: 'back.out(2.2)' }, 3.75);
+    tl.to('#s1-items', { opacity: 0, duration: .2 }, 4.0);
+    tl.to(['#s1-box', '#s1-lbl'], { x: -140, duration: .4, ease: 'power2.inOut' }, 4.0);
+    pop('#s1-cal', 4.2);
+    const mon = { v: 0 }, M = ['JAN', 'FEB', 'MAR', 'APR'];
+    tl.fromTo(mon, { v: 0 }, { v: 3.99, duration: .75, ease: 'none', onUpdate: () => { $('#s1-mon').textContent = M[Math.floor(mon.v)]; } }, 4.24);
+
+    // S2 · "Nobody knows you exist" 5,08–5,68 · "so you film" 6,23–6,52 · "one funny ad" 6,89–7,83
+    tl.fromTo('#s2-cam', { scale: 1.08, transformOrigin: '30% 50%' }, { scale: 1, duration: 3.5, ease: 'power1.out' }, 4.95);
+    tl.fromTo('#s2-you', { rotation: 0, transformOrigin: '50% 90%' }, { rotation: -5, duration: .2, yoyo: true, repeat: 15, ease: 'sine.inOut' }, 4.95);
+    tl.fromTo('#s2-camera', { x: 520 }, { x: 0, duration: .35, ease: 'back.out(1.5)' }, 6.25);
+    punch('#s2-money', 5.0, 1.3);
+    for (let i = 0; i < 7; i++) {
+      const b = document.createElement('img'); b.src = 'assets/img/bills.png'; b.className = 'img'; b.style.cssText = `left:${380 + i * 30}px;top:300px;width:200px;height:167px;opacity:0`;
+      $('#s2-bills').appendChild(b);
+      tl.fromTo(b, { x: 0, y: 0, opacity: 1, rotation: 0, scale: 1 }, { x: 330 - i * 20, y: 520, rotation: 160, scale: .3, opacity: 0, duration: .5, ease: 'power2.in' }, 6.9 + i * .12);
+    }
+    count('#s2-money', 4450, 0, 6.9, .95, n => '$' + us(n));
+    tl.to('#s2-money', { color: '#ff2d2d', duration: .1 }, 7.8);
+    shake('#s2-money', 7.83, 20);
+
+    // S3 · "The star?" 8,6 · "Your little brother" 9,33–9,81 · "Bro, I'm a natural." 10,47–11,14
+    punch('#s3-tag', 8.55, 1.5);
+    tl.fromTo('#s3-spot', { opacity: .4 }, { opacity: 1, duration: .3, yoyo: true, repeat: 9, ease: 'sine.inOut' }, 8.4);
+    tl.fromTo('#s3-bro', { y: -1300 }, { y: 0, duration: .45, ease: 'bounce.out' }, 9.3);
+    tl.fromTo('#s3-bro', { rotation: 0, transformOrigin: '50% 90%' }, { rotation: 4, duration: .2, yoyo: true, repeat: 7, ease: 'sine.inOut', immediateRender: false }, 10.0);
+    tl.fromTo('#s3-bub', { opacity: 0, scale: .4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: .22, ease: 'back.out(2.4)' }, 10.45);
+
+    // S4 · "Take one" 11,98 · "he eats the whole box" 12,51–13,47 · "Is that in the script?" 14,13–14,54 · "Not even close" 15,3–15,7
+    tl.fromTo('#s4-clap', { opacity: 1, scale: 1.3, rotation: -12 }, { scale: 1, rotation: 0, duration: .2, ease: 'power3.in' }, 11.85);
+    tl.to('#s4-clap', { opacity: 0, y: -60, duration: .25, ease: 'power2.in' }, 12.4);
+    tl.fromTo('#s4-cam', { scale: 1.06, transformOrigin: '40% 55%' }, { scale: 1, duration: 4.6, ease: 'power1.out' }, 11.85);
+    for (let i = 0; i < 10; i++) {
+      const c = document.createElement('div'); c.className = 'chip'; c.style.cssText = `left:${410 + (i % 3) * 24}px;top:1080px;opacity:0`;
+      $('#s4-chips').appendChild(c);
+      const t0 = 12.5 + i * .1;
+      tl.fromTo(c, { x: 0, y: 0, opacity: 1, rotation: 0 }, { x: (i % 2 ? -1 : 1) * 30, y: -95, rotation: 220, duration: .1, ease: 'power2.out' }, t0);
+      tl.to(c, { opacity: 0, duration: .03 }, t0 + .1);
+    }
+    tl.fromTo('#s4-bro', { y: 0 }, { y: -14, duration: .1, ease: 'sine.inOut', yoyo: true, repeat: 19 }, 12.5);
+    tl.to('#s4-box', { scaleY: .4, scaleX: 1.1, transformOrigin: '50% 100%', duration: .2, ease: 'power3.in' }, 13.4);
+    tl.fromTo('#s4-script', { x: 600 }, { x: 0, duration: .3, ease: 'back.out(1.5)' }, 14.05);
+    tl.fromTo('#s4-x', { opacity: 0, scale: 1.8, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: .2, ease: 'back.out(2.2)' }, 15.3);
+    tl.fromTo('#s4-no', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.4)' }, 15.4);
+    tl.to('#s4-bro', { rotation: 6, transformOrigin: '50% 90%', duration: .15, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 15.5);
+
+    // S5 · "You post it anyway" 16,5–16,98 · "Ruined?" 17,68
+    tl.fromTo('#s5-bar', { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'power1.inOut' }, 16.45);
+    tl.fromTo('#s5-cam', { scale: 1 }, { scale: 1.12, duration: 1.8, ease: 'none', transformOrigin: '50% 70%' }, 16.4);
+    tl.fromTo('#s5-q', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2)' }, 17.62);
+    tl.fromTo('#s5-you', { rotation: 0, transformOrigin: '50% 90%' }, { rotation: -6, duration: .14, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 17.68);
+
+    // S6 · "Two million views" 18,32–18,97 · "Everybody wants the box the kid couldn't stop eating" 19,61–21,9
+    count('#s6-num', 0, 2000000, 18.3, .75, us); tl.to('#s6-num', { scale: 1.12, duration: .12, yoyo: true, repeat: 1 }, 18.97);
+    for (let i = 0; i < 12; i++) {
+      const h = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); h.setAttribute('viewBox', '0 0 200 180'); h.setAttribute('class', 'img');
+      h.innerHTML = '<use href="#heart"/>'; h.style.cssText = `left:${60 + (i * 83) % 900}px;top:1500px;width:${90 + (i % 3) * 30}px;height:${81 + (i % 3) * 27}px`;
+      $('#s6-hearts').appendChild(h);
+      tl.fromTo(h, { y: 0, opacity: 1, rotation: 0 }, { y: -1500, opacity: 0, rotation: (i % 2 ? 30 : -30), duration: 2.2, ease: 'power1.out' }, 18.3 + i * .3);
+    }
+    ['NEW ORDER · Ohio', 'NEW ORDER · Texas', 'NEW ORDER · Florida', 'NEW ORDER · Utah', 'NEW ORDER · Maine'].forEach((txt, i) => {
+      const o = document.createElement('div'); o.className = 'order'; o.textContent = txt; o.style.top = `${620 + i * 130}px`; o.style.opacity = 0;
+      $('#s6-orders').appendChild(o);
+      tl.fromTo(o, { x: 900, opacity: 1 }, { x: 0, duration: .25, ease: 'back.out(1.6)' }, 19.65 + i * .38);
+    });
+    tl.fromTo('#s6-bro', { y: 0 }, { y: -30, duration: .17, ease: 'sine.out', yoyo: true, repeat: 15 }, 19.6);
+
+    // S7 · "Real fact" 22,19 · "in twenty twelve" 22,95–23,24 · "Dollar Shave Club" 23,64 · "one funny video" 24,62–25,3 · "for forty-five hundred dollars" 25,63–26,62
+    //      "and got twelve thousand orders" 27,14–28,34 · "in two days" 28,78–29,06
+    punch('#s7-pill', 22.15);
+    tl.fromTo('#s7-bgl', { opacity: 1 }, { opacity: .3, duration: .35, ease: 'sine.inOut', yoyo: true, repeat: 21 }, 22.1);
+    tl.fromTo('#s7-yr', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.4)' }, 22.95);
+    tl.fromTo('#s7-name', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 23.6);
+    pop('#s7-c1', 24.6); punch('#s7-p1', 25.78, 1.6);
+    pop('#s7-c2', 26.55);
+    tl.fromTo('#s7-a', { y: 0 }, { y: -30, duration: 2.5, ease: 'none' }, 24.6);
+    tl.to('#s7-a', { opacity: 0, duration: .15 }, 27.1); tl.to('#s7-b', { opacity: 1, duration: .15 }, 27.1);
+    count('#s7-num', 0, 12000, 27.4, 1.0, us); tl.to('#s7-num', { scale: 1.1, duration: .12, yoyo: true, repeat: 1 }, 28.34);
+    tl.fromTo('#s7-days', { opacity: 0, scale: 1.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: .24, ease: 'back.out(2.2)' }, 28.8);
+
+    // S8a · "Three thousand orders later" 29,68–30,57
+    count('#s8-num', 0, 3000, 29.65, .9, us);
+    for (let i = 0; i < 10; i++) {
+      const b = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); b.setAttribute('viewBox', '0 0 300 220'); b.setAttribute('class', 'img');
+      b.innerHTML = '<use href="#sbox"/>'; b.style.cssText = `left:${30 + (i * 97) % 900}px;top:-260px;width:220px;height:161px`;
+      $('#s8-boxes').appendChild(b);
+      tl.fromTo(b, { y: 0, rotation: 0 }, { y: 2300, rotation: (i % 2 ? 1 : -1) * 200, duration: 1.4, ease: 'power1.in' }, 29.6 + i * .1);
+    }
+    // S8b · "nineteen thousand five hundred dollars" 31,23–32,72
+    count('#m-num', 0, 19500, 31.25, 1.4, n => '$' + us(n)); tl.to('#m-num', { scale: 1.12, duration: .12, yoyo: true, repeat: 1 }, 32.72);
+    for (let i = 0; i < 9; i++) {
+      const c = document.createElement('img'); c.src = 'assets/img/coin.png'; c.className = 'img'; c.style.cssText = `left:${60 + i * 110}px;top:-140px;width:110px;height:110px`;
+      $('#m-coins').appendChild(c);
+      tl.fromTo(c, { y: 0, rotation: 0 }, { y: 2200, rotation: 500 * (i % 2 ? 1 : -1), duration: 1.3, ease: 'power1.in' }, 31.25 + i * .1);
+    }
+    tl.fromTo('#m-you', { y: 0 }, { y: -36, duration: .17, ease: 'sine.out', yoyo: true, repeat: 11 }, 31.2);
+
+    // S9 · "And your brother wants a raise" 33,43–34,12
+    tl.fromTo('#s9-bro', { x: -700 }, { x: 0, duration: .3, ease: 'back.out(1.6)' }, 33.3);
+    tl.fromTo('#s9-bro', { y: 0 }, { y: -18, duration: .14, ease: 'sine.inOut', yoyo: true, repeat: 7, immediateRender: false }, 33.6);
+    tl.fromTo('#s9-bub', { opacity: 0, scale: .4, rotation: 8 }, { opacity: 1, scale: 1, rotation: 5, duration: .22, ease: 'back.out(2.4)' }, 34.05);
+
+    // C · "Four left" 34,8 · "What do you do?" 35,6; "comment your letter" los últimos 1,5 s
+    punch('#c-left', 34.8, 1.5);
+    ['#c-o1', '#c-o2', '#c-o3'].forEach((s, i) => tl.fromTo(s, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .22, ease: 'back.out(1.8)' }, 34.75 + i * .14));
+    tl.fromTo('#c-q', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2)' }, 35.6);
+    tl.to('#c-q', { scale: 1.06, duration: .22, ease: 'sine.inOut', yoyo: true, repeat: 5 }, 35.85);
+    tl.fromTo('#c-ask', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 36.2);
+    tl.to('#c-ask', { scale: 1.08, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 36.45);
+    window.__timelines['historia'] = tl;
+  </script>
+</template>

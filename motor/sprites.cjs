@@ -27,11 +27,14 @@ const OUT = path.resolve(outRel);
     if (typeof rival === 'function') {
       R.rival_laugh = png(900, 1100, () => rival(450, 1060, 3, t, { pose: 'up', face: 'happy', label: false }));
       R.rival_hard = png(900, 1100, () => rival(450, 1060, 3, t, { pose: 'hold', face: 'sad', sweat: true, hard: true, label: false }));
+      R.rival_give = png(900, 1100, () => rival(450, 1060, 3, t, { pose: 'give', face: 'sad', label: false }));          // Cap 11: se queja
+      R.rival_hold = png(900, 1100, () => rival(450, 1060, 3, t, { pose: 'hold', face: 'wow', sweat: true, label: false })); // Cap 11: a escondidas
     }
     if (typeof brother === 'function') {
       R.bro_happy = png(900, 1100, () => brother(450, 1060, 3, t, { pose: 'up', face: 'happy', shades: true, label: false }));
       R.bro_give = png(900, 1100, () => brother(450, 1060, 3, t, { pose: 'give', face: 'happy', shades: true, label: false }));
       R.bro_wow = png(900, 1100, () => brother(450, 1060, 3, t, { pose: 'idle', face: 'wow', label: false }));
+      R.bro_hold = png(900, 1100, () => brother(450, 1060, 3, t, { pose: 'hold', face: 'happy', shades: true, label: false })); // Ep 7: come en cámara
     }
     return R;
   });

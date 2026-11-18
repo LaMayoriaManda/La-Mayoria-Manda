@@ -15,7 +15,7 @@ a = ap.parse_args()
 def ytdlp(url, n):
     r = subprocess.run([sys.executable, '-m', 'yt_dlp', '--flat-playlist', '-J', '--playlist-end', str(n), url],
                        capture_output=True, text=True, encoding='utf-8')
-    try: return json.loads(r.stdout).get('entries') or []
+    try: return (json.loads(r.stdout) or {}).get('entries') or []  # canal sin pestaña de Shorts: null
     except json.JSONDecodeError: return []
 
 # 1) búsqueda con filtro "menos de 4 minutos"; Shorts = hasta 3 min

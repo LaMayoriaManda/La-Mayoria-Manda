@@ -459,6 +459,23 @@ Fuente: las guías instaladas `youtube-shorts` (ganchos, retención, subtítulos
 6. Título = primera frase con palabras que se buscan (dinero, millón, reto).
 7. Medir a las 48 h en `datos/capitulos.csv`: "se quedaron" ≥ 75 % y % visto ≥ 50 % sería la primera mejora visible.
 
+## 15. Octava ronda (17 nov, noche): lo que dicen los datos del formato HyperFrames
+Pedido del dueño: "revisa los anteriores, qué puedes cambiar, estudia y ve cómo hacemos para que vayan virales". Fuentes: Studio (Cap 9/10, Ep 5/6), `motor/outliers.py` y 9 TikToks de herramientas que mandó el dueño (ninguno trae algo que instalar: el pack de 11 skills de YouTube es `youtube-agent`, ya instalado).
+
+### 15.1 Lo que se midió
+- **Lo que mejoró:** la parte del video que se ve. Cap 10 ~62 % y Ep 6 ~75 %, contra 32–47 % con el motor viejo. La meta de 14.5 (≥ 50 %) se cumplió en los dos.
+- **Lo que empeoró:** el primer segundo. Deslizó el 40 % (Cap 9: 31,5 %). En el Ep 6, la curva cae en los primeros ~15 s (la explicación de la regla nueva) y después queda plana en ~50 %.
+- **Por qué:** el cuadro 0 era un contador ("QUEDAN 22" / "LEFT 26") con el peón festejando, y los primeros 8 s explicaban la regla de la temporada. Al que llega del feed eso no le dice nada (es el error del punto 1 de la rúbrica 9.9: "la explicación de la serie" saca 4 puntos, no 16).
+- **El techo sigue:** todas las vistas llegaron en las primeras ~4 h (el público semilla) y se frenaron en ~1.100–1.200. Con el 40 % deslizando, YouTube no lo reparte más.
+- **Los votos cayeron:** 3 en el Cap 10 y 1 en el Ep 6 (antes 7–11). Puede ser el cierre de 2,5 s (las opciones ya no se leen en voz), el horario (publicados cerca de la medianoche) o las dos cosas. Se mira en el Cap 11 / Ep 7 antes de tocar el cierre.
+
+### 15.2 Lo que cambia desde el Cap 11 / Ep 7 (una cosa: el gancho)
+1. **Cuadro 0 = el problema de este capítulo en plena acción**, legible sin sonido: Cap 11, la zapatilla con luces bajo la señal de PROHIBIDO; Ep 7, el visor ● REC con el hermanito comiéndose el producto. La cuenta regresiva va en la pantalla del voto. Prueba de 11 s aprobada por el dueño (`cap11/out/comparacion_gancho.mp4`).
+2. Lo que se queda del formato HyperFrames: escenas que cambian cada 2–4 s, voto en 1,2 s, cierre con identidad por opción.
+3. Lo que dicen los Shorts que rompen en el nicho (outliers.py, 17 nov, con mucho ruido): ganan los que abren con un objeto o una escena que reacciona distinto de lo esperado ("This machine didn't react the way I expected", 34× la mediana de su canal) y las preguntas de "¿cuál?" que hacen discutir ("¿Quién tuvo más fortuna…?", 16×). El gancho del Cap 11 va por lo primero.
+4. Publicar a las 4 p. m. (Metricool), no de noche: los tres últimos salieron entre las 8 p. m. y la medianoche.
+5. **Medir a las 48 h:** "se quedaron" ≥ 70 % sin bajar del 60 % visto. Si el primer segundo mejora y las vistas igual se frenan en ~1.200, el límite es el tipo de serie (12.2) y el esfuerzo grande va a la serie nueva.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.

@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .line { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 18px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 20px 40px 14px; border-radius: 60px; border: 8px solid #16202e; line-height: 1; }
+    /* noche de discoteca: los rayos de colores salen de la zapatilla */
+    #root .night { position: absolute; inset: 0; background: radial-gradient(ellipse 760px 900px at 540px 900px, #3a1f6e, #160f33 60%, #0b0e1a); }
+    #root .ray { position: absolute; left: 515px; top: 900px; width: 50px; height: 1500px; transform-origin: 50% 0; border-radius: 25px; filter: blur(10px); }
+    #root .glow { position: absolute; border-radius: 50%; }
+    #root .floor { position: absolute; left: -100px; top: 1290px; width: 1280px; height: 700px;
+      background: radial-gradient(ellipse 560px 120px at 640px 60px, #4b2c8e, #1a1440 60%, #0e0c22); }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute">
+      <!-- zapatilla con luces, dibujada en vectores (la de assets/img/shoe.png es de 300 px y se vería borrosa en grande) -->
+      <symbol id="sneaker" viewBox="0 0 600 330">
+        <path d="M58 236 L66 128 Q70 86 116 90 L222 104 Q252 60 300 70 L334 124 Q446 150 526 176 Q584 196 570 236 Z" fill="#ff9f2e" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M334 124 Q446 150 526 176 Q584 196 570 236 L470 236 Q470 186 400 160 Z" fill="#ffc25e" stroke="#16202e" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M230 112 L262 150 M256 100 L290 140 M282 92 L314 132" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="150" cy="168" r="40" fill="#ffffff" stroke="#16202e" stroke-width="9"/>
+        <path d="M150 146 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" fill="#ff4f8b" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M36 236 H572 Q596 236 592 266 Q588 300 552 300 H62 Q30 300 30 268 Z" fill="#ffffff" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+      </symbol>
+      <!-- señal de prohibido -->
+      <symbol id="nope" viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="168" fill="none" stroke="#16202e" stroke-width="66"/>
+        <circle cx="200" cy="200" r="168" fill="none" stroke="#ff2d2d" stroke-width="44"/>
+        <path d="M82 318 L318 82" stroke="#16202e" stroke-width="66" stroke-linecap="butt"/>
+        <path d="M86 314 L314 86" stroke="#ff2d2d" stroke-width="44"/>
+      </symbol>
+    </svg>
+
+    <!-- Toma única: la zapatilla brillando, ya prohibida desde el cuadro 0 -->
+    <div id="ga" class="clip layer" data-start="0" data-duration="4.2">
+      <div id="ga-cam" class="layer">
+        <div class="night"></div>
+        <div id="ga-rays" class="layer">
+          <div class="ray" style="background:linear-gradient(rgba(255,59,139,.75), rgba(255,59,139,0))"></div>
+          <div class="ray" style="background:linear-gradient(rgba(59,209,255,.75), rgba(59,209,255,0))"></div>
+          <div class="ray" style="background:linear-gradient(rgba(255,226,59,.7), rgba(255,226,59,0))"></div>
+          <div class="ray" style="background:linear-gradient(rgba(124,255,107,.65), rgba(124,255,107,0))"></div>
+          <div class="ray" style="background:linear-gradient(rgba(255,59,139,.75), rgba(255,59,139,0))"></div>
+          <div class="ray" style="background:linear-gradient(rgba(59,209,255,.75), rgba(59,209,255,0))"></div>
+        </div>
+        <div class="floor"></div>
+        <div id="ga-g1" class="glow" style="left:90px;top:620px;width:900px;height:620px;background:radial-gradient(circle, rgba(255,59,139,.55), rgba(255,59,139,0) 62%)"></div>
+        <div id="ga-g2" class="glow" style="left:90px;top:620px;width:900px;height:620px;background:radial-gradient(circle, rgba(59,209,255,.55), rgba(59,209,255,0) 62%);opacity:0"></div>
+        <div id="ga-shoe" class="layer">
+          <svg class="img" style="left:150px;top:745px;width:780px;height:429px" viewBox="0 0 600 330"><use href="#sneaker"/></svg>
+          <div id="ga-leds" class="layer"></div>
+        </div>
+        <img id="ga-c1" class="img" src="assets/img/cust_blue.png" style="left:560px;top:1400px;width:420px;height:513px" />
+        <img id="ga-c2" class="img" src="assets/img/cust_green.png" style="left:780px;top:1300px;width:440px;height:538px" />
+        <img id="ga-c3" class="img" src="assets/img/cust_orange.png" style="left:300px;top:1420px;width:420px;height:513px" />
+        <div id="ga-coins" class="layer"></div>
+        <svg id="ga-nope" class="img" style="left:200px;top:620px;width:680px;height:680px" viewBox="0 0 400 400"><use href="#nope"/></svg>
+        <img id="ga-wow" class="img" src="assets/img/you_wow.png" style="left:20px;top:1080px;width:400px;height:489px" />
+        <img id="ga-happy" class="img" src="assets/img/you_happy.png" style="left:20px;top:1080px;width:400px;height:489px;opacity:0" />
+      </div>
+      <div id="ga-flash" class="layer" style="background:#ffffff;opacity:0"></div>
+      <div id="ga-sub" class="pill" style="top:250px"><span style="background:#ffffff;color:#16202e;font-size:46px" data-var-text="t-sub">TUS ZAPATILLAS CON LUCES</span></div>
+      <div id="ga-title" class="line" style="top:372px;font-size:98px;color:#ff2d2d" data-var-text="t-gancho">¡PROHIBIDAS!</div>
+    </div>
+    <div id="g-whip" class="clip layer" data-start="3.95" data-duration="0.3">
+      <div id="g-whip-bar" class="layer" style="background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9) 45%, rgba(255,255,255,.9) 55%, rgba(255,255,255,0))"></div>
+    </div>
+  </div>
+  <script>
+    // Tiempos = palabras de cap11/voice/gancho_words.json menos el recorte inicial de 0,12 s (audio.json "from")
+    // "Prohíben" 0,07 · "zapatillas" 0,83 · "luces…" 1,63 · "y es lo mejor" 2,45 · "mejor" 2,75 · "pasar" 3,68
+    const CFG = { tMejor: 2.45, tMejor2: 2.75, tPasar: 3.68, tWhip: 3.95,
+      ledCols: ['#ff3b8b', '#3bd1ff', '#ffe23b', '#7cff6b'] };
+    const $ = s => document.querySelector(s);
+    // 8 luces en la suela (x de la zapatilla: 150 + 780 · u/600; y de la suela: 745 + 429 · 268/330)
+    const leds = $('#ga-leds');
+    for (let i = 0; i < 8; i++) {
+      const d = document.createElement('div'); d.className = 'glow led';
+      const x = 150 + 780 * (88 + i * 62) / 600, y = 745 + 429 * 268 / 330;
+      d.style.cssText = `left:${x - 22}px;top:${y - 22}px;width:44px;height:44px;border:6px solid #16202e;background:${CFG.ledCols[i % 4]};box-shadow:0 0 34px 12px ${CFG.ledCols[i % 4]}`;
+      leds.appendChild(d);
+    }
+    const coins = $('#ga-coins');
+    for (let i = 0; i < 9; i++) { const c = document.createElement('img'); c.src = 'assets/img/coin.png'; c.className = 'img gc'; c.style.cssText = `left:${90 + i * 105}px;top:-140px;width:110px;height:110px`; coins.appendChild(c); }
+
+    const tl = gsap.timeline({ paused: true });
+    // cuadro 0 ya en marcha: rayos girando, luces parpadeando, la señal cayendo encima
+    document.querySelectorAll('#ga-rays .ray').forEach((r, i) => {
+      const a0 = -150 + i * 60;
+      tl.fromTo(r, { rotation: a0 }, { rotation: a0 + 70, duration: 4.2, ease: 'none' }, 0);
+    });
+    tl.fromTo('#ga-g1', { opacity: 1 }, { opacity: .35, duration: .25, ease: 'none', yoyo: true, repeat: 15 }, 0);
+    tl.fromTo('#ga-g2', { opacity: 0 }, { opacity: .9, duration: .25, ease: 'none', yoyo: true, repeat: 15 }, 0);
+    document.querySelectorAll('.led').forEach((d, i) => {
+      tl.fromTo(d, { opacity: 1, scale: 1 }, { opacity: .25, scale: .8, duration: .14, ease: 'none', yoyo: true, repeat: 29 }, (i % 4) * .07);
+    });
+    tl.fromTo('#ga-shoe', { y: 0, rotation: 0, transformOrigin: '50% 60%' }, { y: -24, rotation: -3, duration: .3, ease: 'sine.inOut', yoyo: true, repeat: 13 }, 0);
+    tl.fromTo('#ga-cam', { scale: 1.06, transformOrigin: '50% 50%' }, { scale: 1, duration: 3.9, ease: 'power1.out' }, 0);
+    // "Prohíben": la señal ya está en el cuadro 0, rebota y sacude
+    tl.fromTo('#ga-nope', { scale: 1.22, rotation: -10, transformOrigin: '50% 50%' }, { scale: 1, rotation: 0, duration: .28, ease: 'back.out(2.6)' }, 0);
+    tl.to('#ga-nope', { keyframes: { x: [0, -18, 15, -10, 6, 0] }, duration: .32, ease: 'none' }, .28);
+    tl.fromTo('#ga-title', { scale: 1.1 }, { scale: 1, duration: .26, ease: 'back.out(2.4)' }, 0);
+    tl.fromTo('#ga-wow', { y: 0 }, { y: -16, duration: .15, ease: 'sine.inOut', yoyo: true, repeat: 13 }, 0);
+    // "…y es lo mejor que te pudo pasar": la gente llega por la zapatilla, el peón sonríe y caen monedas
+    tl.fromTo('#ga-flash', { opacity: .55 }, { opacity: 0, duration: .22, ease: 'power2.out', immediateRender: false }, CFG.tMejor);
+    tl.set('#ga-wow', { opacity: 0 }, CFG.tMejor); tl.set('#ga-happy', { opacity: 1 }, CFG.tMejor);
+    tl.fromTo('#ga-happy', { y: 0 }, { y: -40, duration: .17, ease: 'sine.out', yoyo: true, repeat: 7 }, CFG.tMejor);
+    [['#ga-c1', 0], ['#ga-c2', .12], ['#ga-c3', .24]].forEach(([s, d]) =>
+      tl.fromTo(s, { y: 520 }, { y: 0, duration: .32, ease: 'back.out(1.8)' }, CFG.tMejor + d));
+    tl.to('#ga-nope', { scale: .82, opacity: .55, duration: .3, ease: 'power2.inOut' }, CFG.tMejor2);
+    document.querySelectorAll('.gc').forEach((c, i) => {
+      tl.fromTo(c, { y: 0, rotation: 0 }, { y: 2100, rotation: 540 * (i % 2 ? 1 : -1), duration: 1.4, ease: 'power1.in' }, CFG.tMejor2 + i * .1);
+    });
+    tl.to('#ga-title', { scale: 1.1, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1 }, CFG.tPasar);
+    // barrido al voto
+    tl.fromTo('#ga-cam', { x: 0 }, { x: -1000, duration: .22, ease: 'power2.in', immediateRender: false }, CFG.tWhip);
+    tl.fromTo('#g-whip-bar', { x: -1080 }, { x: 1080, duration: .28, ease: 'power1.inOut' }, CFG.tWhip);
+    window.__timelines['gancho'] = tl;
+  </script>
+</template>
