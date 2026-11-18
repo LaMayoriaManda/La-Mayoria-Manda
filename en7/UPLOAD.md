@@ -1,8 +1,9 @@
 # Ep. 7 — upload package (Majority Rules)
 
-**Not published.** Made Nov 17 at night on the owner's PC.
+**Published: https://youtube.com/shorts/d9oytqAnCg4** (Nov 17, ~11:00 pm Caracas, owner's call: "súbelos ahora"; `out/subir.mp4` 7.5 MB, thumbnail, related video = Ep. 6, pinned comment posted and pinned as Majority Rules, then switched back to LaMayoriaManda, "Not made for kids", AI = "No", no paid promotion, English, Entertainment; hashtags are links; no AI label added by YouTube).
+Made Nov 17 at night on the owner's PC.
 File: `en7/out/final.mp4` (1080×1920, 42.8 s, −14.0 LUFS, peak −1.5 dB, no frozen stretch ≥ 0.4 s) · light: `en7/out/subir.mp4` (7.5 MB, SSIM 0.998) · thumbnail: `en7/out/miniatura.jpg`.
-When: **Nov 18, 4:00 pm Caracas** (scheduled in Studio), or when the owner says. Related video: Ep. 6 (https://youtube.com/shorts/RBDXIKDboWc).
+When: scheduling for Nov 18, 4:00 pm was proposed; the owner chose to publish right away. Related video: Ep. 6 (https://youtube.com/shorts/RBDXIKDboWc).
 
 ## What changes (visibly) and how it's measured
 - **The hook opens with this episode's story, not the series rules**: frame 0 = the camera viewfinder with Bro eating the product. The countdown ("5 LEFT") moves to the vote screen.

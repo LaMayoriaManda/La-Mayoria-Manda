@@ -1,8 +1,9 @@
 # Cap. 11 — paquete de subida (La Mayoría Manda)
 
-**Sin publicar.** Hecho el 17 nov en la noche, en la PC del dueño.
+**Publicado: https://youtube.com/shorts/ulZjCb3Gm1Q** (17 nov, ~10:55 p. m. Caracas, a pedido del dueño: "súbelos ahora"; `out/subir.mp4` 7,0 MB, miniatura, video relacionado = Cap. 10, comentario fijado, "No es para niños", IA = "No", sin promoción pagada, Español, Entretenimiento; hashtags como enlaces; YouTube no puso etiqueta de IA).
+Hecho el 17 nov en la noche, en la PC del dueño.
 Archivo: `cap11/out/final.mp4` (1080×1920, 39,8 s, −14,0 LUFS, pico −1,9 dB, ningún cuadro quieto ≥ 0,4 s) · liviano: `cap11/out/subir.mp4` (7,0 MB, SSIM 0,997) · miniatura: `cap11/out/miniatura.jpg`.
-Cuándo: **18 nov, 4:00 p. m. de Caracas** (programado en Studio), o cuando diga el dueño. Los tres últimos se publicaron entre las 8 p. m. y la medianoche. Video relacionado: Cap. 10 (https://youtube.com/shorts/jloxxC_rPLY).
+Cuándo: se había propuesto programarlo para el 18 nov a las 4:00 p. m.; el dueño prefirió publicarlo ya (de noche, como los tres anteriores). Video relacionado: Cap. 10 (https://youtube.com/shorts/jloxxC_rPLY).
 
 ## Qué cambia (lo que se ve) y con qué se mide
 - **El gancho abre con la historia del capítulo, no con las reglas de la serie**: cuadro 0 = la zapatilla con luces y la señal de PROHIBIDO. La cuenta regresiva ("QUEDAN 5") pasa a la pantalla del voto.
