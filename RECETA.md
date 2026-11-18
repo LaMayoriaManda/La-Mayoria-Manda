@@ -126,7 +126,7 @@ Título + descripción con 7 hashtags relacionados (los 3 primeros salen encima 
 Hora: Metricool (marca La Mayoria Manda, hora de Caracas) da las **4:00 p. m.** como la mejor hora todos los días entre semana; el miércoles es el pico y el fin de semana rinde la mitad. Se puede programar la publicación en YouTube Studio.
 
 ## Estudio del 17 nov, noche (ESTUDIO_SHORTS.md, sección 16)
-Los votos por cada 1.000 vistas cayeron de 15 (Ep 3) a 0,8 (Ep 6) a medida que se acortó el pedido de votar. YouTube ya tiene **encuestas de 2 opciones dentro del Short** (un toque, solo desde la app del celular) y **respuestas en video a comentarios**; las **series de Shorts** todavía no están habilitadas en nuestros canales. Propuesta para el Cap 12 / Ep 8: subir desde el celular con encuesta A/B (decide el dueño), volver a pedir el voto en la voz y escribir con la fórmula de 16.3.
+Los votos por cada 1.000 vistas cayeron de 15 (Ep 3) a 0,8 (Ep 6) a medida que se acortó el pedido de votar. YouTube ya tiene **encuestas de 2 opciones dentro del Short** (un toque, solo desde la app del celular) y **respuestas en video a comentarios**; las **series de Shorts** todavía no están habilitadas en nuestros canales. Para el Cap 12 / Ep 8: el dueño no quiere subir desde el celular, así que la encuesta queda fuera; el voto vuelve a la voz ("¿A, B, C o D? Comenta tu letra") y el guion sigue la fórmula de 16.3.
 
 ## Datos (17 nov, ~22 h, YouTube Studio): el primer formato HyperFrames
 | | Se quedaron | % visto | Vistas |
