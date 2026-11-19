@@ -1,0 +1,263 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; color: #16202e; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .t { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 18px 36px 12px; border-radius: 60px; border: 8px solid #16202e; line-height: 1; }
+    #root .bub { position: absolute; padding: 16px 30px 10px; border-radius: 40px; background: #ffffff; border: 8px solid #16202e; font-size: 56px; line-height: 1; }
+    #root .neon { position: absolute; left: 140px; top: 330px; width: 800px; height: 200px; border-radius: 30px; border: 12px solid #16202e; background: #1c1440;
+      box-shadow: 0 0 0 10px #ff4f8b, 0 0 90px 20px rgba(255, 79, 139, .6); font-size: 92px; line-height: 176px; text-align: center; color: #ffd23f; }
+    #root .vf { position: absolute; width: 90px; height: 90px; border-color: #ffffff; border-style: solid; border-width: 0; }
+    #root .phone { position: absolute; left: 290px; top: 330px; width: 500px; height: 820px; border-radius: 60px; background: #16202e; border: 12px solid #16202e; }
+    #root .phone .scr { position: absolute; left: 18px; top: 18px; width: 440px; height: 760px; border-radius: 44px; background: linear-gradient(#ff7ab6, #9b6bff); overflow: hidden; }
+    #root .toy { position: absolute; width: 220px; height: 260px; border-radius: 22px; background: #ff2d2d; border: 9px solid #16202e; }
+    #root .toy .win { position: absolute; left: 30px; top: 40px; width: 142px; height: 150px; border-radius: 16px; background: #dcecff; border: 7px solid #16202e; overflow: hidden; }
+    #root .check { position: absolute; left: 110px; top: 640px; width: 860px; height: 420px; border-radius: 30px; background: #e9fff1; border: 12px solid #16202e; }
+    #root .names { position: absolute; left: 70px; width: 940px; top: 720px; text-align: center; font: 34px/1.55 "Archivo Black", sans-serif; color: #c7d0ff; }
+    #root .opt { position: absolute; top: 640px; width: 450px; height: 420px; border-radius: 36px; border: 9px solid #16202e; background: #ffffff; text-align: center; }
+    #root .opt .L { display: block; margin: 30px auto 0; width: 120px; height: 120px; border-radius: 50%; border: 7px solid #16202e; font-size: 76px; line-height: 114px; color: #fff; }
+    #root .opt .n { display: block; margin-top: 28px; font-size: 50px; line-height: 1.08; padding: 0 22px; }
+  </style>
+  <div id="root" data-composition-id="historia" data-width="1080" data-height="1920">
+    <!-- A · he picked his own show (1,31–2,03) -->
+    <div id="a" class="clip layer" data-start="0" data-duration="2.75" style="background:radial-gradient(ellipse at 50% 40%, #3a2a6e, #0b0e1a 72%)">
+      <div id="a-cam" class="layer">
+        <div id="a-beam" class="layer" style="background:linear-gradient(rgba(255,226,140,.35), rgba(255,226,140,0) 80%);clip-path:polygon(40% 0, 60% 0, 85% 100%, 15% 100%)"></div>
+        <div id="a-neon" class="neon">BRO'S SHOW</div>
+        <img id="a-bro" class="img" src="assets/img/bro_happy.png" style="left:140px;top:640px;width:800px;height:978px" />
+      </div>
+      <div id="a-tag" class="pill" style="top:220px"><span style="background:#ffffff;font-size:42px">NOBODY VOTED, SO BRO PICKED</span></div>
+    </div>
+
+    <!-- B · episode one: he eats the whole snack box. Again. (2,76–5,9) -->
+    <div id="b" class="clip layer" data-start="2.7" data-duration="3.3" style="background:linear-gradient(#8fd0ff, #5aa9e6)">
+      <div id="b-cam" class="layer">
+        <div style="position:absolute;left:0;top:1300px;width:1080px;height:620px;background:#c88b52;border-top:10px solid #16202e"></div>
+        <img id="b-bro" class="img" src="assets/img/bro_hold.png" style="left:140px;top:560px;width:800px;height:978px" />
+        <img id="b-box" class="img" src="assets/img/box.png" style="left:400px;top:1040px;width:280px;height:259px" />
+      </div>
+      <div class="vf" style="left:70px;top:330px;border-left-width:10px;border-top-width:10px"></div>
+      <div class="vf" style="right:70px;top:330px;border-right-width:10px;border-top-width:10px"></div>
+      <div class="vf" style="left:70px;top:1500px;border-left-width:10px;border-bottom-width:10px"></div>
+      <div class="vf" style="right:70px;top:1500px;border-right-width:10px;border-bottom-width:10px"></div>
+      <div id="b-rec" class="t" style="top:350px;left:110px;width:300px;text-align:left;font-size:44px;color:#ff2d2d;-webkit-text-stroke:8px #16202e">● REC</div>
+      <div id="b-tag" class="pill" style="top:220px"><span style="background:#ffffff;font-size:52px">EPISODE 1</span></div>
+      <div id="b-again" class="t" style="top:470px;font-size:130px;color:#ffd23f;opacity:0">AGAIN.</div>
+    </div>
+
+    <!-- C · is that the whole show? pretty much. (6,04–7,6) -->
+    <div id="c" class="clip layer" data-start="5.95" data-duration="1.8" style="background:linear-gradient(#5c6785, #2a3045)">
+      <img id="c-you" class="img" src="assets/img/you_sweat.png" style="left:-120px;top:720px;width:640px;height:782px" />
+      <img id="c-bro" class="img" src="assets/img/bro_happy.png" style="left:470px;top:700px;width:660px;height:807px" />
+      <div id="c-q" class="bub" style="left:60px;top:400px">THE WHOLE SHOW?</div>
+      <div id="c-a" class="bub" style="left:520px;top:560px;opacity:0;background:#ffd23f">PRETTY MUCH.</div>
+    </div>
+
+    <!-- D · kids can't stop watching: ten million views (7,79–10,7) -->
+    <div id="d" class="clip layer" data-start="7.7" data-duration="3.55" style="background:radial-gradient(ellipse at 50% 40%, #ff7ab6, #6a2a8e 75%)">
+      <div id="d-cam" class="layer">
+        <div class="phone"><div class="scr">
+          <img id="d-bro" class="img" src="assets/img/bro_hold.png" style="left:-60px;top:180px;width:560px;height:684px" />
+        </div></div>
+        <img class="img" src="assets/img/cust_blue.png" style="left:-60px;top:1100px;width:420px;height:513px" />
+        <img class="img" src="assets/img/cust_orange.png" style="left:330px;top:1180px;width:420px;height:513px" />
+        <img class="img" src="assets/img/cust_green.png" style="left:720px;top:1100px;width:420px;height:513px" />
+      </div>
+      <div id="d-num" class="t" style="top:200px;font-size:120px;color:#ffffff">0</div>
+      <div class="t" style="top:330px;font-size:46px;color:#ffd23f;-webkit-text-stroke:10px #16202e">VIEWS</div>
+    </div>
+
+    <!-- E · real fact: Ryan, Forbes, $29.5M in one year (11,33–19,81) -->
+    <div id="e" class="clip layer" data-start="11.25" data-duration="8.95" style="background:#16202e">
+      <div id="e-bgl" class="layer" style="background:radial-gradient(ellipse 620px 760px at 50% 52%, rgba(91,124,255,.42), rgba(91,124,255,0) 70%)"></div>
+      <div id="e-pill" class="pill" style="top:220px"><span style="background:#ffd23f;font-size:48px">REAL FACT</span></div>
+      <div id="e-yr" class="t" style="top:350px;font-size:96px;color:#ffffff">A KID NAMED RYAN</div>
+      <div id="e1" class="layer">
+        <div class="phone" style="top:520px;height:640px;left:330px;width:420px"><div class="scr" style="width:360px;height:580px">
+          <div class="toy" style="left:70px;top:150px"><div class="win"><img class="img" src="assets/img/bro_happy.png" style="left:-40px;top:-30px;width:220px;height:269px" /></div></div>
+        </div></div>
+      </div>
+      <div id="e2" class="layer" style="opacity:0">
+        <div class="t" style="top:560px;font-size:64px;color:#ffffff;-webkit-text-stroke:0">FORBES SAYS HE MADE</div>
+        <div id="e-num" class="t" style="top:680px;font-size:140px;color:#3ccf7a">$0</div>
+        <div id="e-year" class="pill" style="top:860px;opacity:0"><span style="background:#ff4f8b;color:#fff;font-size:56px">IN ONE YEAR</span></div>
+      </div>
+      <div id="e3" class="layer" style="opacity:0">
+        <div class="t" style="top:560px;font-size:64px;color:#ffffff;-webkit-text-stroke:0">MOSTLY FROM TOYS</div>
+        <div class="t" style="top:650px;font-size:64px;color:#ffd23f;-webkit-text-stroke:0">WITH HIS FACE ON THEM</div>
+        <div id="e-toys" class="layer"></div>
+      </div>
+      <div class="t" style="top:1262px;font-size:28px;color:#8c96c8;-webkit-text-stroke:0">Source: Forbes, top-earning YouTubers (June 2019–June 2020)</div>
+    </div>
+
+    <!-- F · a snack company calls: Bro's face on every box (20,17–23,08) -->
+    <div id="f" class="clip layer" data-start="20.1" data-duration="3.55" style="background:linear-gradient(#ffe7c2, #ffc98a)">
+      <div id="f1" class="layer">
+        <div class="phone" style="top:420px"><div class="scr" style="background:linear-gradient(#3ccf7a, #1f9d5a)">
+          <div style="position:absolute;left:0;top:140px;width:100%;text-align:center;font-size:52px;color:#fff">SNACK CO.</div>
+          <div style="position:absolute;left:0;top:220px;width:100%;text-align:center;font-size:34px;color:#e9fff1">is calling…</div>
+        </div></div>
+      </div>
+      <div id="f2" class="layer" style="opacity:0"><div id="f-boxes" class="layer"></div></div>
+      <div id="f-tag" class="pill" style="top:220px"><span style="background:#ffffff;font-size:52px">RING RING</span></div>
+    </div>
+
+    <!-- G · the offer? one million dollars (23,75–25,78) -->
+    <div id="g" class="clip layer" data-start="23.6" data-duration="2.75" style="background:radial-gradient(ellipse at 50% 40%, #1f9d5a, #0b0e1a 75%)">
+      <div class="t" style="top:300px;font-size:110px;color:#ffffff">THE OFFER?</div>
+      <div id="g-check" class="check">
+        <div style="position:absolute;left:40px;top:30px;font-size:40px">PAY TO: YOU</div>
+        <div id="g-amt" style="position:absolute;left:0;top:130px;width:100%;text-align:center;font-size:130px;color:#1f9d5a;-webkit-text-stroke:12px #16202e;paint-order:stroke fill;opacity:0">$1,000,000</div>
+        <div style="position:absolute;left:40px;top:320px;font-size:34px;color:#4b5a8e">SNACK CO. · FOR: BRO'S FACE</div>
+      </div>
+      <div id="g-cash" class="layer"></div>
+    </div>
+
+    <!-- H · you did it: from a hundred bucks to a million (26,46–28,24) -->
+    <div id="h" class="clip layer" data-start="26.3" data-duration="2.75" style="background:radial-gradient(ellipse at 50% 35%, #3a2a6e, #0b0e1a 70%)">
+      <div id="h-coins" class="layer"></div>
+      <div id="h-l" class="t" style="top:250px;font-size:104px;color:#ffffff">YOU DID IT!</div>
+      <div id="h-m" class="t" style="top:400px;font-size:92px;color:#ffffff;opacity:0">$100 → <span style="color:#7cff6b">$1,000,000</span></div>
+      <img id="h-you" class="img" src="assets/img/you_happy.png" style="left:140px;top:640px;width:800px;height:978px" />
+    </div>
+
+    <!-- I · then Bro walks in: I want half. That's never good. (29,12–31,95) -->
+    <div id="i" class="clip layer" data-start="29.0" data-duration="3.35" style="background:linear-gradient(#ffe7c2, #ffc98a)">
+      <img id="i-you" class="img" src="assets/img/you_sweat.png" style="left:-140px;top:700px;width:680px;height:831px" />
+      <img id="i-bro" class="img" src="assets/img/bro_give.png" style="left:420px;top:660px;width:720px;height:880px" />
+      <div id="i-half" class="bub" style="left:480px;top:420px;opacity:0;font-size:68px">I WANT HALF.</div>
+      <div id="i-never" class="pill" style="top:240px;opacity:0"><span style="background:#ff2d2d;color:#fff;font-size:58px">THAT'S NEVER GOOD.</span></div>
+    </div>
+
+    <!-- J · season one is done, and you called every move (32,44–34,84) -->
+    <div id="j" class="clip layer" data-start="32.35" data-duration="2.95" style="background:radial-gradient(ellipse at 50% 35%, #2b2160, #0b0e1a 70%)">
+      <div id="j-done" class="t" style="top:250px;font-size:96px;color:#ffffff">SEASON 1: DONE</div>
+      <div id="j-you" class="t" style="top:400px;font-size:84px;color:#ffd23f;opacity:0">YOU CALLED</div>
+      <div id="j-you2" class="t" style="top:500px;font-size:84px;color:#ffd23f;opacity:0">EVERY MOVE</div>
+      <div id="j-names" class="names">@austin-r1e · @Kayvan.S123 · @Jbearwiky007 · @Uranium_muncher28 · @M2JR-t9e · @ManuelMartinez-j8f4p · @Torieikermann · @Cartz_plays · @omoniyipatterson8511 · @KyraElledge · @TannerVR3-pk7pe · @EthanZeledon · @that_asian_dude · @Crazy_cruz_real · @FrancesNiedzialkia · @FIRDOUSBANO-h7w · @itsjustme_cons · @mendbayardamdinragchaa5988 · @TuncYildirim-s2r</div>
+    </div>
+
+    <!-- K · what's next? A season two · B real business stories (35,34–41) -->
+    <div id="k" class="clip layer" data-start="35.25" data-duration="5.75" style="background:radial-gradient(ellipse at 50% 35%, #2b2160, #0b0e1a 70%)">
+      <div id="k-end" class="pill" style="top:250px"><span style="background:#ff4f8b;color:#fff;font-size:44px">SEASON 1 · THE END</span></div>
+      <div id="k-q" class="t" style="top:390px;font-size:116px;color:#ffd23f">WHAT'S NEXT?</div>
+      <div id="k-o1" class="opt" style="left:60px;opacity:0"><span class="L" style="background:#5b7cff">A</span><span class="n">Season 2</span></div>
+      <div id="k-o2" class="opt" style="left:570px;opacity:0"><span class="L" style="background:#ff2d2d">B</span><span class="n">Real business stories</span></div>
+      <div id="k-ask" class="pill" style="top:1110px;opacity:0"><span style="background:#ffffff;font-size:60px">COMMENT YOUR LETTER ↓</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const $ = s => document.querySelector(s);
+    const punch = (sel, t0, s = 1.35) => tl.fromTo(sel, { scale: s }, { scale: 1, duration: .24, ease: 'back.out(2.6)', immediateRender: false }, t0);
+    const shake = (sel, t0, a = 16) => tl.to(sel, { keyframes: { x: [0, -a, a * .8, -a * .5, a * .3, 0] }, duration: .3, ease: 'none' }, t0);
+    const pop = (sel, t0, rot = -4) => tl.fromTo(sel, { opacity: 0, scale: .4, rotation: rot - 4 }, { opacity: 1, scale: 1, rotation: rot, duration: .22, ease: 'back.out(2.4)' }, t0);
+    const en = n => Math.round(n).toLocaleString('en-US');
+    const count = (sel, a, b, t0, d, fmt) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: 'power2.out', onUpdate: () => { $(sel).textContent = fmt(o.v); } }, t0); };
+    // Times = voice/cuerpo_words.json + 1.15 (the body voice starts 1.15 s into this scene)
+
+    // A · "He picked his own show" 1,31–2,03
+    tl.fromTo('#a-cam', { scale: 1.08, transformOrigin: '50% 50%' }, { scale: 1, duration: 2.7, ease: 'power1.out' }, 0);
+    tl.fromTo('#a-neon', { opacity: 1 }, { opacity: .6, duration: .12, ease: 'none', yoyo: true, repeat: 7 }, 0);
+    tl.fromTo('#a-bro', { y: 0 }, { y: -40, duration: .2, ease: 'sine.out', yoyo: true, repeat: 11 }, 0);
+    punch('#a-tag', 0.05, 1.3); punch('#a-neon', 1.86, 1.2);
+
+    // B · "Episode one" 2,76 · "eats the whole snack box" 3,74–4,72 · "Again." 5,41
+    tl.fromTo('#b-cam', { scale: 1.1, transformOrigin: '50% 55%' }, { scale: 1, duration: 3.2, ease: 'power1.out' }, 2.7);
+    tl.fromTo('#b-rec', { opacity: 1 }, { opacity: .2, duration: .3, ease: 'none', yoyo: true, repeat: 9 }, 2.7);
+    punch('#b-tag', 2.76, 1.4);
+    tl.fromTo('#b-bro', { rotation: 0, transformOrigin: '50% 90%' }, { rotation: 4, duration: .12, ease: 'sine.inOut', yoyo: true, repeat: 15 }, 3.74);
+    tl.to('#b-box', { scale: .1, opacity: 0, y: -120, duration: .9, ease: 'power2.in' }, 3.8);
+    tl.fromTo('#b-again', { opacity: 0, scale: 1.8, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: .22, ease: 'back.out(2.2)' }, 5.41);
+    shake('#b-again', 5.65, 14);
+
+    // C · "Is that the whole show?" 6,04–6,63 · "Pretty much." 6,92
+    pop('#c-q', 6.0, -3);
+    tl.fromTo('#c-you', { y: 0 }, { y: -14, duration: .14, ease: 'sine.inOut', yoyo: true, repeat: 11 }, 5.95);
+    pop('#c-a', 6.92, 4);
+    tl.fromTo('#c-bro', { rotation: 0, transformOrigin: '50% 90%' }, { rotation: -5, duration: .16, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 6.92);
+
+    // D · "kids can't stop watching" 8,04–9,07 · "Ten million views" 9,7–10,69
+    tl.fromTo('#d-cam', { scale: 1.08, transformOrigin: '50% 45%' }, { scale: 1, duration: 3.5, ease: 'power1.out' }, 7.7);
+    tl.fromTo('#d-bro', { y: 0 }, { y: -20, duration: .14, ease: 'sine.inOut', yoyo: true, repeat: 23 }, 7.7);
+    count('#d-num', 0, 10000000, 8.0, 2.6, en);
+    tl.to('#d-num', { scale: 1.15, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }, 10.69);
+
+    // E · "Real fact" 11,33 · "a kid named Ryan" 12,0–12,46 · "Forbes says" 14,47 · "twenty-nine and a half million" 15,35–17,03 · "in one year" 17,4–17,72 · "mostly from toys" 18,32–18,84
+    punch('#e-pill', 11.3); punch('#e-yr', 12.0, 1.3);
+    tl.fromTo('#e-bgl', { opacity: 1 }, { opacity: .3, duration: .35, ease: 'sine.inOut', yoyo: true, repeat: 24 }, 11.25);
+    tl.fromTo('#e1', { y: 0 }, { y: -30, duration: 3.1, ease: 'none' }, 11.25);
+    tl.to('#e1', { opacity: 0, duration: .12 }, 14.4); tl.to('#e2', { opacity: 1, duration: .12 }, 14.4);
+    count('#e-num', 0, 29500000, 15.3, 1.7, n => '$' + en(n));
+    tl.fromTo('#e-year', { opacity: 0, scale: 1.6, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: .22, ease: 'back.out(2.2)' }, 17.4);
+    tl.to('#e2', { opacity: 0, duration: .12 }, 18.25); tl.to('#e3', { opacity: 1, duration: .12 }, 18.25);
+    for (let i = 0; i < 3; i++) {
+      const d = document.createElement('div'); d.className = 'toy'; d.style.cssText = `left:${70 + i * 330}px;top:820px`;
+      d.innerHTML = '<div class="win"><img class="img" src="assets/img/bro_happy.png" style="left:-40px;top:-30px;width:220px;height:269px" /></div>';
+      $('#e-toys').appendChild(d);
+      tl.fromTo(d, { y: 500, rotation: 0 }, { y: 0, rotation: (i - 1) * 6, duration: .3, ease: 'back.out(1.6)' }, 18.4 + i * .15);
+      tl.fromTo(d, { scale: 1 }, { scale: 1.06, duration: .2, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, 19.0 + i * .1);
+    }
+
+    // F · "a snack company calls" 20,45–21,03 · "Bro's face on every box" 21,97–23,08
+    punch('#f-tag', 20.15, 1.5);
+    tl.fromTo('#f1', { rotation: -3, transformOrigin: '50% 40%' }, { rotation: 3, duration: .08, yoyo: true, repeat: 15, ease: 'none' }, 20.2);
+    tl.to('#f1', { opacity: 0, duration: .12 }, 21.6); tl.to('#f2', { opacity: 1, duration: .12 }, 21.6);
+    tl.to('#f-tag', { opacity: 0, duration: .1 }, 21.6);
+    for (let i = 0; i < 6; i++) {
+      const row = Math.floor(i / 3), k = i % 3;
+      const d = document.createElement('div'); d.className = 'toy'; d.style.cssText = `left:${60 + k * 330}px;top:${420 + row * 400}px;background:#9b6bff`;
+      d.innerHTML = '<div class="win"><img class="img" src="assets/img/bro_happy.png" style="left:-40px;top:-30px;width:220px;height:269px" /></div>';
+      $('#f-boxes').appendChild(d);
+      tl.fromTo(d, { scale: 0, rotation: -20 }, { scale: 1, rotation: (k - 1) * 5, duration: .25, ease: 'back.out(2)' }, 21.95 + i * .15);
+      tl.fromTo(d, { y: 0 }, { y: -18, duration: .2, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, 22.9 + i * .05);
+    }
+
+    // G · "The offer?" 23,75 · "One million dollars" 24,45–25,78 (silence before the number)
+    tl.fromTo('#g-check', { y: 700, rotation: -8 }, { y: 0, rotation: -3, duration: .35, ease: 'back.out(1.5)' }, 23.65);
+    tl.fromTo('#g-check', { x: 0 }, { x: 12, duration: .1, yoyo: true, repeat: 7, ease: 'none', immediateRender: false }, 23.95);
+    tl.fromTo('#g-amt', { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2.4)' }, 24.45);
+    tl.fromTo('#g-check', { scale: 1 }, { scale: 1.05, duration: .2, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, 24.8);
+    for (let i = 0; i < 8; i++) {
+      const b = document.createElement('img'); b.src = 'assets/img/bills.png'; b.className = 'img'; b.style.cssText = `left:${(i * 131) % 940}px;top:-320px;width:216px;height:180px`;
+      $('#g-cash').appendChild(b);
+      tl.fromTo(b, { y: 0, rotation: 0 }, { y: 2300, rotation: (i % 2 ? 1 : -1) * 260, duration: 1.4, ease: 'power1.in' }, 25.15 + i * .08);
+    }
+
+    // H · "You did it" 26,46–26,83 · "From a hundred bucks to a million" 27,15–28,24
+    punch('#h-l', 26.46, 1.4);
+    tl.fromTo('#h-m', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .22, ease: 'power3.out' }, 27.15);
+    tl.fromTo('#h-you', { y: 0 }, { y: -50, duration: .16, ease: 'sine.out', yoyo: true, repeat: 15 }, 26.3);
+    for (let i = 0; i < 10; i++) {
+      const c = document.createElement('img'); c.src = 'assets/img/coin.png'; c.className = 'img'; c.style.cssText = `left:${50 + i * 100}px;top:-140px;width:110px;height:110px`;
+      $('#h-coins').appendChild(c);
+      tl.fromTo(c, { y: 0, rotation: 0 }, { y: 2200, rotation: 500 * (i % 2 ? 1 : -1), duration: 1.3, ease: 'power1.in' }, 26.5 + i * .1);
+    }
+
+    // I · "Then Bro walks in" 29,12–30,0 · "I want half" 30,45–30,81 · "That's never good" 31,1–31,95
+    tl.fromTo('#i-bro', { x: 700 }, { x: 0, duration: .45, ease: 'power3.out' }, 29.4);
+    tl.fromTo('#i-bro', { y: 0 }, { y: -20, duration: .14, ease: 'sine.inOut', yoyo: true, repeat: 5, immediateRender: false }, 29.85);
+    pop('#i-half', 30.45, 3); shake('#i-half', 30.81, 14);
+    tl.fromTo('#i-never', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.2)' }, 31.1);
+    tl.fromTo('#i-you', { x: 0 }, { x: -16, duration: .08, yoyo: true, repeat: 9, ease: 'none' }, 31.1);
+
+    // J · "Season one is done" 32,44–33,14 · "you called every move" 33,94–34,84
+    punch('#j-done', 32.44, 1.3);
+    tl.fromTo('#j-names', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' }, 32.5);
+    tl.fromTo('#j-names', { y: 0 }, { y: -40, duration: 2.4, ease: 'none', immediateRender: false }, 32.9);
+    tl.fromTo('#j-you', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2)' }, 33.94);
+    tl.fromTo('#j-you2', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2)' }, 34.46);
+
+    // K · "What's next?" 35,34 · "A, season two" 36,12 · "or B, real business stories" 37,09–38,69 · "Comment your letter" 39,28
+    punch('#k-q', 35.34, 1.4); punch('#k-end', 35.3, 1.3);
+    tl.fromTo('#k-o1', { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .22, ease: 'back.out(1.8)' }, 36.12);
+    tl.fromTo('#k-o2', { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .22, ease: 'back.out(1.8)' }, 37.44);
+    tl.to('#k-q', { scale: 1.06, duration: .3, ease: 'sine.inOut', yoyo: true, repeat: 17 }, 35.6);
+    tl.fromTo('#k-ask', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 39.2);
+    tl.to('#k-ask', { scale: 1.08, duration: .25, yoyo: true, repeat: 6, ease: 'sine.inOut' }, 39.45);
+    window.__timelines['historia'] = tl;
+  </script>
+</template>

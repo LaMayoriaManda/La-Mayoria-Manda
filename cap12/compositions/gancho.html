@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .line { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 18px #16202e; paint-order: stroke fill; }
+    /* la tienda de noche: una sola luz sobre el contador */
+    #root .night { position: absolute; inset: 0; background: radial-gradient(ellipse 700px 820px at 540px 520px, #4a2f12, #1d1530 58%, #0b0e1a); }
+    #root .beam { position: absolute; left: 190px; top: -80px; width: 700px; height: 1500px;
+      background: linear-gradient(rgba(255,214,120,.30), rgba(255,214,120,0) 85%); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); }
+    #root .floor { position: absolute; left: -100px; top: 1520px; width: 1280px; height: 500px;
+      background: radial-gradient(ellipse 560px 110px at 640px 50px, #5a3c1c, #231a2e 60%, #0e0c1a); }
+    /* el contador: un letrero de dinero colgado en la tienda */
+    #root .board { position: absolute; left: 70px; top: 300px; width: 940px; height: 330px; border-radius: 40px;
+      background: #0d1020; border: 14px solid #16202e; box-shadow: 0 0 0 10px #ffcf3b, 0 0 90px 20px rgba(255,207,59,.35); }
+    #root .digits { position: absolute; left: 70px; top: 372px; width: 940px; text-align: center; line-height: 1;
+      font-size: 178px; color: #ffd84a; letter-spacing: 2px; text-shadow: 0 0 38px rgba(255,216,74,.75); }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <!-- Toma única: el contador clavado en $999.999 desde el cuadro 0, el peón sudando debajo -->
+    <div id="ga" class="clip layer" data-start="0" data-duration="6.35">
+      <div id="ga-cam" class="layer">
+        <div class="night"></div>
+        <div id="ga-beam" class="beam"></div>
+        <div class="floor"></div>
+        <div id="ga-board" class="layer">
+          <div class="board"></div>
+          <div id="ga-n1" class="digits" data-var-text="t-cifra">$999.999</div>
+          <div id="ga-n2" class="digits" style="font-size:146px;top:390px;color:#7cff6b;text-shadow:0 0 38px rgba(124,255,107,.8);opacity:0">$1.000.000</div>
+        </div>
+        <div id="ga-falta" class="line" style="top:700px;font-size:132px;color:#ff3b3b" data-var-text="t-gancho">FALTA $1</div>
+        <img id="ga-sweat" class="img" src="assets/img/you_sweat.png" style="left:-200px;top:740px;width:1000px;height:1222px" />
+        <img id="ga-wow" class="img" src="assets/img/you_wow.png" style="left:-200px;top:740px;width:1000px;height:1222px;opacity:0" />
+        <div id="ga-rival" class="layer">
+          <img class="img" src="assets/img/rival_give.png" style="left:260px;top:800px;width:800px;height:978px" />
+          <div id="ga-cglow" class="img" style="left:830px;top:1330px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(255,216,74,.9), rgba(255,216,74,0) 65%)"></div>
+          <img id="ga-coin" class="img" src="assets/img/coin.png" style="left:880px;top:1380px;width:120px;height:120px" />
+        </div>
+      </div>
+      <div id="ga-flash" class="layer" style="background:#ffffff;opacity:0"></div>
+    </div>
+    <div id="g-whip" class="clip layer" data-start="6.1" data-duration="0.25">
+      <div id="g-whip-bar" class="layer" style="background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9) 45%, rgba(255,255,255,.9) 55%, rgba(255,255,255,0))"></div>
+    </div>
+  </div>
+  <script>
+    // Tiempos = voice/gancho_words.json: "Te falta" 0,2 · "un dólar" 0,94 · "millón…" 1,89 · "y el único" 2,56 · "tu peor enemigo" 4,74
+    const CFG = { tIntenta: [0.55, 1.89], tUnico: 2.56, tEnemigo: 4.74, tWhip: 6.1 };
+    const tl = gsap.timeline({ paused: true });
+    // cuadro 0 en marcha: la luz respira, el letrero tiembla, el peón suda
+    tl.fromTo('#ga-beam', { opacity: 1 }, { opacity: .65, duration: .35, ease: 'sine.inOut', yoyo: true, repeat: 17 }, 0);
+    tl.fromTo('#ga-board', { rotation: -1.2, transformOrigin: '50% 0%' }, { rotation: 1.2, duration: .5, ease: 'sine.inOut', yoyo: true, repeat: 12 }, 0);
+    tl.fromTo('#ga-falta', { scale: 1.18 }, { scale: 1, duration: .28, ease: 'back.out(2.6)' }, 0);
+    tl.fromTo('#ga-sweat', { y: 0 }, { y: -14, duration: .16, ease: 'sine.inOut', yoyo: true, repeat: 29 }, 0);
+    // el contador intenta llegar al millón y se cae de vuelta (dos veces)
+    CFG.tIntenta.forEach(t => {
+      tl.set('#ga-n1', { opacity: 0 }, t); tl.set('#ga-n2', { opacity: 1 }, t);
+      tl.set('#ga-n2', { opacity: 0 }, t + .12); tl.set('#ga-n1', { opacity: 1 }, t + .12);
+      tl.fromTo('#ga-n1', { x: -22 }, { x: 0, duration: .25, ease: 'elastic.out(1, .3)', immediateRender: false }, t + .12);
+      tl.to('#ga-falta', { scale: 1.12, duration: .1, ease: 'power2.out', yoyo: true, repeat: 1 }, t + .12);
+    });
+    // "y el único que te lo puede dar…": la cámara baja hacia la puerta
+    tl.fromTo('#ga-cam', { scale: 1, transformOrigin: '70% 75%' }, { scale: 1.08, duration: 2.2, ease: 'power1.inOut' }, CFG.tUnico);
+    // "…es tu peor enemigo": entra el de enfrente con la moneda que te falta
+    tl.fromTo('#ga-rival', { x: 640 }, { x: 0, duration: .38, ease: 'back.out(1.6)' }, CFG.tEnemigo - .3);
+    tl.fromTo('#ga-flash', { opacity: .45 }, { opacity: 0, duration: .2, ease: 'power2.out', immediateRender: false }, CFG.tEnemigo);
+    tl.set('#ga-sweat', { opacity: 0 }, CFG.tEnemigo); tl.set('#ga-wow', { opacity: 1 }, CFG.tEnemigo);
+    tl.fromTo('#ga-wow', { y: 0 }, { y: -30, duration: .14, ease: 'sine.out', yoyo: true, repeat: 7 }, CFG.tEnemigo);
+    tl.fromTo('#ga-coin', { rotationY: 0, scale: 1 }, { rotationY: 360, scale: 1.25, duration: .6, ease: 'power1.inOut', yoyo: true, repeat: 1 }, CFG.tEnemigo + .1);
+    tl.fromTo('#ga-cglow', { scale: .7, opacity: .5 }, { scale: 1.3, opacity: 1, duration: .3, ease: 'sine.inOut', yoyo: true, repeat: 3 }, CFG.tEnemigo);
+    // barrido a la historia
+    tl.fromTo('#ga-cam', { x: 0 }, { x: -1000, duration: .2, ease: 'power2.in', immediateRender: false }, CFG.tWhip);
+    tl.fromTo('#g-whip-bar', { x: -1080 }, { x: 1080, duration: .25, ease: 'power1.inOut' }, CFG.tWhip);
+    window.__timelines['gancho'] = tl;
+  </script>
+</template>

@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .line { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 18px #16202e; paint-order: stroke fill; }
+    #root .room { position: absolute; inset: 0; background: radial-gradient(ellipse 700px 820px at 540px 760px, #3b4f86, #1b2142 60%, #0b0e1a); }
+    #root .floor { position: absolute; left: -100px; top: 1480px; width: 1280px; height: 500px;
+      background: radial-gradient(ellipse 560px 110px at 640px 50px, #4b5a8e, #222a4a 60%, #0e1122); }
+    /* la urna de votos, vacía */
+    #root .urn { position: absolute; left: 250px; top: 980px; width: 580px; height: 520px; border-radius: 34px; background: #e9eefc; border: 14px solid #16202e; }
+    #root .urn .slot { position: absolute; left: 150px; top: 40px; width: 250px; height: 34px; border-radius: 17px; background: #16202e; }
+    #root .urn .lb { position: absolute; left: 0; top: 120px; width: 100%; text-align: center; font-size: 74px; color: #16202e; }
+    #root .urn .n { position: absolute; left: 0; top: 230px; width: 100%; text-align: center; font-size: 210px; line-height: 1; color: #ff3b3b;
+      -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <!-- Toma única: la urna de votos en 0 desde el cuadro 0; el hermanito salta encima y decide él -->
+    <div id="ga" class="clip layer" data-start="0" data-duration="5.75">
+      <div id="ga-cam" class="layer">
+        <div class="room"></div>
+        <div class="floor"></div>
+        <img id="ga-bro" class="img" src="assets/img/bro_happy.png" style="left:180px;top:300px;width:720px;height:880px" />
+        <div id="ga-urn" class="urn"><div class="slot"></div><div class="lb">VOTES</div><div id="ga-n" class="n">0</div></div>
+        <img id="ga-you" class="img" src="assets/img/you_sweat.png" style="left:-150px;top:1060px;width:600px;height:733px" />
+        <div id="ga-cash" class="layer"></div>
+      </div>
+      <div id="ga-flash" class="layer" style="background:#ffffff;opacity:0"></div>
+      <div id="ga-title" class="line" style="top:220px;font-size:104px;color:#ff3b3b" data-var-text="t-gancho">NOBODY VOTED</div>
+      <div id="ga-m" class="line" style="top:220px;font-size:130px;color:#7cff6b;opacity:0">$1,000,000</div>
+    </div>
+    <div id="g-whip" class="clip layer" data-start="5.5" data-duration="0.25">
+      <div id="g-whip-bar" class="layer" style="background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9) 45%, rgba(255,255,255,.9) 55%, rgba(255,255,255,0))"></div>
+    </div>
+  </div>
+  <script>
+    // Tiempos = voice/gancho_words.json: "Nobody voted" 0,17–0,71 · "your little brother" 1,42–1,87 · "made the call" 2,18–2,51 · "a million dollars" 4,11–4,77
+    const CFG = { tBro: 1.42, tCall: 2.18, tMillion: 4.11, tWhip: 5.5 };
+    const $ = s => document.querySelector(s);
+    const tl = gsap.timeline({ paused: true });
+    // cuadro 0 en marcha: la urna tiembla vacía, tú sudas
+    tl.fromTo('#ga-urn', { rotation: -2, transformOrigin: '50% 100%' }, { rotation: 2, duration: .18, ease: 'sine.inOut', yoyo: true, repeat: 7 }, 0);
+    tl.fromTo('#ga-title', { scale: 1.2 }, { scale: 1, duration: .26, ease: 'back.out(2.6)' }, 0);
+    tl.fromTo('#ga-n', { scale: 1 }, { scale: 1.15, duration: .2, ease: 'sine.inOut', yoyo: true, repeat: 5 }, 0);
+    tl.fromTo('#ga-you', { y: 0 }, { y: -14, duration: .16, ease: 'sine.inOut', yoyo: true, repeat: 33 }, 0);
+    tl.fromTo('#ga-cam', { scale: 1.06, transformOrigin: '50% 60%' }, { scale: 1, duration: 5.4, ease: 'power1.out' }, 0);
+    // "your little brother": salta desde atrás de la urna
+    tl.set('#ga-bro', { opacity: 0 }, 0); tl.set('#ga-bro', { opacity: 1 }, CFG.tBro - .1);
+    tl.fromTo('#ga-bro', { y: 500 }, { y: 0, duration: .35, ease: 'back.out(1.7)', immediateRender: false }, CFG.tBro - .1);
+    tl.fromTo('#ga-bro', { rotation: 0, transformOrigin: '50% 90%' }, { rotation: 5, duration: .18, ease: 'sine.inOut', yoyo: true, repeat: 13, immediateRender: false }, CFG.tCall);
+    tl.to('#ga-urn', { y: 30, duration: .1, ease: 'power2.out', yoyo: true, repeat: 1 }, CFG.tCall);
+    // "a million dollars": lluvia de billetes y el título cambia
+    tl.fromTo('#ga-flash', { opacity: .5 }, { opacity: 0, duration: .22, ease: 'power2.out', immediateRender: false }, CFG.tMillion);
+    tl.set('#ga-title', { opacity: 0 }, CFG.tMillion); tl.set('#ga-m', { opacity: 1 }, CFG.tMillion);
+    tl.fromTo('#ga-m', { scale: 1.4 }, { scale: 1, duration: .26, ease: 'back.out(2.6)' }, CFG.tMillion);
+    for (let i = 0; i < 9; i++) {
+      const b = document.createElement('img'); b.src = 'assets/img/bills.png'; b.className = 'img';
+      b.style.cssText = `left:${(i * 121) % 940}px;top:-320px;width:216px;height:180px`; $('#ga-cash').appendChild(b);
+      tl.fromTo(b, { y: 0, rotation: 0 }, { y: 2300, rotation: (i % 2 ? 1 : -1) * 260, duration: 1.4, ease: 'power1.in' }, CFG.tMillion + i * .08);
+    }
+    // barrido a la historia
+    tl.fromTo('#ga-cam', { x: 0 }, { x: -1000, duration: .2, ease: 'power2.in', immediateRender: false }, CFG.tWhip);
+    tl.fromTo('#g-whip-bar', { x: -1080 }, { x: 1080, duration: .25, ease: 'power1.inOut' }, CFG.tWhip);
+    window.__timelines['gancho'] = tl;
+  </script>
+</template>

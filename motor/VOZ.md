@@ -53,6 +53,12 @@ document.body.appendChild(b);
 
 **Cambio del 15 nov:** al terminar de generar, el `<audio>` de la página trae solo un trocito (0,04 s): la toma completa se reproduce aparte. Pulsar una vez **Play** en el reproductor de abajo (y pausar) hace que el `<audio>` cargue la toma entera (`data:audio/wav`, ~3,2 MB de texto para ~50 s); recién ahí sirve el botón COPIAR AUDIO. El reproductor queda tapado por el aviso de cookies: se puede ocultar con JavaScript (`.glue-cookie-notification-bar`) sin aceptarlo. El botón de descarga (Download) no responde a clics por código.
 
+**Cambio del 18 nov:** con tomas largas (~55 s) el `<audio>` de la página se queda en 0,04 s aunque se pulse Play. Lo que funciona: **antes de generar**, enganchar la reproducción y capturar los trozos:
+```js
+window.__bufs=[]; const o=AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start=function(w,...r){ if(this.buffer) window.__bufs.push({w:w||0, ch:this.buffer.getChannelData(0).slice(), sr:this.buffer.sampleRate}); return o.call(this,w,...r) };
+```
+Ctrl+Enter, esperar a que el total de segundos (suma de `ch.length/sr` en `__bufs`) deje de crecer, y que el botón COPIAR AUDIO arme el WAV: ordenar `__bufs` por `w`, escribir PCM 16 bits mono a 24 kHz con cabecera RIFF y copiar `'LMMWAV:<tag>:'+base64`. Para la toma siguiente basta `window.__bufs=[]`. Así salieron las 4 tomas del Cap 12 y el Ep 8.
+
 ### En la PC del dueño (Windows, desde el 15 nov): sin GitHub
 Con el motor instalado en la PC (ver RECETA, "Entorno local"), el audio va del portapapeles al archivo con PowerShell, después del clic real en COPIAR AUDIO:
 ```powershell

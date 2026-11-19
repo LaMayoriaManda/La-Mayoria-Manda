@@ -1,0 +1,321 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0e1a; font-family: "Archivo Black", sans-serif; color: #16202e; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .img { position: absolute; display: block; }
+    #root .t { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap;
+      -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 18px 36px 12px; border-radius: 60px; border: 8px solid #16202e; line-height: 1; }
+    #root .bub { position: absolute; padding: 16px 30px 10px; border-radius: 40px; background: #ffffff; border: 8px solid #16202e; font-size: 60px; line-height: 1; }
+    #root .street { position: absolute; left: 0; top: 1180px; width: 1080px; height: 740px; background: linear-gradient(#9aa7c7, #6c7aa0); border-top: 10px solid #16202e; }
+    #root .rope { position: absolute; height: 18px; border-radius: 9px; background: #ff4f8b; border: 5px solid #16202e; transform-origin: 0% 50%; }
+    #root .mall { position: absolute; left: 90px; top: 250px; width: 900px; height: 230px; border-radius: 30px; background: #ffffff; border: 10px solid #16202e;
+      font-size: 74px; line-height: 210px; text-align: center; box-shadow: 0 0 0 10px #ff4f8b; }
+    #root .ticket { position: absolute; left: 270px; top: 760px; width: 540px; height: 260px; border-radius: 26px; background: #ffd23f; border: 10px solid #16202e;
+      text-align: center; font-size: 120px; line-height: 240px; }
+    #root .board { position: absolute; left: 70px; top: 300px; width: 940px; height: 330px; border-radius: 40px;
+      background: #0d1020; border: 14px solid #16202e; box-shadow: 0 0 0 10px #ffcf3b, 0 0 90px 20px rgba(255,207,59,.35); }
+    #root .digits { position: absolute; left: 70px; top: 372px; width: 940px; text-align: center; line-height: 1;
+      font-size: 178px; color: #ffd84a; letter-spacing: 2px; text-shadow: 0 0 38px rgba(255,216,74,.75); }
+    #root .chk { position: absolute; width: 86px; height: 86px; border-radius: 50%; background: #3ccf7a; border: 7px solid #16202e; color: #fff;
+      font-size: 56px; line-height: 76px; text-align: center; }
+    #root .counter { position: absolute; left: 0; top: 1240px; width: 1080px; height: 680px; background: linear-gradient(#a8693c, #6e3f22); border-top: 14px solid #16202e; }
+    #root .names { position: absolute; left: 70px; width: 940px; top: 760px; text-align: center; font: 34px/1.55 "Archivo Black", sans-serif; color: #c7d0ff; }
+    #root .opt { position: absolute; top: 640px; width: 450px; height: 420px; border-radius: 36px; border: 9px solid #16202e; background: #ffffff; text-align: center; }
+    #root .opt .L { display: block; margin: 30px auto 0; width: 120px; height: 120px; border-radius: 50%; border: 7px solid #16202e; font-size: 76px; line-height: 114px; color: #fff; }
+    #root .opt .n { display: block; margin-top: 28px; font-size: 50px; line-height: 1.08; padding: 0 22px; }
+  </style>
+  <div id="root" data-composition-id="historia" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="sneaker" viewBox="0 0 600 330">
+        <path d="M58 236 L66 128 Q70 86 116 90 L222 104 Q252 60 300 70 L334 124 Q446 150 526 176 Q584 196 570 236 Z" fill="#ff9f2e" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M334 124 Q446 150 526 176 Q584 196 570 236 L470 236 Q470 186 400 160 Z" fill="#ffc25e" stroke="#16202e" stroke-width="10" stroke-linejoin="round"/>
+        <circle cx="150" cy="168" r="40" fill="#ffffff" stroke="#16202e" stroke-width="9"/>
+        <path d="M150 146 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" fill="#ff4f8b" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M36 236 H572 Q596 236 592 266 Q588 300 552 300 H62 Q30 300 30 268 Z" fill="#ffffff" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 200 180">
+        <path d="M100 170 C 20 110 0 70 20 38 C 40 6 86 10 100 44 C 114 10 160 6 180 38 C 200 70 180 110 100 170 Z" fill="#ff4f8b" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+
+    <!-- A · las zapatillas que se atan solas (lo que eligieron los comentarios) · "La mayoría eligió" 1,39 · "se atan solas" 3,09–3,41 -->
+    <div id="a" class="clip layer" data-start="0" data-duration="3.95" style="background:radial-gradient(ellipse at 50% 45%, #3a2a6e, #0b0e1a 72%)">
+      <div id="a-cam" class="layer">
+        <div id="a-glow" class="layer" style="background:radial-gradient(ellipse 520px 380px at 540px 880px, rgba(255,159,46,.55), rgba(255,159,46,0))"></div>
+        <svg id="a-shoe" class="img" style="left:90px;top:640px;width:900px;height:495px" viewBox="0 0 600 330">
+          <use href="#sneaker"/>
+          <path id="a-lace1" d="M228 104 L300 132 M246 92 L314 120 M266 82 L324 106" stroke="#ff4f8b" stroke-width="13" stroke-linecap="round" fill="none"/>
+          <path id="a-lace2" d="M300 80 C 250 0, 190 30, 262 70 C 300 92, 360 -10, 398 30 C 430 66, 330 86, 300 80" stroke="#ff4f8b" stroke-width="13" stroke-linecap="round" fill="none" style="stroke-dasharray:640;stroke-dashoffset:640"/>
+        </svg>
+      </div>
+      <div id="a-tag" class="pill" style="top:250px"><span style="background:#ffffff;font-size:44px">LO ELIGIERON LOS COMENTARIOS</span></div>
+      <div id="a-title" class="t" style="top:380px;font-size:92px;color:#ff9f2e">SE ATAN SOLAS</div>
+      <div id="a-who" class="pill" style="top:1190px"><span style="background:#9b6bff;color:#fff;font-size:36px">VOTO DE @HolaXD-n7g</span></div>
+    </div>
+
+    <!-- B · se atan entre ellas: la gente se cae de a dos · "pero entre ellas" 5,05–5,67 · "se cae" 6,83–6,96 -->
+    <div id="b" class="clip layer" data-start="3.9" data-duration="4.05" style="background:linear-gradient(#bfe3ff, #8ec5f5)">
+      <div id="b-cam" class="layer">
+        <div class="street"></div>
+        <img id="b-p1" class="img" src="assets/img/cust_blue.png" style="left:60px;top:560px;width:520px;height:636px" />
+        <img id="b-p2" class="img" src="assets/img/cust_green.png" style="left:500px;top:560px;width:520px;height:636px" />
+        <div id="b-rope" class="rope" style="left:330px;top:1160px;width:420px"></div>
+      </div>
+      <div id="b-tag" class="pill" style="top:250px"><span style="background:#ffffff;font-size:56px">DÍA 1</span></div>
+      <div id="b-pum" class="bub" style="left:380px;top:420px;opacity:0;font-size:84px;background:#ffd23f">¡PUM!</div>
+    </div>
+
+    <!-- C1 · ¿un desastre? (7,98–8,7) -->
+    <div id="c1" class="clip layer" data-start="7.9" data-duration="0.85" style="background:linear-gradient(#5c6785, #2a3045)">
+      <img id="c1-you" class="img" src="assets/img/you_sweat.png" style="left:140px;top:500px;width:800px;height:978px" />
+      <div class="t" style="top:300px;font-size:96px;color:#ffffff">¿UN DESASTRE?</div>
+    </div>
+
+    <!-- C2 · para nada: las parejas las aman; nadie se pierde en el centro comercial (8,75–12,4) -->
+    <div id="c2" class="clip layer" data-start="8.7" data-duration="3.75" style="background:linear-gradient(#ffd6ea, #ff9cc8)">
+      <div id="c2-cam" class="layer">
+        <div id="c2-mall" class="mall" style="opacity:0">CENTRO COMERCIAL</div>
+        <div class="street" style="background:linear-gradient(#f3f0ff, #d6ccff)"></div>
+        <div id="c2-pair" class="layer">
+          <img class="img" src="assets/img/cust_orange.png" style="left:110px;top:620px;width:470px;height:574px" />
+          <img class="img" src="assets/img/cust_blue.png" style="left:500px;top:620px;width:470px;height:574px" />
+          <div class="rope" style="left:350px;top:1160px;width:380px"></div>
+        </div>
+        <div id="c2-hearts" class="layer"></div>
+      </div>
+      <div id="c2-tag" class="pill" style="top:520px;opacity:0"><span style="background:#ff4f8b;color:#fff;font-size:60px">¡LAS PAREJAS LAS AMAN!</span></div>
+    </div>
+
+    <!-- D · dato real: Nike Mag, 2016 (12,52–21,9) -->
+    <div id="d" class="clip layer" data-start="12.4" data-duration="9.55" style="background:#16202e">
+      <div id="d-bgl" class="layer" style="background:radial-gradient(ellipse 620px 760px at 50% 52%, rgba(91,124,255,.42), rgba(91,124,255,0) 70%)"></div>
+      <div id="d-pill" class="pill" style="top:250px"><span style="background:#ffd23f;font-size:48px">DATO REAL</span></div>
+      <div id="d-yr" class="t" style="top:380px;font-size:120px;color:#ffffff">NIKE · 2016</div>
+      <div id="d1" class="layer">
+        <svg id="d-shoe" class="img" style="left:190px;top:600px;width:700px;height:385px" viewBox="0 0 600 330"><use href="#sneaker"/></svg>
+        <div id="d-num" class="t" style="top:1020px;font-size:150px;color:#ffd23f">0</div>
+        <div id="d-unit" class="t" style="top:1190px;font-size:58px;color:#ffffff;-webkit-text-stroke:0">PARES EN TODO EL MUNDO</div>
+      </div>
+      <div id="d2" class="layer" style="opacity:0">
+        <div id="d-ticket" class="ticket">$10</div>
+        <div class="t" style="top:640px;font-size:56px;color:#ffffff;-webkit-text-stroke:0">UN BOLETO PARA EL SORTEO</div>
+        <div id="d-money" class="t" style="top:1080px;font-size:132px;color:#3ccf7a">$0</div>
+      </div>
+      <div id="d3" class="layer" style="opacity:0">
+        <div id="d-l1" class="t" style="top:700px;font-size:90px;color:#ffffff">LO QUE ESCASEA,</div>
+        <div id="d-l2" class="t" style="top:830px;font-size:90px;color:#ffd23f">LO QUIERES MÁS</div>
+      </div>
+      <div class="t" style="top:1262px;font-size:24px;color:#8c96c8;-webkit-text-stroke:0">Fuente: Nike Mag 2016 · sorteo para la Fundación Michael J. Fox ($6,75 M)</div>
+    </div>
+
+    <!-- E · vendes todo: $999.999 (21,9–26,2) -->
+    <div id="e" class="clip layer" data-start="21.9" data-duration="4.35" style="background:radial-gradient(ellipse at 50% 40%, #3a2a6e, #0b0e1a 70%)">
+      <div id="e-tag" class="pill" style="top:250px"><span style="background:#3ccf7a;font-size:56px">¡SE AGOTAN!</span></div>
+      <div id="e-num" class="t" style="top:430px;font-size:170px;color:#ffd23f;-webkit-text-stroke:20px #16202e">$625.000</div>
+      <div id="e-boxes" class="layer"></div>
+      <img id="e-you" class="img" src="assets/img/you_happy.png" style="left:190px;top:700px;width:700px;height:856px" />
+    </div>
+
+    <!-- F · te falta uno y todos ya tienen un par (26,33–28,6) -->
+    <div id="f" class="clip layer" data-start="26.2" data-duration="2.45" style="background:radial-gradient(ellipse 700px 820px at 540px 520px, #4a2f12, #1d1530 58%, #0b0e1a)">
+      <div class="board" style="top:180px;height:280px"></div>
+      <div class="digits" style="top:232px;font-size:160px">$999.999</div>
+      <div id="f-falta" class="t" style="top:500px;font-size:110px;color:#ff3b3b">FALTA $1</div>
+      <div id="f-crowd" class="layer"></div>
+    </div>
+
+    <!-- G · nadie… menos el de enfrente (28,71–30,85) -->
+    <div id="g" class="clip layer" data-start="28.6" data-duration="2.25" style="background:#07080f">
+      <div id="g-spot" class="layer" style="opacity:0;background:radial-gradient(ellipse 380px 560px at 540px 1000px, rgba(255,226,140,.45), rgba(0,0,0,0) 70%)"></div>
+      <img id="g-riv" class="img" src="assets/img/rival_hold.png" style="left:140px;top:560px;width:800px;height:978px;opacity:.3" />
+      <div id="g-tag" class="pill" style="top:320px;opacity:0"><span style="background:#9b6bff;color:#fff;font-size:64px">EL DE ENFRENTE</span></div>
+    </div>
+
+    <!-- H1 · entra, deja una moneda y se lleva el último par (30,9–33,9) -->
+    <div id="h1" class="clip layer" data-start="30.8" data-duration="3.15" style="background:linear-gradient(#3b2a5e, #1d1530)">
+      <div id="h1-cam" class="layer">
+        <div style="position:absolute;left:120px;top:250px;width:840px;height:40px;border-radius:12px;background:#8a5a3c;border:8px solid #16202e"></div>
+        <img id="h1-box" class="img" src="assets/img/box.png" style="left:420px;top:90px;width:240px;height:222px" />
+        <div style="position:absolute;left:330px;top:330px;width:420px;text-align:center;font-size:44px;color:#ffd23f;-webkit-text-stroke:10px #16202e;paint-order:stroke fill">ÚLTIMO PAR</div>
+        <img id="h1-riv" class="img" src="assets/img/rival_give.png" style="left:300px;top:520px;width:760px;height:929px" />
+        <img id="h1-you" class="img" src="assets/img/you_wow.png" style="left:-120px;top:560px;width:640px;height:782px" />
+        <div class="counter"></div>
+        <img id="h1-coin" class="img" src="assets/img/coin.png" style="left:600px;top:1150px;width:150px;height:150px;opacity:0" />
+      </div>
+    </div>
+
+    <!-- H2 · ¡un millón de dólares! (34,01–35,25) -->
+    <div id="h2" class="clip layer" data-start="33.9" data-duration="1.4" style="background:radial-gradient(ellipse at 50% 35%, #1f9d5a, #0b0e1a 75%)">
+      <div class="board"></div>
+      <div id="h2-n1" class="digits">$999.999</div>
+      <div id="h2-n2" class="digits" style="font-size:146px;top:390px;color:#7cff6b;text-shadow:0 0 38px rgba(124,255,107,.8);opacity:0">$1.000.000</div>
+      <div id="h2-coins" class="layer"></div>
+      <img id="h2-you" class="img" src="assets/img/you_happy.png" style="left:190px;top:740px;width:700px;height:856px" />
+    </div>
+
+    <!-- I · y sale… atado a su propio zapato (35,3–37,25) -->
+    <div id="i" class="clip layer" data-start="35.25" data-duration="2.05" style="background:linear-gradient(#bfe3ff, #8ec5f5)">
+      <div class="street"></div>
+      <img id="i-riv" class="img" src="assets/img/rival_hold.png" style="left:230px;top:500px;width:620px;height:758px" />
+      <div id="i-plof" class="bub" style="left:560px;top:440px;opacity:0;font-size:84px;background:#ffd23f">¡PLOF!</div>
+    </div>
+
+    <!-- J · de cien dólares al millón: lo decidieron ustedes (37,31–40,0) -->
+    <div id="j" class="clip layer" data-start="37.25" data-duration="2.8" style="background:radial-gradient(ellipse at 50% 35%, #2b2160, #0b0e1a 70%)">
+      <div id="j-from" class="t" style="top:250px;font-size:96px;color:#ffffff">$100 → <span style="color:#7cff6b">$1.000.000</span></div>
+      <div id="j-big" class="t" style="top:430px;font-size:96px;color:#ffd23f;opacity:0">LO DECIDIERON</div>
+      <div id="j-big2" class="t" style="top:545px;font-size:96px;color:#ffd23f;opacity:0">USTEDES</div>
+      <div id="j-names" class="names">@HolaXD-n7g · @uhh_ahh · @tomategamesYT · @Blaiceryt · @Abdiel-q3u · @OsvaldoBurdiles-j6w · @iansalas7085 · @mark56yt · @Fernand057-Plo · @LuanaJave · @Julibloxfruits · @NachoGastonFranco · @RenzoParrado · @Elcaballeromorado · @Rafael-h9u1m · @Nanally-b7g · @MateoDuarte-q6s · @XimenaCaballero-r6d · @karenyaquelingonzalez1641 · @sanchezmoralesjaredisaias6505</div>
+    </div>
+
+    <!-- K · ¿y ahora? A otra temporada · B historias reales de negocios (40,1–45,9) -->
+    <div id="k" class="clip layer" data-start="40.0" data-duration="5.9" style="background:radial-gradient(ellipse at 50% 35%, #2b2160, #0b0e1a 70%)">
+      <div id="k-end" class="pill" style="top:250px"><span style="background:#ff4f8b;color:#fff;font-size:44px">TEMPORADA 1 · TERMINADA</span></div>
+      <div id="k-q" class="t" style="top:390px;font-size:120px;color:#ffd23f">¿Y AHORA?</div>
+      <div id="k-o1" class="opt" style="left:60px;opacity:0"><span class="L" style="background:#5b7cff">A</span><span class="n">Otra temporada</span></div>
+      <div id="k-o2" class="opt" style="left:570px;opacity:0"><span class="L" style="background:#ff2d2d">B</span><span class="n">Historias reales de negocios</span></div>
+      <div id="k-ask" class="pill" style="top:1110px;opacity:0"><span style="background:#ffffff;font-size:60px">COMENTA TU LETRA ↓</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const $ = s => document.querySelector(s);
+    const punch = (sel, t0, s = 1.35) => tl.fromTo(sel, { scale: s }, { scale: 1, duration: .24, ease: 'back.out(2.6)', immediateRender: false }, t0);
+    const shake = (sel, t0, a = 16) => tl.to(sel, { keyframes: { x: [0, -a, a * .8, -a * .5, a * .3, 0] }, duration: .3, ease: 'none' }, t0);
+    const pop = (sel, t0, rot = -6) => tl.fromTo(sel, { opacity: 0, scale: .4, rotation: rot - 4 }, { opacity: 1, scale: 1, rotation: rot, duration: .22, ease: 'back.out(2.4)' }, t0);
+    const es = n => Math.round(n).toLocaleString('es-CL');
+    const count = (sel, a, b, t0, d, fmt) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: 'power2.out', onUpdate: () => { $(sel).textContent = fmt(o.v); } }, t0); };
+    // Tiempos = palabras de voice/cuerpo_words.json + 1,15 (la voz del cuerpo arranca 1,15 s después del inicio de esta escena)
+
+    // A · la zapatilla rebota desde el cuadro 0; el cordón se ata solo en "se atan solas"
+    tl.fromTo('#a-cam', { scale: 1.08, transformOrigin: '50% 50%' }, { scale: 1, duration: 3.9, ease: 'power1.out' }, 0);
+    tl.fromTo('#a-shoe', { y: 0, rotation: 0, transformOrigin: '50% 70%' }, { y: -26, rotation: -3, duration: .3, ease: 'sine.inOut', yoyo: true, repeat: 12 }, 0);
+    tl.fromTo('#a-glow', { opacity: 1 }, { opacity: .4, duration: .3, ease: 'sine.inOut', yoyo: true, repeat: 12 }, 0);
+    punch('#a-title', 0, 1.3); punch('#a-tag', 0.05, 1.3);
+    tl.fromTo('#a-who', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 1.39);
+    tl.fromTo('#a-lace2', { strokeDashoffset: 640 }, { strokeDashoffset: 0, duration: .7, ease: 'power2.inOut' }, 3.09);
+    tl.to('#a-title', { scale: 1.1, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }, 3.41);
+
+    // B · día 1: dos personas; el cordón las une en "entre ellas" y se caen en "se cae"
+    tl.fromTo('#b-cam', { scale: 1.08, transformOrigin: '50% 60%' }, { scale: 1, duration: 4, ease: 'power1.out' }, 3.9);
+    tl.fromTo(['#b-p1', '#b-p2'], { y: 0 }, { y: -18, duration: .2, ease: 'sine.inOut', yoyo: true, repeat: 5 }, 3.95);
+    tl.fromTo('#b-rope', { scaleX: 0 }, { scaleX: 1, duration: .3, ease: 'power3.out' }, 5.05);
+    tl.to('#b-p1', { x: 90, duration: .3, ease: 'power3.in' }, 5.43);
+    tl.to('#b-p2', { x: -90, duration: .3, ease: 'power3.in' }, 5.43);
+    tl.to('#b-rope', { scaleX: .55, x: 90, duration: .3, ease: 'power3.in' }, 5.43);
+    shake('#b-cam', 5.73, 14);
+    tl.to('#b-p1', { rotation: -82, y: 300, transformOrigin: '50% 95%', duration: .35, ease: 'power2.in' }, 6.83);
+    tl.to('#b-p2', { rotation: 82, y: 300, transformOrigin: '50% 95%', duration: .35, ease: 'power2.in' }, 6.83);
+    tl.to('#b-rope', { y: 120, duration: .35, ease: 'power2.in' }, 6.83);
+    pop('#b-pum', 7.15, -8); shake('#b-cam', 7.18, 22);
+    tl.fromTo('#b-pum', { scale: 1 }, { scale: 1.12, duration: .15, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, 7.4);
+
+    // C1 · "¿Un desastre?" 7,98
+    tl.fromTo('#c1-you', { scale: 1.1, transformOrigin: '50% 90%' }, { scale: 1, duration: .3, ease: 'power2.out' }, 7.9);
+    shake('#c1-you', 8.3, 10);
+
+    // C2 · "Para nada" 8,75 · "las parejas" 9,73 · "centro comercial" 11,67
+    tl.fromTo('#c2-cam', { scale: 1.08, transformOrigin: '50% 50%' }, { scale: 1, duration: 3.7, ease: 'power1.out' }, 8.7);
+    tl.fromTo('#c2-pair', { x: -60 }, { x: 60, duration: 3.7, ease: 'none' }, 8.7);
+    tl.fromTo('#c2-pair', { y: 0 }, { y: -22, duration: .22, ease: 'sine.inOut', yoyo: true, repeat: 15 }, 8.7);
+    for (let i = 0; i < 8; i++) {
+      const h = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); h.setAttribute('viewBox', '0 0 200 180'); h.setAttribute('class', 'img');
+      h.innerHTML = '<use href="#heart"/>'; h.style.cssText = `left:${120 + (i * 113) % 820}px;top:${560 + (i % 3) * 60}px;width:120px;height:108px;opacity:0`;
+      $('#c2-hearts').appendChild(h);
+      tl.fromTo(h, { opacity: 0, y: 60, scale: .4 }, { opacity: 1, y: -260, scale: 1, duration: 1.3, ease: 'power1.out' }, 9.6 + i * .17);
+      tl.to(h, { opacity: 0, duration: .3 }, 10.9 + i * .17);
+    }
+    pop('#c2-tag', 9.73, -3);
+    tl.to('#c2-tag', { opacity: 0, duration: .15 }, 10.75);
+    tl.fromTo('#c2-mall', { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: .25, ease: 'back.out(2)' }, 10.85);
+    tl.to('#c2-mall', { scale: 1.06, duration: .2, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 11.67);
+
+    // D · "Dato real" 12,52 · "Nike" 13,49 · "ochenta y nueve pares" 15,05–15,95 · "boletos de diez dólares" 17,46–18,07 · "casi siete millones" 18,72–19,28 · "Lo que escasea" 19,96 · "más" 21,44
+    punch('#d-pill', 12.45); punch('#d-yr', 13.49, 1.4);
+    tl.fromTo('#d-bgl', { opacity: 1 }, { opacity: .3, duration: .35, ease: 'sine.inOut', yoyo: true, repeat: 26 }, 12.4);
+    tl.fromTo('#d-shoe', { y: 0, rotation: 0, transformOrigin: '50% 70%' }, { y: -20, rotation: -2, duration: .35, ease: 'sine.inOut', yoyo: true, repeat: 12 }, 12.4);
+    count('#d-num', 0, 89, 15.0, .9, n => es(n));
+    tl.to('#d-num', { scale: 1.15, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }, 15.95);
+    tl.to('#d1', { opacity: 0, duration: .12 }, 17.3); tl.to('#d2', { opacity: 1, duration: .12 }, 17.3);
+    tl.fromTo('#d-ticket', { y: 600, rotation: -12 }, { y: 0, rotation: -4, duration: .35, ease: 'back.out(1.6)' }, 17.3);
+    tl.fromTo('#d-ticket', { scale: 1 }, { scale: 1.06, duration: .2, yoyo: true, repeat: 7, ease: 'sine.inOut', immediateRender: false }, 17.9);
+    count('#d-money', 0, 6750000, 18.6, 1.0, n => '$' + es(n));
+    tl.to('#d2', { opacity: 0, duration: .12 }, 19.85); tl.to('#d3', { opacity: 1, duration: .12 }, 19.85);
+    tl.fromTo('#d-l1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 19.9);
+    tl.fromTo('#d-l2', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 20.9);
+    tl.to('#d-l2', { scale: 1.1, duration: .14, yoyo: true, repeat: 1, ease: 'power2.out' }, 21.44);
+
+    // E · "Vendes todo" 22,05 · "novecientos noventa y nueve mil…" 22,91–25,73
+    punch('#e-tag', 21.95, 1.5);
+    count('#e-num', 625000, 999999, 22.4, 3.2, n => '$' + es(n));
+    for (let i = 0; i < 12; i++) {
+      const b = document.createElement('img'); b.src = 'assets/img/box.png'; b.className = 'img'; b.style.cssText = `left:${40 + (i * 89) % 960}px;top:-240px;width:190px;height:176px`;
+      $('#e-boxes').appendChild(b);
+      tl.fromTo(b, { y: 0, rotation: 0 }, { y: 2300, rotation: (i % 2 ? 1 : -1) * 200, duration: 1.6, ease: 'power1.in' }, 22.1 + i * .2);
+    }
+    tl.fromTo('#e-you', { y: 0 }, { y: -40, duration: .18, ease: 'sine.out', yoyo: true, repeat: 21 }, 21.95);
+    tl.to('#e-num', { scale: 1.1, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }, 25.73);
+
+    // F · "Te falta uno" 26,33–26,69 · "nadie sin un par" 27,74–28,36: todos tienen ya un par (✓)
+    punch('#f-falta', 26.33, 1.4);
+    tl.fromTo('#f-falta', { scale: 1 }, { scale: 1.08, duration: .2, yoyo: true, repeat: 9, ease: 'sine.inOut', immediateRender: false }, 26.6);
+    for (let i = 0; i < 8; i++) {
+      const row = Math.floor(i / 4), k = i % 4, w = 250, x = 30 + k * 260, y = 820 + row * 380;
+      const im = document.createElement('img'); im.src = `assets/img/${['cust_blue', 'cust_green', 'cust_orange'][(i + row) % 3]}.png`; im.className = 'img';
+      im.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${w * 1.222}px`; $('#f-crowd').appendChild(im);
+      tl.fromTo(im, { y: 400, opacity: 0 }, { y: 0, opacity: 1, duration: .25, ease: 'back.out(1.6)' }, 26.25 + i * .05);
+      const c = document.createElement('div'); c.className = 'chk'; c.textContent = '✓'; c.style.cssText = `left:${x + 150}px;top:${y + 20}px;opacity:0`; $('#f-crowd').appendChild(c);
+      tl.fromTo(c, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: .16, ease: 'back.out(2.4)' }, 27.6 + i * .09);
+    }
+
+    // G · "Nadie…" 28,71 · "menos" 29,54 · "el de enfrente" 30,06–30,24
+    tl.fromTo('#g-riv', { opacity: .3, scale: 1 }, { opacity: .3, scale: 1.04, duration: .9, ease: 'none' }, 28.6);
+    tl.fromTo('#g-riv', { y: 0 }, { y: -24, duration: .3, ease: 'sine.inOut', yoyo: true, repeat: 6 }, 28.6);
+    tl.to('#g-spot', { opacity: 1, duration: .12 }, 29.54);
+    tl.to('#g-riv', { opacity: 1, duration: .12 }, 29.54);
+    tl.fromTo('#g-riv', { rotation: 0, transformOrigin: '50% 95%' }, { rotation: -5, duration: .16, yoyo: true, repeat: 7, ease: 'sine.inOut', immediateRender: false }, 29.66);
+    pop('#g-tag', 30.06, -3);
+
+    // H1 · "Entra" 30,9 · "deja una moneda" 31,6–31,96 · "se lleva el último par" 32,68–33,53
+    tl.fromTo('#h1-riv', { x: 700 }, { x: 0, duration: .4, ease: 'back.out(1.4)' }, 30.85);
+    tl.fromTo('#h1-you', { y: 0 }, { y: -20, duration: .2, ease: 'sine.inOut', yoyo: true, repeat: 11 }, 30.85);
+    tl.fromTo('#h1-coin', { opacity: 0, y: -380, rotation: 0 }, { opacity: 1, y: 0, rotation: 360, duration: .35, ease: 'bounce.out' }, 31.85);
+    tl.fromTo('#h1-coin', { scale: 1 }, { scale: 1.2, duration: .14, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, 32.25);
+    tl.to('#h1-box', { x: 300, y: 700, rotation: 25, duration: .5, ease: 'power2.in' }, 32.8);
+    tl.fromTo('#h1-cam', { scale: 1 }, { scale: 1.06, duration: 3, ease: 'none' }, 30.85);
+
+    // H2 · "Un millón de dólares" 34,01–34,63
+    tl.set('#h2-n1', { opacity: 0 }, 34.2); tl.set('#h2-n2', { opacity: 1 }, 34.2);
+    punch('#h2-n2', 34.2, 1.5);
+    tl.fromTo('#h2-you', { y: 0 }, { y: -50, duration: .16, ease: 'sine.out', yoyo: true, repeat: 7 }, 33.95);
+    for (let i = 0; i < 10; i++) {
+      const c = document.createElement('img'); c.src = 'assets/img/coin.png'; c.className = 'img'; c.style.cssText = `left:${50 + i * 100}px;top:-140px;width:110px;height:110px`;
+      $('#h2-coins').appendChild(c);
+      tl.fromTo(c, { y: 0, rotation: 0 }, { y: 2200, rotation: 500 * (i % 2 ? 1 : -1), duration: 1.2, ease: 'power1.in' }, 34.1 + i * .06);
+    }
+
+    // I · "Y sale…" 35,35 · "atado a su propio zapato" 35,84–36,64: camina y se cae
+    tl.fromTo('#i-riv', { x: -60 }, { x: 40, duration: 1.2, ease: 'none' }, 35.25);
+    tl.fromTo('#i-riv', { y: 0 }, { y: -24, duration: .15, ease: 'sine.inOut', yoyo: true, repeat: 7, immediateRender: false }, 35.25);
+    tl.to('#i-riv', { rotation: 86, y: 300, transformOrigin: '50% 95%', duration: .32, ease: 'power2.in' }, 36.5);
+    pop('#i-plof', 36.82, 6); shake('#i-plof', 37.0, 14);
+
+    // J · "De cien dólares al millón" 37,31–38,13 · "lo decidieron ustedes" 38,72–39,33
+    punch('#j-from', 37.31, 1.3);
+    tl.fromTo('#j-names', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' }, 37.4);
+    tl.fromTo('#j-names', { y: 0 }, { y: -40, duration: 2.3, ease: 'none', immediateRender: false }, 37.8);
+    tl.fromTo('#j-big', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2)' }, 38.72);
+    tl.fromTo('#j-big2', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2)' }, 39.33);
+
+    // K · "¿Y ahora?" 40,1 · "A, otra temporada" 40,71 · "B, historias reales" 42,21 · "Comenta tu letra" 44,11
+    punch('#k-q', 40.1, 1.4); punch('#k-end', 40.05, 1.3);
+    tl.fromTo('#k-o1', { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .22, ease: 'back.out(1.8)' }, 40.71);
+    tl.fromTo('#k-o2', { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .22, ease: 'back.out(1.8)' }, 42.21);
+    tl.to('#k-q', { scale: 1.06, duration: .3, ease: 'sine.inOut', yoyo: true, repeat: 17 }, 40.4);
+    tl.fromTo('#k-ask', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .2, ease: 'power3.out' }, 44.0);
+    tl.to('#k-ask', { scale: 1.08, duration: .25, yoyo: true, repeat: 6, ease: 'sine.inOut' }, 44.25);
+    window.__timelines['historia'] = tl;
+  </script>
+</template>
