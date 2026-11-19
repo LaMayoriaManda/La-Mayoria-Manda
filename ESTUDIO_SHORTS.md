@@ -523,6 +523,42 @@ Datos de Studio hasta las 11:19 p. m.: Cap 11, 1 vista interesada; Ep 7, 23 vist
 4. El gancho de "historia primero" del Cap 11 / Ep 7 se queda hasta medirlo a las 48 h; no se cambia de nuevo antes.
 5. Con el OK del dueño: playlist pública "Tu camino al millón · Temporada 1" (y "Majority Rules · Season 1") con todos los capítulos en orden, enlazada en la descripción y en el comentario fijado.
 
+## 17. Décima ronda (18 nov): por qué no despega y qué hacer (pedido del dueño: "ve qué podemos hacer para que despegue más, todo")
+Fuentes: vistas públicas de los 18 Shorts de los dos canales y comentarios del Cap 11 y el Ep 7 (yt-dlp, 18 nov; el Chrome del dueño no estaba conectado, así que sin Studio ni retenidos), cuadros de `cap11/out/final.mp4` y `en7/out/final.mp4`, y búsquedas web (abajo).
+
+### 17.1 El dato que lo explica todo: 18 videos, el mismo techo
+| | Vistas públicas (18 nov) |
+|---|---|
+| Caps 1–10 (español) | 910 · 1.200 · 1.000 · 910 · 1.200 · 1.200 · 1.200 · 1.400 · 1.300 · 1.100 |
+| **Cap 11** (~1 día) | **509** (el primero que cae a la mitad) |
+| Eps 1–6 (inglés) | 358 · 858 · 964 · 1.300 · 327 · 1.200 |
+| Ep 7 (~1 día) | 1.101 |
+
+Motor viejo, HyperFrames, gancho de reglas o de historia, 4 opciones o 2: **todos terminan en ~1.000–1.300**. Eso no es mala suerte ni un detalle de edición. YouTube le muestra cada Short a un grupo de prueba (el "público semilla"; Todd Sherman, YouTube, 2023: el alcance crece o se apaga según cómo responde ese grupo; los blogs lo ponen en ~1.000–3.000 personas) y **ninguno de nuestros 18 pasó la prueba**. Lo que mira YouTube en ese grupo es, sobre todo, cuántos deslizan sin mirar. Nosotros: 30–43 % deslizan (Cap 10 y Ep 6: 40 %). Las guías ponen la meta en 20–30 % (≥ 70–80 % "se quedaron"). Ningún cambio hecho hasta ahora atacó de verdad el primer segundo.
+
+### 17.2 Votos: el juego se quedó sin jugadores
+Cap 11: **1 voto** (B, @HolaXD-n7g: "La B, estos videos cada vez salen más rápidos 😂") en 509 vistas. Ep 7: **0 votos** en 1.101 vistas (solo el comentario fijado). Falta mirar los retenidos de Studio. Con 0–1 votos, "la mayoría manda" ya no funciona como gancho: el espectador nuevo ve "¡GANÓ LA C!" con 1 voto y barras de 100 %.
+
+### 17.3 Por qué la serie choca con el techo (lo que vemos en los cuadros)
+1. **El que llega nuevo no entiende dónde está.** En el segundo 4 aparece "¡GANÓ LA C!" con opciones de un video que no vio, y el título termina en "Cap. 11". Para casi todos los del grupo de prueba es su primer capítulo.
+2. **El primer cuadro parece una placa, no una escena**: ícono con un letrero ("TUS ZAPATILLAS CON LUCES / ¡PROHIBIDAS!") sobre fondo oscuro. Lo que rompe en el nicho (Zack D. Films, 16.3) abre con una escena rara y en movimiento, sin título.
+3. **Publicamos de noche** (Caps 9–11 y Eps 5–7: 8 p. m. a 11:59 p. m.), contra la hora de Metricool (4 p. m.). Las vistas llegan en las primeras ~4 h y se frenan: a medianoche el grupo de prueba es más chico y más cansado.
+4. **Errores chicos en los cuadros** (se arreglan en el Cap 12 / Ep 8): subtítulos tapados por personajes (Cap 11 "AHORA TODOS LAS", "SEISCIENTOS VEINTICINCO MIL"; Ep 7 "HUNDRED DOLLARS"), "Y UN SEÑOR" casi invisible al aparecer, ~1 s de pantalla vacía al empezar el "Dato real" en los dos, una tarjeta cortada en el borde derecho del Ep 7 (pantalla de 2,000,000 views) y el nombre viejo @TorimomEikermann.
+
+### 17.4 Qué hacer (de mayor a menor efecto)
+1. **Decisión del dueño: adelantar el final de la Temporada 1.** Cuatro capítulos más del mismo tipo de serie van a dar ~1.000 vistas cada uno (el Cap 11 ya da la mitad). Propuesta: el **Cap 12 y el Ep 8 son el final** ("¿llegas al millón?", un video que se entiende solo, con el voto como último giro) y la serie nueva de videos que se entienden solos ("Negocios que no deberían funcionar…", 3D de juguete) arranca en los dos canales ya. Si el dueño prefiere terminar los 15, se aplica el punto 2 a todos.
+2. **Cada capítulo se tiene que entender solo**: sin "¡GANÓ LA C!" al principio (el voto se dice dentro de la historia: "Elegiste las zapatillas con luces…"), sin "Cap. N" en el título (va en la descripción), y una premisa que se entienda sin haber visto nada.
+3. **Primer cuadro = escena en movimiento con una cara**, sin placa de título arriba; el texto, si va, es una sola palabra grande dentro de la escena. Probar 2 versiones del primer segundo y elegir con la rúbrica 9.9.
+4. **Publicar a las 4:00 p. m. de Caracas, programado en Studio** (lo hace Claude desde la PC). Cambio gratis que nunca se probó con el formato nuevo.
+5. **Arreglar los errores de 17.3.4** y sumar a la revisión final un control de subtítulos tapados (mirar cada cuadro donde un personaje pasa por y 1100–1250).
+6. Lo que ya estaba en 16.6 sigue: pedido de votar en la voz, responder a cada votante, fórmula de Zack en el guion.
+Se mide igual que siempre: "se quedaron" (meta ≥ 70 %) y vistas a las 48 h contra la tabla de 17.1.
+
+### Fuentes de la sección 17
+- Público semilla y techo de ~1.000–2.000: https://outlierkit.com/resources/youtube-shorts-algorithm/ · https://joyspace.ai/why-shorts-flatline-2000-views-seed-audience · https://onlinemarketing.de/social-media-marketing/erklaerung-shorts-1000-views-stagnation · https://vidiq.com/blog/post/youtube-shorts-algorithm/
+- "Se quedaron" vs. deslizaron, metas de 70–80 %: https://support.google.com/youtube/answer/12220281 · https://subscribr.ai/p/youtube-shorts-analytics-metrics-viral · https://1of10.com/blog/youtube-shorts-analytics/ · https://www.bytecap.io/research/youtube-shorts-retention-benchmarks
+- Series de Shorts (solo Programa de Socios por ahora): https://blog.youtube/news-and-events/made-on-youtube-creators-shorts-series-tv-features/
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
