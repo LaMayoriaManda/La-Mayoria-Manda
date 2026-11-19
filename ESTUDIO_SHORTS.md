@@ -554,6 +554,14 @@ Cap 11: **1 voto** (B, @HolaXD-n7g: "La B, estos videos cada vez salen más ráp
 6. Lo que ya estaba en 16.6 sigue: pedido de votar en la voz, responder a cada votante, fórmula de Zack en el guion.
 Se mide igual que siempre: "se quedaron" (meta ≥ 70 %) y vistas a las 48 h contra la tabla de 17.1.
 
+### 17.5 Shorts que rompen en temas cercanos (motor/outliers.py, 18 nov; `datos/outliers_18nov.json`)
+Búsquedas: "qué harías con 100 dólares", "historia de emprendedor animada", "you have 100 dollars what do you do", "choose your path animation money", "turning 1 dollar into" (40 canales). Lo relevante, medido contra la mediana de su propio canal:
+- **Aprendiz de Riqueza** (canal chico, mediana 1.600): "Mitos sobre el DINERO" 76.000 (47×), "Las 7 reglas de oro" 61.000 (38×), "Cosas que nunca debes decir" 21.000 (13×). Dinero en español, **sin serie**: cada video se entiende solo y promete algo al que mira.
+- **Tuttle Twins en Español** (animado, economía): 302.000 (37×) con una opinión polémica en una frase.
+- **Pase de lista** (historias raras): "The Secret Telegram That Could Have Changed Mexico's Destiny" 47.000 (18×) y "The King Who Hired Spies to Smell Your Coffee" 35.000 (13×): la fórmula "The X Who…" de 16.4.
+- **Jadu**, "Sentinels **EP01**": 199.000 (28×). En una serie, el que rompe es el **episodio 1**, el que se entiende solo.
+Ningún capítulo intermedio de una serie aparece arriba. Refuerza 17.4.1 y 17.4.2: los videos que despegan son los que se entienden sin contexto, y la serie nueva ("Negocios que no deberían funcionar") encaja con lo que rompe (historia rara de dinero, "El X que…").
+
 ### Fuentes de la sección 17
 - Público semilla y techo de ~1.000–2.000: https://outlierkit.com/resources/youtube-shorts-algorithm/ · https://joyspace.ai/why-shorts-flatline-2000-views-seed-audience · https://onlinemarketing.de/social-media-marketing/erklaerung-shorts-1000-views-stagnation · https://vidiq.com/blog/post/youtube-shorts-algorithm/
 - "Se quedaron" vs. deslizaron, metas de 70–80 %: https://support.google.com/youtube/answer/12220281 · https://subscribr.ai/p/youtube-shorts-analytics-metrics-viral · https://1of10.com/blog/youtube-shorts-analytics/ · https://www.bytecap.io/research/youtube-shorts-retention-benchmarks
