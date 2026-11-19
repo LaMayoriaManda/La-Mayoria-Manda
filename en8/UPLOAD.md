@@ -2,7 +2,7 @@
 
 Made Nov 18 at night on the owner's PC. **Last episode**: the owner ended the season here (ESTUDIO_SHORTS.md, section 17).
 File: `en8/out/final.mp4` (1080×1920, 46.8 s, −14.0 LUFS, peak −1.8 dB, no frozen stretch ≥ 0.4 s) · light: `en8/out/subir.mp4` (8.2 MB, SSIM 0.998) · thumbnail: `en8/out/miniatura.jpg`.
-When: scheduled for **Nov 19, 4:00 pm Caracas**. Related video: Ep. 7 (https://youtube.com/shorts/d9oytqAnCg4).
+**Published: https://youtube.com/shorts/U4bH1No1Y04** (Nov 19, ~0:15 am Caracas: it was scheduled for 4:00 pm, the owner asked to publish right away; pinned comment posted as Majority Rules, then switched back to LaMayoriaManda). Related video: Ep. 7.
 
 ## Script (voice/gancho.txt + voice/cuerpo.txt; body 42.6 s → 41.1 s with motor/apretar.py → 39.1 s at tempo 1.05)
 Hook: "Nobody voted, so your little brother made the call, and he turned it into a million dollars." Frame 0: an empty ballot box ("VOTES 0") and you sweating; Bro pops up behind it.

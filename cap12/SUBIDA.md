@@ -2,7 +2,7 @@
 
 Hecho el 18 nov en la noche, en la PC del dueño. **Último capítulo**: el dueño decidió terminar la temporada aquí ("es alargar algo que no funciona"; ESTUDIO_SHORTS.md, sección 17).
 Archivo: `cap12/out/final.mp4` (1080×1920, 52,3 s, −14,0 LUFS, pico −1,8 dB, ningún cuadro quieto ≥ 0,4 s) · liviano: `cap12/out/subir.mp4` (9,1 MB, SSIM 0,997) · miniatura: `cap12/out/miniatura.jpg`.
-Cuándo: programado para el **19 nov, 4:00 p. m. de Caracas**. Video relacionado: Cap. 11 (https://youtube.com/shorts/ulZjCb3Gm1Q).
+**Publicado: https://youtube.com/shorts/pS_h32S5-kY** (19 nov, ~0:15 a. m. Caracas: estaba programado para las 4:00 p. m., pero el dueño pidió "súbelos ya"; comentario fijado puesto como LaMayoriaManda). Video relacionado: **Cap. 1** (para que quien llegue por el final empiece desde el principio). Por decisión del dueño (19 nov) **no se responde a los votantes**.
 
 ## Qué cambia (lo que se ve) y con qué se mide
 - **Se entiende solo**: sin pantalla de "¡GANÓ LA B!" al principio (el voto se dice dentro de la historia: "La mayoría eligió…") y sin "Cap. 12" en el título.
