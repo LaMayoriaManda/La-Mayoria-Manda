@@ -31,7 +31,7 @@ doc = f'''<template>
     #root {{ position: absolute; inset: 0; pointer-events: none; font-family: "Archivo Black", sans-serif; }}
     #root .grp {{ position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; font-size: 76px; line-height: 1;
       color: #ffffff; -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; opacity: 0; }}
-    #root .grp span {{ display: inline-block; margin: 0 18px; }}
+    #root .grp span {{ display: inline-block; margin: 0 6px; padding: 10px 14px 4px; border-radius: 18px; background: rgba(11,14,26,.62); }}  /* fondo oscuro: se lee sobre cualquier escena (18 nov) */
   </style>
   <!-- generado por motor/hf_captions.py desde {words_file} (no editar a mano: se rehace) -->
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">

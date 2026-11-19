@@ -1,0 +1,266 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #9fd3ff; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .big { position: absolute; left: 60px; width: 960px; text-align: center; white-space: nowrap; line-height: .95;
+      font-family: "League Gothic", sans-serif; color: #ffffff; -webkit-text-stroke: 14px #2b1a10; paint-order: stroke fill; }
+    #root .pill { position: absolute; left: 90px; width: 900px; text-align: center; }
+    #root .pill span { display: inline-block; padding: 14px 28px 10px; border-radius: 40px; border: 6px solid #2b1a10; line-height: 1; }
+    #root .stamp { position: absolute; left: 90px; width: 900px; text-align: center; }
+    #root .stamp span { display: inline-block; padding: 16px 40px 8px; border: 12px solid #e0282e; border-radius: 22px; color: #e0282e; background: rgba(255,255,255,.88);
+      font-family: "League Gothic", sans-serif; font-size: 150px; line-height: 1; }
+    #root .quote { position: absolute; left: 90px; top: 250px; width: 900px; padding: 34px 40px 30px; border-radius: 34px; background: #fff7e6; border: 10px solid #2b1a10; text-align: center; }
+    #root .quote b { display: block; font-family: "League Gothic", sans-serif; font-size: 130px; line-height: 1; color: #2b1a10; }
+    #root .quote i { display: block; font-style: normal; font-size: 34px; color: #7a5a3a; margin-top: 12px; }
+    #root .src { position: absolute; left: 90px; width: 900px; top: 600px; text-align: center; font-size: 28px; color: #2b1a10; opacity: .75; }
+    #root .speed { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 140px, rgba(255,255,255,.55) 140px 146px, rgba(255,255,255,0) 146px 260px); }
+  </style>
+  <div id="root" data-composition-id="mundo" data-width="1080" data-height="1920">
+    <div id="m-scene" class="clip layer" data-start="0" data-duration="33.05" data-layout-allow-overlap>
+      <canvas id="m-gl" width="1080" height="1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></canvas>
+      <div id="m-speed" class="speed"></div>
+      <div style="position:absolute;left:0;top:0;width:1080px;height:760px;background:linear-gradient(rgba(43,26,16,.45), rgba(43,26,16,0))"></div>
+      <!-- S0 gancho -->
+      <div id="t-a1" class="big" style="top:250px;font-size:170px;color:#ffd23f" data-var-text="t-a1">AUSTRALIA</div>
+      <div id="t-a2" class="big" style="top:410px;font-size:150px" data-var-text="t-a2">VS EMUS</div>
+      <div id="t-yr" class="pill" style="top:570px"><span style="background:#ffffff;color:#2b1a10;font-size:40px" data-var-text="t-yr">1932 · TRUE STORY</span></div>
+      <div id="t-lost" class="stamp" style="top:560px;opacity:0"><span data-var-text="t-lost">LOST!</span></div>
+      <!-- S1 -->
+      <div id="t-n1" class="big" style="top:280px;font-size:190px;color:#ffd23f;opacity:0">0</div>
+      <div id="t-n1b" class="big" style="top:460px;font-size:110px;opacity:0" data-var-text="t-n1b">EMUS</div>
+      <!-- S2 -->
+      <div id="t-g1" class="big" style="top:280px;font-size:120px;opacity:0" data-var-text="t-g1">2 MACHINE GUNS</div>
+      <div id="t-g2" class="big" style="top:420px;font-size:150px;color:#ffd23f;opacity:0" data-var-text="t-g2">10,000 BULLETS</div>
+      <!-- S3 -->
+      <div id="t-v" class="big" style="top:280px;font-size:200px;color:#ffd23f;opacity:0" data-var-text="t-v">30 MPH</div>
+      <!-- S5 -->
+      <div id="t-q" class="quote" style="opacity:0"><b data-var-text="t-q">“LIKE TANKS”</b><i data-var-text="t-qi">— Major G.P.W. Meredith, 1932</i></div>
+      <div id="t-ping" class="pill" style="top:760px;left:420px;width:600px;opacity:0"><span style="background:#ffd23f;color:#2b1a10;font-size:64px">PING!</span></div>
+      <!-- S6 -->
+      <div id="t-ret" class="stamp" style="top:300px;opacity:0"><span data-var-text="t-ret">RETREAT</span></div>
+      <div id="t-week" class="pill" style="top:520px;opacity:0"><span style="background:#ffffff;color:#2b1a10;font-size:44px" data-var-text="t-week">LESS THAN A WEEK LATER</span></div>
+      <!-- S7 -->
+      <div id="t-r1" class="big" style="top:250px;font-size:150px;color:#ffd23f;opacity:0" data-var-text="t-r1">REMATCH?</div>
+      <div id="t-r2" class="big" style="top:400px;font-size:104px;opacity:0" data-var-text="t-r2">20,000 EMUS VS 1 TANK</div>
+      <div id="t-c" class="pill" style="top:560px;opacity:0"><span style="background:#ffffff;color:#2b1a10;font-size:56px" data-var-text="t-c">COMMENT: REMATCH ↓</span></div>
+      <div id="t-src" class="src" style="opacity:0" data-var-text="t-src">True story: the "Great Emu War", Western Australia, Nov 1932</div>
+    </div>
+  </div>
+  <script>
+    // ===== tiempos de la voz (segundos del video). Lo único que cambia entre el español y el inglés. =====
+    const T = { gWar: 2.64, gLost: 4.48, s1: 5.3, s2: 8.15, bullets: 11.22, s3: 12.55, speed: 13.95, groups: 15.44, s4: 17.2, truck: 18.51, miss: 19.8,
+      s5: 20.4, tanks: 22.42, s6: 23.15, retreat: 25.05, s7: 25.8, rematch: 27.94, tank: 30.1, comment: 31.18, end: 33.05 };
+    const N1 = { to: 20000, fmt: n => Math.round(n).toLocaleString('en-US') };
+
+    // ===== maqueta 3D (Three.js), dibujada solo en función del tiempo =====
+    const cv = document.querySelector('#m-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    const scene = new THREE.Scene(); scene.background = new THREE.Color('#9fd3ff'); scene.fog = new THREE.Fog('#cfe6f2', 18, 60);
+    const cam = new THREE.PerspectiveCamera(34, 1080 / 1920, .1, 120);
+    let seed = 1932; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, metalness: 0, ...o });
+    const mesh = (g, m, shadow = true) => { const x = new THREE.Mesh(g, m); x.castShadow = shadow; x.receiveShadow = shadow; return x; };
+    scene.add(new THREE.HemisphereLight('#fff6e0', '#8a6a3a', .55));
+    const sun = new THREE.DirectionalLight('#ffe2b0', 1.05); sun.position.set(-6, 10, 6); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 }); sun.shadow.radius = 4;
+    scene.add(sun); scene.add(sun.target);
+    const rim = new THREE.DirectionalLight('#bfe0ff', .45); rim.position.set(6, 4, -6); scene.add(rim);
+
+    // suelo de tierra y trigo (instanciado; el campo "sigue" a la cámara para parecer infinito)
+    const ground = mesh(new THREE.PlaneGeometry(400, 400), mat('#c99a4e', { roughness: 1 }), false); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+    const WN = 2600, wheat = new THREE.InstancedMesh(new THREE.CylinderGeometry(.018, .03, 1, 4), mat('#e8c25a', { roughness: .7 }), WN);
+    const wheatHead = new THREE.InstancedMesh(new THREE.SphereGeometry(.06, 6, 4), mat('#f2d27a', { roughness: .6 }), WN);
+    const W = []; for (let i = 0; i < WN; i++) W.push({ x: rnd() * 40, z: rnd() * 40, h: .55 + rnd() * .35, ph: rnd() * 6 });
+    scene.add(wheat, wheatHead);
+    const D = new THREE.Object3D();
+    function drawWheat(t, cx, cz) {
+      for (let i = 0; i < WN; i++) { const w = W[i];
+        const x = cx - 20 + ((w.x - cx) % 40 + 40) % 40, z = cz - 20 + ((w.z - cz) % 40 + 40) % 40, sway = .12 * Math.sin(t * 2.2 + w.ph + x * .3);
+        D.position.set(x, w.h / 2, z); D.rotation.set(0, 0, sway); D.scale.set(1, w.h, 1); D.updateMatrix(); wheat.setMatrixAt(i, D.matrix);
+        D.position.set(x - Math.sin(sway) * w.h / 2 * 2, w.h, z); D.rotation.set(0, 0, 0); D.scale.set(1, 1.6, 1); D.updateMatrix(); wheatHead.setMatrixAt(i, D.matrix); }
+      wheat.instanceMatrix.needsUpdate = wheatHead.instanceMatrix.needsUpdate = true;
+    }
+
+    // ---- el emú (de juguete): cuerpo de plumas facetado, cuello azul, ojos grandes ----
+    const featherGeo = (() => { const g = new THREE.IcosahedronGeometry(.5, 2), p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(p, i); v.multiplyScalar(1 + .07 * Math.sin(v.x * 13) + .06 * Math.sin(v.z * 11 + v.y * 7)); p.setXYZ(i, v.x, v.y, v.z); }
+      g.computeVertexNormals(); return g; })();
+    const M = { body: mat('#5d4c40', { flatShading: true, roughness: .95 }), neck: mat('#7d98cf'), leg: mat('#4a3f37'), beak: mat('#2e2824'),
+      white: mat('#ffffff', { roughness: .25 }), black: mat('#111111', { roughness: .2 }) };
+    function neckPose(a) { const px = .38, py = 1.25, dx = Math.sin(a), dy = Math.cos(a); return { nx: px + dx * .36, ny: py + dy * .36, hx: px + dx * .78, hy: py + dy * .78, rz: -a }; }
+    function makeEmu() {
+      const g = new THREE.Group(), body = mesh(featherGeo, M.body); body.scale.set(1.15, .82, .82); body.position.y = 1.05; g.add(body);
+      const tail = mesh(new THREE.ConeGeometry(.22, .4, 6), M.body); tail.position.set(-.62, 1.15, 0); tail.rotation.z = 1.2; g.add(tail);
+      const legs = []; for (const z of [-.15, .15]) { const l = mesh(new THREE.CylinderGeometry(.045, .04, .9, 6), M.leg); l.position.set(0, .45, z); g.add(l); legs.push(l); }
+      const neck = mesh(new THREE.CylinderGeometry(.06, .095, .74, 8), M.neck); g.add(neck);
+      const head = new THREE.Group(); g.add(head);
+      head.add(mesh(new THREE.SphereGeometry(.17, 16, 12), M.neck));
+      const beak = mesh(new THREE.ConeGeometry(.055, .2, 8), M.beak); beak.rotation.z = -Math.PI / 2; beak.position.set(.2, -.02, 0); head.add(beak);
+      const eyes = new THREE.Group(); head.add(eyes);
+      for (const z of [-.1, .1]) { const w = mesh(new THREE.SphereGeometry(.085, 16, 12), M.white, false); w.position.set(.08, .05, z); eyes.add(w);
+        const p = mesh(new THREE.SphereGeometry(.045, 12, 8), M.black, false); p.position.set(.14, .05, z * 1.05); eyes.add(p); }
+      g.userData = { neck, head, legs, eyes, pose(a, t, run) { const n = neckPose(a); neck.position.set(n.nx, n.ny, 0); neck.rotation.z = n.rz; head.position.set(n.hx, n.hy, 0);
+        legs[0].rotation.z = run ? .7 * Math.sin(t * 16) : 0; legs[1].rotation.z = run ? -.7 * Math.sin(t * 16) : 0; } };
+      g.userData.pose(.25, 0, false); return g;
+    }
+    const hero = makeEmu(); hero.scale.setScalar(1.25); scene.add(hero);
+    const sideEmus = [makeEmu(), makeEmu(), makeEmu()]; sideEmus.forEach(e => scene.add(e));
+    // bandada instanciada: cuerpo, cuello, cabeza, ojos y pupilas
+    const FN = 260, flockParts = {
+      body: new THREE.InstancedMesh(featherGeo, M.body, FN), neck: new THREE.InstancedMesh(new THREE.CylinderGeometry(.06, .095, .74, 6), M.neck, FN),
+      head: new THREE.InstancedMesh(new THREE.SphereGeometry(.17, 10, 8), M.neck, FN), eye: new THREE.InstancedMesh(new THREE.SphereGeometry(.085, 8, 6), M.white, FN * 2),
+      pup: new THREE.InstancedMesh(new THREE.SphereGeometry(.045, 6, 4), M.black, FN * 2) };
+    Object.values(flockParts).forEach(m => { m.castShadow = false; scene.add(m); });
+    const F = []; for (let i = 0; i < FN; i++) {
+      const ga = Math.floor(rnd() * 6), ang = ga / 6 * Math.PI * 2 + .4;
+      F.push({ fx: (rnd() - .5) * 26, fz: -2 - rnd() * 22, cx: (rnd() - .5) * 6, cz: (rnd() - .5) * 4, gx: Math.cos(ang) * 9 + (rnd() - .5) * 2, gz: Math.sin(ang) * 6 + (rnd() - .5) * 2,
+        ph: rnd() * 6, yaw: rnd() * 6.28, s: .85 + rnd() * .3 }); }
+    const P = new THREE.Matrix4(), L = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3();
+    const part = (inst, idx, x, y, z, rz, sx, sy, sz) => { E.set(0, 0, rz); Q.setFromEuler(E); L.compose(V.set(x, y, z), Q, S.set(sx, sy, sz)); L.premultiply(P); inst.setMatrixAt(idx, L); };
+    function drawFlock(n, place) {   // place(i, f) -> {x, z, yaw, a (cuello), y}
+      for (let i = 0; i < FN; i++) { const f = F[i];
+        if (i >= n) { P.makeScale(0, 0, 0); for (const k of ['body', 'neck', 'head']) flockParts[k].setMatrixAt(i, P); for (const k of ['eye', 'pup']) { flockParts[k].setMatrixAt(2 * i, P); flockParts[k].setMatrixAt(2 * i + 1, P); } continue; }
+        const o = place(i, f); E.set(0, o.yaw, o.tilt || 0); Q.setFromEuler(E); P.compose(V.set(o.x, o.y || 0, o.z), Q, S.set(f.s, f.s, f.s));
+        const nk = neckPose(o.a);
+        part(flockParts.body, i, 0, 1.05, 0, 0, 1.15, .82, .82); part(flockParts.neck, i, nk.nx, nk.ny, 0, nk.rz, 1, 1, 1); part(flockParts.head, i, nk.hx, nk.hy, 0, 0, 1, 1, 1);
+        for (const j of [0, 1]) { const z = j ? .1 : -.1; part(flockParts.eye, 2 * i + j, nk.hx + .08, nk.hy + .05, z, 0, 1, 1, 1); part(flockParts.pup, 2 * i + j, nk.hx + .14, nk.hy + .05, z * 1.05, 0, 1, 1, 1); } }
+      Object.values(flockParts).forEach(m => m.instanceMatrix.needsUpdate = true);
+    }
+
+    // ---- soldaditos de juguete (sombrero australiano), ametralladoras, camión, tanque ----
+    const K = { khaki: mat('#8a7d4a'), hat: mat('#6d5a35'), skin: mat('#f0c08a'), dark: mat('#2b2b2b', { roughness: .5, metalness: .3 }), green: mat('#5f6e3c'),
+      wheel: mat('#1d1d1d'), wood: mat('#9a6a3c'), olive: mat('#5d6a35'), flag: mat('#ffffff', { side: THREE.DoubleSide }), stache: mat('#3a2616') };
+    function makeSoldier(officer) {
+      const g = new THREE.Group();
+      for (const z of [-.09, .09]) { const l = mesh(new THREE.CylinderGeometry(.075, .07, .42, 8), K.khaki); l.position.set(0, .21, z); g.add(l); }
+      const body = mesh(new THREE.CylinderGeometry(.17, .21, .5, 10), K.khaki); body.position.y = .66; g.add(body);
+      const head = mesh(new THREE.SphereGeometry(.18, 16, 12), K.skin); head.position.y = 1.05; g.add(head);
+      for (const z of [-.065, .065]) { const e = mesh(new THREE.SphereGeometry(.03, 8, 6), M.black, false); e.position.set(.16, 1.08, z); g.add(e); }
+      const hat = new THREE.Group(); hat.position.y = 1.18; g.add(hat);
+      if (officer) { hat.add(mesh(new THREE.CylinderGeometry(.19, .17, .12, 14), K.olive)); const v = mesh(new THREE.BoxGeometry(.14, .02, .2), K.dark); v.position.set(.17, -.04, 0); hat.add(v);
+        const s = mesh(new THREE.BoxGeometry(.04, .04, .18), K.stache); s.position.set(.175, 1.0, 0); g.add(s); }
+      else { hat.add(mesh(new THREE.CylinderGeometry(.3, .3, .025, 18), K.hat)); const c = mesh(new THREE.CylinderGeometry(.14, .17, .15, 14), K.hat); c.position.y = .08; hat.add(c); }
+      for (const z of [-.24, .24]) { const a = mesh(new THREE.CylinderGeometry(.055, .05, .42, 8), K.khaki); a.position.set(.12, .72, z); a.rotation.z = -1.0; g.add(a); }
+      g.userData = { hat }; return g;
+    }
+    function makeGun() {
+      const g = new THREE.Group(), barrel = mesh(new THREE.CylinderGeometry(.05, .06, .9, 10), K.dark); barrel.rotation.z = Math.PI / 2; barrel.position.set(.25, .62, 0); g.add(barrel);
+      const drum = mesh(new THREE.CylinderGeometry(.15, .15, .06, 18), K.dark); drum.position.set(.05, .72, 0); g.add(drum);
+      for (const [x, z] of [[-.2, 0], [.15, -.18], [.15, .18]]) { const l = mesh(new THREE.CylinderGeometry(.02, .02, .7, 6), K.dark); l.position.set(x * .5, .3, z * .5); l.rotation.set(z, 0, -x); g.add(l); }
+      const flash = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffe066' })); flash.position.set(.78, .62, 0); g.add(flash);
+      g.userData = { flash }; return g;
+    }
+    const squad = new THREE.Group(); scene.add(squad);
+    const soldiers = [makeSoldier(), makeSoldier(), makeSoldier()]; soldiers.forEach((s, i) => { s.position.set(-.3 - i * .1, 0, -1 + i); squad.add(s); });
+    const guns = [makeGun(), makeGun()]; guns[0].position.set(.45, 0, -.5); guns[1].position.set(.45, 0, .55); guns.forEach(g => squad.add(g));
+    const crates = []; for (let i = 0; i < 6; i++) { const c = mesh(new THREE.BoxGeometry(.42, .3, .32), K.wood); c.position.set(-1.1 + (i % 3) * .45, .15 + Math.floor(i / 3) * .3, 1.4); squad.add(c); crates.push(c); }
+    const commander = makeSoldier(true); commander.scale.setScalar(1.35); scene.add(commander);
+    const truck = new THREE.Group(); scene.add(truck);
+    { const cab = mesh(new THREE.BoxGeometry(.9, .8, 1.1), K.green); cab.position.set(1.0, .75, 0); truck.add(cab);
+      const win = mesh(new THREE.BoxGeometry(.05, .35, .9), mat('#bfe6ff', { roughness: .1 })); win.position.set(1.46, .9, 0); truck.add(win);
+      const bed = mesh(new THREE.BoxGeometry(1.7, .35, 1.2), K.green); bed.position.set(-.3, .55, 0); truck.add(bed);
+      for (const [x, z] of [[1.0, -.6], [1.0, .6], [-.7, -.6], [-.7, .6]]) { const w = mesh(new THREE.CylinderGeometry(.3, .3, .2, 16), K.wheel); w.rotation.x = Math.PI / 2; w.position.set(x, .3, z); truck.add(w); } }
+    const tGun = makeGun(); tGun.position.set(-.2, .55, 0); truck.add(tGun);
+    const tSold = makeSoldier(); tSold.position.set(-.75, .72, 0); tSold.scale.setScalar(.85); truck.add(tSold);
+    const flag = new THREE.Group(); flag.position.set(-1.0, .7, .45); truck.add(flag);
+    { const pole = mesh(new THREE.CylinderGeometry(.02, .02, 1.6, 6), K.wood); pole.position.y = .8; flag.add(pole);
+      const cloth = mesh(new THREE.PlaneGeometry(.7, .45), K.flag); cloth.position.set(.36, 1.35, 0); flag.add(cloth); flag.userData = { cloth }; }
+    const tank = new THREE.Group(); scene.add(tank);
+    { const hull = mesh(new THREE.BoxGeometry(2.4, .6, 1.4), K.olive); hull.position.y = .55; tank.add(hull);
+      for (const z of [-.72, .72]) { const tr = mesh(new THREE.BoxGeometry(2.6, .45, .3), K.wheel); tr.position.set(0, .3, z); tank.add(tr); }
+      const tur = mesh(new THREE.CylinderGeometry(.5, .55, .4, 18), K.olive); tur.position.set(-.1, 1.05, 0); tank.add(tur);
+      const bar = mesh(new THREE.CylinderGeometry(.07, .08, 1.5, 10), K.dark); bar.rotation.z = Math.PI / 2; bar.position.set(.8, 1.08, 0); tank.add(bar); }
+    const bullets = []; for (let i = 0; i < 7; i++) { const b = mesh(new THREE.CylinderGeometry(.035, .035, .14, 8), mat('#e0b23a', { metalness: .6, roughness: .3 }), false); b.rotation.z = Math.PI / 2; scene.add(b); bullets.push(b); }
+
+    // ===== tomas =====
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k;
+    const look = new THREE.Vector3();
+    function camAt(t, a, b, p0, p1, l0, l1, shake = 0) { const k = ease(seg(t, a, b));
+      cam.position.set(lerp(p0[0], p1[0], k) + shake * Math.sin(t * 70), lerp(p0[1], p1[1], k) + .03 * Math.sin(t * 1.3), lerp(p0[2], p1[2], k)); look.set(lerp(l0[0], l1[0], k), lerp(l0[1], l1[1], k), lerp(l0[2], l1[2], k)); cam.lookAt(look); }
+    function hideAll() { hero.visible = squad.visible = commander.visible = truck.visible = tank.visible = false; sideEmus.forEach(e => e.visible = false); bullets.forEach(b => b.visible = false); drawFlock(0); }
+    const blink = t => [.9, 2.2, 4.1, 7.3, 10.5, 15.2, 19.8, 23.6, 28.4, 32.0].some(b => t > b && t < b + .12);
+    function renderAt(t) {
+      hideAll(); let wx = 0, wz = 0;
+      hero.userData.eyes.scale.y = blink(t) ? .1 : 1;
+      const FACE_CAM = -Math.PI / 2, FACE_AWAY = Math.PI / 2;   // el emú mira a +x: girado -90° mira a la cámara (+z)
+      if (t < T.s1) {                                   // S0: un soldadito y su ametralladora frente a un emú gigante
+        hero.visible = squad.visible = true; crates.forEach(c => c.visible = false); guns[1].visible = false; soldiers[1].visible = soldiers[2].visible = false;
+        squad.position.set(-.15, 0, 2.3); squad.rotation.y = FACE_AWAY; soldiers[0].position.set(-.3, 0, 0); guns[0].position.set(.3, 0, 0);
+        const dodge = seg(t, T.gWar, T.gWar + .25) - seg(t, T.gWar + 1.2, T.gWar + 1.6);
+        hero.position.set(.35 + dodge * .35, Math.abs(Math.sin(Math.PI * seg(t, T.gWar, T.gWar + .5))) * .35 + (t > T.gLost ? Math.abs(Math.sin((t - T.gLost) * 8)) * .25 : 0), -1.4);
+        hero.rotation.y = FACE_CAM + .3 * Math.sin(t * .8); hero.userData.pose(.15 + .12 * Math.sin(t * 2.3), t, false);
+        const firing = t > T.gWar && t < T.gWar + 1.3; guns[0].userData.flash.visible = firing && Math.sin(t * 60) > 0; guns[0].rotation.z = firing ? .03 * Math.sin(t * 90) : 0;
+        const fall = ease(seg(t, T.gLost, T.gLost + .35)); soldiers[0].rotation.z = fall * 1.35;
+        soldiers[0].userData.hat.position.set(fall * -.5, 1.18 + Math.sin(Math.PI * seg(t, T.gLost, T.gLost + .8)) * .9, 0); soldiers[0].userData.hat.rotation.z = fall * 3;
+        camAt(t, 0, T.s1, [.5, 1.6, 6.8], [.4, 1.7, 7.8], [.1, 2.55, -1.4], [.05, 2.45, -1.2], firing ? .02 : 0); wz = -2;
+      } else if (t < T.s2) {                            // S1: veinte mil emúes comiéndose el trigo (vista aérea)
+        drawFlock(FN, (i, f) => ({ x: f.fx, z: f.fz, yaw: f.yaw + .2 * Math.sin(t + f.ph), a: 1.0 + .6 * Math.max(0, Math.sin(t * 5 + f.ph)) }));
+        camAt(t, T.s1, T.s2, [0, 13, 9], [0, 9, 5], [0, 0, -9], [0, 0, -10]); wz = -10;
+      } else if (t < T.s3) {                            // S2: soldados, dos ametralladoras y cajas de balas
+        squad.visible = true; squad.position.set(0, 0, 0); squad.rotation.y = 0; crates.forEach(c => c.visible = true); guns[1].visible = true;
+        soldiers.forEach((s, i) => { s.visible = true; s.position.set(-.35, 0, -1 + i); s.rotation.z = 0; s.userData.hat.position.set(0, 1.18, 0); s.userData.hat.rotation.z = 0; s.rotation.y = .15 * Math.sin(t * 2 + i); });
+        guns.forEach(g => g.userData.flash.visible = false);
+        crates.forEach((c, i) => { const k = seg(t, T.bullets + i * .07, T.bullets + i * .07 + .2); c.scale.setScalar(t < T.bullets ? .001 : .4 + .6 * k + .15 * Math.sin(Math.PI * k)); });
+        camAt(t, T.s2, T.s3, [3.2, 1.7, 3.6], [1.4, 2.2, 4.4], [0, .7, 0], [-.3, .7, .3]);
+      } else if (t < T.s4) {                            // S3: corren hacia la cámara a 50 km/h… y se separan en grupitos
+        const u = t - T.s3, cz = u * 6, k = ease(seg(t, T.groups - .2, T.groups + .9)), up = ease(seg(t, T.groups - .2, T.groups + 1.2));
+        drawFlock(140, (i, f) => ({ x: lerp(f.cz * .9, f.gx, k), z: cz + lerp(f.cx * .9, f.gz, k) - 2, yaw: FACE_CAM, a: .55, y: .18 * Math.abs(Math.sin(t * 14 + f.ph)), tilt: -.15 }));
+        hero.visible = true; hero.position.set(.55, .18 * Math.abs(Math.sin(t * 14)), cz + .8); hero.rotation.y = FACE_CAM; hero.userData.pose(.55, t, true);
+        cam.position.set(lerp(.4, 0, up), lerp(1.7, 10, up), cz + lerp(6.8, 11, up)); cam.lookAt(0, lerp(1.2, 0, up), cz + lerp(-1, -3, up)); wz = cz;
+      } else if (t < T.s5) {                            // S4: la ametralladora en un camión… y ni así (persecución)
+        const u = t - T.s4, tz = -u * 5, ez = tz - 4.5 - u * 2.6, bump = t > T.miss ? 2.2 : 1; truck.visible = true; flag.visible = false;
+        truck.position.set(0, .12 * bump * Math.abs(Math.sin(t * 9)), tz); truck.rotation.set(.05 * bump * Math.sin(t * 13), FACE_AWAY, .06 * bump * Math.sin(t * 11));
+        tSold.rotation.z = .2 * Math.sin(t * 12); tGun.userData.flash.visible = t > T.truck && t < T.miss && Math.sin(t * 50) > .3;
+        drawFlock(14, (i, f) => ({ x: f.cx * .45, z: ez + f.cz * .6, yaw: FACE_AWAY, a: .55, y: .18 * Math.abs(Math.sin(t * 15 + f.ph)), tilt: -.15 }));
+        cam.position.set(1.2 + .05 * Math.sin(t * 9), 2.5, tz + 6); cam.lookAt(0, .9, tz - 5); wz = tz;
+      } else if (t < T.s6) {                            // S5: el comandante: "como tanques" (las balas rebotan)
+        commander.visible = hero.visible = true; commander.position.set(-.75, 0, .3); commander.rotation.y = 0;
+        hero.position.set(.9, 0, 0); hero.rotation.y = Math.PI; hero.userData.pose(.2 + .05 * Math.sin(t * 3), t, false);
+        bullets.forEach((b, i) => { const t0 = T.s5 + .5 + i * .32, u = t - t0; if (u < 0 || u > 1.1) return; b.visible = true;
+          const hit = .35, x = u < hit ? lerp(-.5, .55, u / hit) : .55 - (u - hit) * 1.2, y = u < hit ? 1.15 : 1.15 + (u - hit) * 3 - (u - hit) * (u - hit) * 5; b.position.set(x, y, .1 * (i % 3 - 1)); b.rotation.x = u * 20; });
+        camAt(t, T.s5, T.s6, [0, 1.45, 7.4], [.15, 1.4, 6.6], [.05, 1.25, 0], [.1, 1.25, 0]);
+      } else if (t < T.s7) {                            // S6: retirada (camión con bandera blanca que se va entre dos emúes)
+        truck.visible = true; flag.visible = true; tGun.userData.flash.visible = false; const u = t - T.s6;
+        truck.position.set(0, .08 * Math.abs(Math.sin(t * 8)), -2 - u * 6); truck.rotation.set(0, FACE_AWAY, .04 * Math.sin(t * 10)); flag.userData.cloth.rotation.y = Math.PI / 2 + .4 * Math.sin(t * 7);
+        sideEmus.slice(0, 2).forEach((e, i) => { e.visible = true; e.position.set(i ? .95 : -.95, 0, 3); e.rotation.y = FACE_AWAY + (i ? -.25 : .25); e.userData.pose(.25 + .1 * Math.sin(t * 3 + i), t, false); });
+        camAt(t, T.s6, T.s7, [0, 1.9, 7.4], [0, 2.3, 8.4], [0, 1.1, -4], [0, 1, -8]);
+      } else {                                          // S7: los emúes siguen ahí… ¿revancha contra un tanque?
+        hero.visible = true; hero.position.set(0, .3 * Math.abs(Math.sin(t * 6)), 1.5); hero.rotation.y = FACE_CAM + .3 * Math.sin(t * 3); hero.userData.pose(.2, t, false);
+        drawFlock(FN, (i, f) => ({ x: f.fx * .6, z: f.fz * .6 - 1, yaw: FACE_CAM + .4 * Math.sin(t * 2 + f.ph), a: .25, y: .25 * Math.abs(Math.sin(t * 6 + f.ph)) }));
+        const k = ease(seg(t, T.rematch, T.rematch + 1.6)); tank.visible = t > T.rematch; tank.position.set(.2, 0, lerp(17, 6.8, k)); tank.rotation.y = FACE_AWAY;
+        if (t < T.rematch - .2) camAt(t, T.s7, T.rematch - .2, [.4, 1.7, 9.2], [.2, 1.8, 8.6], [0, 2.3, 0], [0, 2.2, 0]);
+        else camAt(t, T.rematch - .2, T.rematch + 1.4, [.2, 1.8, 8.6], [1.4, 5.2, 14], [0, 2.2, 0], [0, .3, -2]); wz = -2;
+      }
+      drawWheat(t, wx, wz); sun.position.set(cam.position.x - 6, 10, cam.position.z + 2); sun.target.position.set(cam.position.x, 0, cam.position.z - 6);
+      renderer.render(scene, cam);
+    }
+    window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+    renderAt(0);
+
+    // ===== textos encima (GSAP) =====
+    const tl = gsap.timeline({ paused: true }), $ = s => document.querySelector(s);
+    const show = (sel, a, b, s = 1.35) => { tl.fromTo(sel, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.2)' }, a); if (b) tl.to(sel, { opacity: 0, duration: .12 }, b - .12); };
+    const stamp = (sel, a, b) => { tl.fromTo(sel, { opacity: 0, scale: 1.8, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: .22, ease: 'back.out(2)' }, a); if (b) tl.to(sel, { opacity: 0, duration: .12 }, b - .12); };
+    tl.fromTo('#t-a1', { scale: 1.12 }, { scale: 1, duration: .3, ease: 'back.out(2.4)' }, 0); tl.fromTo('#t-a2', { scale: 1.12 }, { scale: 1, duration: .3, ease: 'back.out(2.4)' }, .08);
+    tl.to('#t-a2', { scale: 1.08, duration: .12, yoyo: true, repeat: 1 }, T.gWar);
+    tl.to(['#t-a1', '#t-a2'], { opacity: 0, duration: .12 }, T.s1 - .12); tl.to('#t-yr', { opacity: 0, duration: .1 }, T.gLost - .1);
+    stamp('#t-lost', T.gLost, T.s1);
+    show('#t-n1', T.s1 + .1, T.s2); show('#t-n1b', T.s1 + .2, T.s2);
+    { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: N1.to, duration: 1.4, ease: 'power2.out', onUpdate: () => { $('#t-n1').textContent = N1.fmt(o.v); } }, T.s1 + .1); }
+    show('#t-g1', T.s2 + .4, T.s3); show('#t-g2', T.bullets, T.s3, 1.6);
+    tl.fromTo('#m-speed', { opacity: 0, x: 0 }, { opacity: .8, x: -260, duration: .5, ease: 'none' }, T.s3); tl.to('#m-speed', { x: -1560, duration: T.s4 - T.s3 - .5, ease: 'none' }, T.s3 + .5);
+    tl.to('#m-speed', { opacity: 0, duration: .15 }, T.groups); show('#t-v', T.speed - .1, T.groups, 1.6);
+    tl.to('#t-v', { scale: 1.08, duration: .15, yoyo: true, repeat: 3 }, T.speed + .3);
+    show('#t-q', T.s5 + .2, T.s6, 1.2); tl.to('#t-q', { scale: 1.06, duration: .14, yoyo: true, repeat: 1 }, T.tanks);
+    for (let i = 0; i < 4; i++) tl.fromTo('#t-ping', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .1, immediateRender: false }, T.s5 + .85 + i * .64).to('#t-ping', { opacity: 0, duration: .15 }, T.s5 + 1.15 + i * .64);
+    tl.fromTo('#t-src', { opacity: 0 }, { opacity: .75, duration: .2 }, T.s5); tl.to('#t-src', { opacity: 0, duration: .2 }, T.s6 - .2);
+    stamp('#t-ret', T.retreat, T.s7); show('#t-week', T.s6 + .2, T.s7);
+    show('#t-r1', T.rematch, null, 1.5); show('#t-r2', T.tank - .4, null, 1.3); show('#t-c', T.comment, null, 1.3);
+    tl.to('#t-c', { scale: 1.08, duration: .25, yoyo: true, repeat: 5, ease: 'sine.inOut' }, T.comment + .3);
+    window.__timelines['mundo'] = tl;
+  </script>
+</template>
