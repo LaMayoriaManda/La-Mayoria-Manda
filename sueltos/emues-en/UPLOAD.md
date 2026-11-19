@@ -1,6 +1,7 @@
 # Standalone video 1 — "The Great Emu War" (Majority Rules)
 
 Same video as `sueltos/emues-es` (see its SUBIDA.md for why and the checked facts), English voice (Mako) and on-screen text.
+**Published: https://youtube.com/shorts/AOOWM4-3E_0** (Nov 19, ~0:15 am Caracas, owner: "súbelo ya"; 133 views in the first 12 min). Pinned comment posted as Majority Rules but **not pinned yet** (Chrome disconnected right before pinning).
 File: `sueltos/emues-en/out/final.mp4` · light: `out/subir.mp4` · thumbnail: `out/miniatura.jpg`.
 
 ## Script

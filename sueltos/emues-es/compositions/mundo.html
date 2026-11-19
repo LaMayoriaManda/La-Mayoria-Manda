@@ -17,7 +17,7 @@
       background: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 140px, rgba(255,255,255,.55) 140px 146px, rgba(255,255,255,0) 146px 260px); }
   </style>
   <div id="root" data-composition-id="mundo" data-width="1080" data-height="1920">
-    <div id="m-scene" class="clip layer" data-start="0" data-duration="34.3" data-layout-allow-overlap>
+    <div id="m-scene" class="clip layer" data-start="0" data-duration="35.76" data-layout-allow-overlap>
       <canvas id="m-gl" width="1080" height="1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></canvas>
       <div id="m-speed" class="speed"></div>
       <div style="position:absolute;left:0;top:0;width:1080px;height:760px;background:linear-gradient(rgba(43,26,16,.45), rgba(43,26,16,0))"></div>
@@ -49,8 +49,7 @@
   </div>
   <script>
     // ===== tiempos de la voz (segundos del video). Lo único que cambia entre el español y el inglés. =====
-    const T = { gWar: 2.95, gLost: 5.25, s1: 6.4, s2: 9.25, bullets: 12.07, s3: 13.2, speed: 14.73, groups: 17.38, s4: 18.0, truck: 19.57, miss: 21.03,
-      s5: 21.85, tanks: 24.21, s6: 25.0, retreat: 26.28, s7: 27.8, rematch: 29.38, tank: 31.26, comment: 32.33, end: 34.3 };
+    const T = { gWar: 3.25, gLost: 5.39, s1: 6.39, s2: 9.45, bullets: 12.1, s3: 13.68, speed: 15.03, groups: 17.7, s4: 18.36, truck: 20.03, miss: 22.04, s5: 22.38, tanks: 25.21, s6: 25.86, retreat: 27.27, s7: 28.67, rematch: 30.7, tank: 32.85, comment: 33.82, end: 35.76 };
     const N1 = { to: 20000, fmt: n => Math.round(n).toLocaleString('es-CL') };
 
     // ===== maqueta 3D (Three.js), dibujada solo en función del tiempo =====

@@ -1,6 +1,8 @@
 # Video suelto 1 — "La Guerra de los Emúes" (La Mayoría Manda)
 
 Primer video fuera de la serie (pedido del dueño, 19 nov: "haz el que más potencial veas"). Hecho en 3D de juguete (Three.js dentro de HyperFrames), voz Mako en AI Studio.
+**Publicado: https://youtube.com/shorts/a5sk5LitBTU** (19 nov, ~0:45 a. m. Caracas, a pedido del dueño: "súbelo ya"; comentario fijado puesto como LaMayoriaManda).
+**Voz rehecha:** el dueño notó la primera voz "con poca emoción". Medido: F0 126 Hz y 16 semitonos de rango, contra 136–140 Hz y ~20 st en los Caps 11–12. El estilo "documental serio" la aplanó. Se rehízo con el estilo enérgico de siempre + "genuinely amazed and amused… lots of melody" (gancho 154 Hz, 6,2 st; cuerpo 137 Hz) y tempo 1,08. El primer video (https://youtube.com/shorts/qi0VBt9rG6Y, voz plana) quedó **privado**, sin publicar y sin borrar.
 Archivo: `sueltos/emues-es/out/final.mp4` · liviano: `out/subir.mp4` · miniatura: `out/miniatura.jpg`.
 
 ## Por qué este tema (ESTUDIO_SHORTS.md 17)
@@ -10,7 +12,7 @@ Archivo: `sueltos/emues-es/out/final.mp4` · liviano: `out/subir.mp4` · miniatu
 - Comentarios: una sola pregunta fácil al final ("Comenta: revancha") que no le quita el final a nadie. Si muchos la piden, el video 2 es "20.000 emúes contra un tanque". Idea del dueño (inspirada en un formato de Instagram), hecha a nuestra manera: sin romanos.
 
 ## Guion (voice/gancho.txt + voice/cuerpo.txt)
-En 1932, Australia le declaró la guerra… a unos pájaros. Y perdió. / Veinte mil emúes se estaban comiendo el trigo. / Mandaron soldados con dos ametralladoras… y diez mil balas. / Pero los emúes corren a casi cincuenta kilómetros por hora… y se separaron en grupitos. / Subieron una ametralladora a un camión… y ni así los alcanzaron. / El comandante dijo que aguantaban las balas como tanques. / En menos de una semana, retiraron a los soldados. / Los emúes siguen ahí. ¿Quieres la revancha: veinte mil emúes contra un tanque de verdad? Comenta: revancha.
+En 1932, Australia le declaró la guerra… a unos pájaros. Y perdió. (voz 2, 35,8 s) / Veinte mil emúes se estaban comiendo el trigo. / Mandaron soldados con dos ametralladoras… y diez mil balas. / Pero los emúes corren a casi cincuenta kilómetros por hora… y se separaron en grupitos. / Subieron una ametralladora a un camión… y ni así los alcanzaron. / El comandante dijo que aguantaban las balas como tanques. / En menos de una semana, retiraron a los soldados. / Los emúes siguen ahí. ¿Quieres la revancha: veinte mil emúes contra un tanque de verdad? Comenta: revancha.
 
 ## Datos comprobados (19 nov)
 - Noviembre de 1932, Australia Occidental; ~20.000 emúes; el mayor G.P.W. Meredith, de la Artillería Real Australiana, con dos ametralladoras Lewis y 10.000 balas.
