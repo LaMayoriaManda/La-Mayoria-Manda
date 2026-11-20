@@ -601,6 +601,63 @@ Fuentes: Studio de los 4 videos (19 nov ~22:30, Chrome del dueño), comentarios 
 - Recorte de alcance a Shorts resubidos/repetidos, por canal (oct 2026): https://outlierkit.com/resources/youtube-shorts-original-content-update/ · https://www.androidheadlines.com/2026/10/youtube-cuts-reach-reuploaded-shorts-originality-push.html · https://searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/ · https://searchengineland.com/youtube-ai-shorts-duplicate-content-460353
 - Público de prueba de cientos de personas; el primer segundo manda y después pesan la velocidad y los compartidos (blogs, YouTube no publica los pesos): https://vidiq.com/blog/post/youtube-shorts-algorithm/ · https://outlierkit.com/resources/youtube-shorts-algorithm/ · https://dev.to/kyle_clipspeedai/youtube-shorts-algorithm-in-2026-what-actually-determines-whether-your-clip-gets-pushed-1g3g
 
+## 19. Duodécima ronda (19 nov, noche): estudio a fondo para despegar (pedido del dueño: "en inglés no sigas con la serie, sube otras cosas; en español la serie y los otros videos; estudia exhaustivamente para despegar")
+Fuentes: los primeros segundos de 5 Shorts que rompen, mirados cuadro a cuadro en Chrome; `motor/outliers.py` con 13 búsquedas nuevas (`datos/outliers_19nov_en.*`, `datos/outliers_19nov_es.*`); búsquedas web (abajo); y nuestros datos de la sección 18.
+
+### 19.1 Cómo arrancan los que rompen (mirados en 0,05 s y a los 1,5–2 s)
+| Short | Vistas | Cuadro 0 | Primera palabra de la voz | A los 1,5–2 s |
+|---|---|---|---|---|
+| Zack D. Films, "Woman Hangs Upside Down Seven Floors Up" | 12 M | la mujer, de cuerpo entero, frente a una ventana abierta en un piso alto | **"She fell…"** (en el cuadro 0) | otro plano: colgando del balcón, la calle muy abajo |
+| Zack D. Films, "He Skydived Without A Parachute" | 7,5 M | el paracaidista en la puerta del avión, cámara inclinada, el suelo lejísimo | "He looked down…" | otro plano: vista hacia abajo con líneas de velocidad |
+| Zack D. Films, "Cutting A Watermelon With Dental Floss" | 16 M | la sandía llenando la pantalla y las manos ya cortando | "Cut the…" | — |
+| Mr.Pototo15, "ROBO AL BANCO" (canal con mediana de **23** vistas) | **44.000** (1.913×) | un soplete cortando la puerta de la bóveda, muy de cerca, chispas | **"Cavó…"** | el ladrón, cara grande y enojada, frente a la bóveda |
+| ProfeDani, "El NÚMERO Más Hermoso de Las MATEMÁTICAS" | 495.000 (412×) | una escena (aula, alumnos, pizarrón lleno de números) con una pregunta escrita | "¿Conoces el número…?" | — |
+
+**Lo que tienen todos y nosotros no:**
+1. **La voz empieza en el cuadro 0, con el momento fuerte** ("She fell", "Cavó"). Los Emúes empiezan con una fecha ("In 1932…"): primero el contexto y después lo bueno.
+2. **El cuadro 0 es acción a mitad de camino**, de cerca: una sandía cortándose, un soplete, alguien colgando. Los Emúes abren con un plano quieto y una placa de título.
+3. **Plano nuevo antes de los 2 s.**
+4. **Subtítulo chico, de 1–3 palabras**, en el tercio de abajo o en el centro. **Sin títulos ni carteles arriba.**
+5. **Colores fuertes y contraste alto.** Los Emúes: pastel y lavado.
+6. **Un canal chico sí puede romper** (Mr.Pototo15: mediana de 23 vistas, un video de 44.000) con una historia de robo en dibujo, contada desde la acción y en español.
+
+### 19.2 Lo que dicen las guías (blogs: YouTube no publica los pesos)
+- El primer filtro es el **"se quedaron" de los primeros 1–2 s**. Varias guías piden ≥ 70 %; con menos de 65 %, rehacer los 2 primeros segundos. El Cap 12 (73,8 %) entra; los Emúes EN (38 %) no.
+- Después de ese filtro pesan la **velocidad** (lo que pasa en las primeras horas) y los **compartidos**.
+- "**Mostrar el resultado, no la preparación**" en el primer cuadro: una emoción fuerte, un objeto raro, un resultado claro o una acción en curso.
+- **Hora:** Buffer (1,8 M de videos, julio 2026) da 4, 6 y 7 p. m. (hora local de la audiencia) como las mejores para Shorts. No hay datos de Latinoamérica; 4 p. m. de Caracas es 4 p. m. de Nueva York y 2–3 p. m. de México/Colombia. Nunca lo probamos.
+- **Cantidad:** las guías hablan de 50–100 videos antes de crecer de forma pareja (vidIQ: mediana de 90 Shorts para 1.000 suscriptores). Llevamos ~16 por canal. No es motivo para parar.
+- **Repetidos:** desde octubre de 2026 YouTube baja el alcance de Shorts repetidos o resubidos y lo mide **por canal**. Nunca más dos versiones del mismo video.
+
+### 19.3 Reglas nuevas para todo video (desde hoy)
+1. **Primera palabra = el momento fuerte**, en el cuadro 0. Nada de "En 1932…" al principio: la fecha va después.
+2. **Cuadro 0 = acción en curso, de cerca, con cara o con el objeto raro llenando la pantalla.** Sin placas de título ni carteles arriba.
+3. **Plano nuevo cada ~1,5–2 s** en los primeros 6 s.
+4. **Colores saturados y contraste alto** en el 3D de juguete (nada de cielo lavado ni pastel).
+5. **Subtítulo de 1–3 palabras** en el centro o el tercio de abajo.
+6. **Antes de producir el video entero, una prueba de 3 s** al lado del cuadro 0 de un Short que rompe y del Cap 12, para el dueño.
+7. **Publicar programado a las 4:00 p. m. de Caracas.**
+8. **Un video por canal y por día como máximo**, nunca dos versiones del mismo, y la voz probada antes de subir.
+9. **Medir a las 48 h:** "se quedaron" ≥ 70 % y personas distintas (no vistas).
+
+### 19.4 Qué subir
+**Inglés (Majority Rules): solo videos sueltos, nada de serie.** Historias reales locas, contadas desde el momento fuerte, en 3D de juguete. Primeras ideas (comprobar datos antes):
+1. **The Great Molasses Flood** (Boston, 1919): una ola de melaza barrió una calle. Primera frase: "A wave of syrup flattened a city street."
+2. **The man who sold the Eiffel Tower… twice** (Victor Lustig, 1925). Primera frase: "This man sold the Eiffel Tower. Twice."
+3. Después: robos, escapes y desastres raros, con la fórmula "The man who…" (17.5).
+
+**Español (La Mayoría Manda): Temporada 2 corta (3 capítulos, hasta 5) y videos sueltos, en días alternados** para que no compitan en el mismo canal.
+- **Serie:** la receta del Cap 12 (cara + cifra gigante + algo en juego en el cuadro 0; se entiende sin haber visto nada; título sin "Cap. N"). El voto sigue en la voz (los 3 que comentaron eligieron "otra temporada").
+- **Sueltos:** historias reales de robos y estafas de Latinoamérica, como el formato que rompió en un canal chico (19.1). Primera idea: **"El robo del siglo"** (Banco Río de Acassuso, Argentina, 2006: un túnel, armas de juguete y una nota burlona). Primera frase: "Entraron al banco con armas de juguete… y salieron por un túnel." Comprobar datos antes.
+
+### Fuentes de la sección 19
+- Shorts mirados: https://youtube.com/shorts/3501sPb6ZmM · https://youtube.com/shorts/vniIZ2bYx2A · https://youtube.com/shorts/VOI9-Gx2EaY · https://youtube.com/shorts/Bw24wXiOgnU · https://youtube.com/shorts/uSWEdSB3DZo · otros outliers útiles: https://youtube.com/shorts/tsI8R2VAsdM (ProfeDani, origen del ajedrez, 26×) · https://youtube.com/shorts/D_qq1Dhj-sY (ArmadaHub, "X vs Y", 20×)
+- "Se quedaron" y primer segundo: https://falconvid.ai/blog/youtube-shorts-viewed-vs-swiped-away · https://contentmatch.io/youtube-shorts-algorithm-viewed-vs-swiped-ratio-2026/ · https://1of10.com/blog/youtube-shorts-analytics/ · https://creatorlanehq.com/blog/youtube-shorts-viewed-vs-swiped-away
+- Primer cuadro y ganchos: https://virvid.ai/blog/first-3-seconds-hook-faceless-shorts-2026 · https://vidiq.com/es/blog/post/viral-video-hooks-youtube-shorts/ · https://fluxnote.io/guides/youtube-shorts-history-strategy
+- Señales de YouTube (satisfacción, mirar o deslizar): https://www.truefuturemedia.com/articles/youtube-shorts-algorithm-data-backed-guide · https://outlierkit.com/resources/youtube-shorts-algorithm/
+- Hora: https://buffer.com/resources/best-time-to-post-on-youtube/ · https://metricool.com/best-time-to-post-on-youtube/
+- Cantidad de videos: https://outlierkit.com/resources/faceless-youtube-channels/
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
