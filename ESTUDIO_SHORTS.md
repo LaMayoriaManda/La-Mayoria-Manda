@@ -567,6 +567,40 @@ Ningún capítulo intermedio de una serie aparece arriba. Refuerza 17.4.1 y 17.4
 - "Se quedaron" vs. deslizaron, metas de 70–80 %: https://support.google.com/youtube/answer/12220281 · https://subscribr.ai/p/youtube-shorts-analytics-metrics-viral · https://1of10.com/blog/youtube-shorts-analytics/ · https://www.bytecap.io/research/youtube-shorts-retention-benchmarks
 - Series de Shorts (solo Programa de Socios por ahora): https://blog.youtube/news-and-events/made-on-youtube-creators-shorts-series-tv-features/
 
+## 18. Undécima ronda (19 nov, noche): los Emúes, el final de la T1 y cómo despegar (pedido del dueño: "investiga, estudia, ve en qué fallaste")
+Fuentes: Studio de los 4 videos (19 nov ~22:30, Chrome del dueño), comentarios públicos (yt-dlp), cuadros de `sueltos/emues-en/out/final.mp4` y `cap12/out/final.mp4`, y búsquedas web (abajo).
+
+### 18.1 Los números (~22–24 h)
+| Video | Vistas | Personas distintas | Se quedaron | Me gusta | Comentarios |
+|---|---|---|---|---|---|
+| **Cap 12** (final T1, ES) | 1.210 | — | **73,8 %** (récord de la serie) | 26 | 3 votos "A: otra temporada" · +2 subs · 6,4 h |
+| Ep 8 (final T1, EN) | 85 | — | 44,0 % | 2 | 1 voto "A: Season 2" |
+| **Emúes EN** | 1.086 | **409** | **38,0 %** | 21 | 0 (ningún "rematch") · 3,5 h |
+| Emúes ES | **8** | 1 | — | 0 | 0 · feed de Shorts: **1 vista** |
+
+### 18.2 En qué fallamos
+1. **Emúes ES: YouTube no lo probó.** Sin avisos ni restricciones, pero el feed le dio 1 vista. Media hora antes se subió (y quedó privada) la versión con la voz plana, casi igual. Desde octubre de 2026 YouTube recorta el alcance de Shorts repetidos o resubidos y lo juzga **por canal** (fuentes abajo). No está comprobado que la privada cuente, pero no aparece otra causa. **No volver a subir dos versiones del mismo video; probar la voz antes de subir. No subirlo por tercera vez.**
+2. **Emúes EN: el 62 % deslizó.** El público de prueba fue de ~400 personas (409 personas distintas; las 1.086 "vistas" incluyen repeticiones). Los primeros 3 s son el mismo plano quieto: una placa de título arriba ("AUSTRALIA VS EMUS · 1932 TRUE STORY"), el emú chiquito en el centro, la nuca de un soldado y colores pastel lavados. Es justo lo que 17.3.2 dijo que no hiciéramos (placa en vez de escena). El que se quedó sí lo miró casi entero (la curva arranca arriba de 100 % por repeticiones y baja suave), así que **la historia funciona y el primer segundo no**.
+3. **El canal en inglés no tiene público propio.** El Ep 8 (85 vistas, 44 %) y el bajo arranque de los Emúes dicen que el grupo de prueba que sale del canal (la gente de "Can the Comments Make $1M?") no es público de historias. Hay que ganarlo video a video.
+4. **Cap 12: la mejor retención de la serie y el mismo techo.** Cuadro 0: el peón con cara de susto, "$999.999 · FALTA $1" enorme y el número que parpadea a $1.000.000. Se entiende en 1 s y tiene algo en juego. Aun así se quedó en ~1.200: subió rápido las primeras ~2 h y se frenó, como los otros 19 videos.
+5. **Lo único que nunca probamos: la hora.** Los 20 videos salieron entre las 8 p. m. y la medianoche (los últimos 4, de 11 p. m. a 12 a. m., con "súbelo ya"). Todos suben ~2 h y se frenan. La regla de las 4 p. m. (17.4.4) sigue sin probarse.
+
+### 18.3 Qué sí funcionó
+- **El Cap 12** (73,8 %): una cara, una cifra gigante y algo en juego, en movimiento desde el cuadro 0.
+- **El público en español quiere más serie**: 3 de 3 votos piden otra temporada, y la serie en español tiene más me gusta, subs y horas que todo lo demás.
+- **Las historias sueltas retienen al que se queda** (Emúes EN), pero necesitan un primer segundo como el del Cap 12.
+
+### 18.4 Plan (idea del dueño + datos)
+1. **Español: Temporada 2 corta, 3 capítulos primero (hasta 5 si rinden)**, mientras siguen los videos sueltos. Cada capítulo con la receta del Cap 12: cuadro 0 = cara + cifra gigante + algo en juego; se entiende sin haber visto nada; sin "Cap. N" en el título (va en la descripción); el voto, dentro de la historia.
+2. **Inglés: seguir con historias sueltas en 3D de juguete**, con el primer segundo arreglado: sin placa de título; arrancar en plena acción (por ejemplo, el emú corriendo hacia la cámara o la ametralladora fallando), el personaje grande y con cara, colores saturados y contraste fuerte, y el texto, si va, de una palabra dentro de la escena. Antes de producirlo entero, mostrarle al dueño los primeros 3 s al lado del cuadro 0 del Cap 12.
+3. **Publicar programado a las 4:00 p. m. de Caracas** desde Studio (lo hace Claude; el dueño no tiene que hacer nada). Es la variable que nunca se probó.
+4. **Un video por canal y por día como máximo**, y nunca dos versiones del mismo.
+5. **Cómo se mide** (48 h): "se quedaron" ≥ 70 % y más de ~1.000 **personas distintas** (no vistas). Si un video pasa las dos, el formato va bien aunque las vistas tarden.
+
+### Fuentes de la sección 18
+- Recorte de alcance a Shorts resubidos/repetidos, por canal (oct 2026): https://outlierkit.com/resources/youtube-shorts-original-content-update/ · https://www.androidheadlines.com/2026/10/youtube-cuts-reach-reuploaded-shorts-originality-push.html · https://searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/ · https://searchengineland.com/youtube-ai-shorts-duplicate-content-460353
+- Público de prueba de cientos de personas; el primer segundo manda y después pesan la velocidad y los compartidos (blogs, YouTube no publica los pesos): https://vidiq.com/blog/post/youtube-shorts-algorithm/ · https://outlierkit.com/resources/youtube-shorts-algorithm/ · https://dev.to/kyle_clipspeedai/youtube-shorts-algorithm-in-2026-what-actually-determines-whether-your-clip-gets-pushed-1g3g
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.

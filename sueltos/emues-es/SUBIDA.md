@@ -50,3 +50,6 @@ No es para niños · Idioma: español · Categoría: Entretenimiento · IA: "No"
 
 ## Cómo se mide
 A las 48 h contra la tabla de ESTUDIO_SHORTS.md 17.1 (techo de ~1.200 vistas): vistas, "se quedaron" (meta ≥ 70 %) y comentarios "revancha".
+
+## Medición a las ~22 h (19 nov, Studio)
+8 vistas (712 por debajo de lo habitual del canal); el feed de Shorts le dio **1** vista. Sin avisos ni restricciones, nada retenido, solo el comentario fijado. Sospecha (no comprobada): YouTube lo trató como copia de la versión privada qi0VBt9rG6Y, subida antes y casi igual. Lección: no subir dos versiones casi iguales; probar la voz antes de subir.

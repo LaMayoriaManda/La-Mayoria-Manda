@@ -31,3 +31,6 @@ Not made for kids · Language: English · Category: Entertainment · AI: "No" (c
 
 ## Pinned comment (post as Majority Rules)
 Rematch? 20,000 emus vs 1 real tank 🐦 vs 🪖 Comment REMATCH and we'll make it 👇
+
+## ~22 h check (Nov 19, Studio)
+~1,086 views, **38.0 % stayed** (series ~60 %), 409 unique viewers, 3.5 h watch time; views went flat ~2 h after publishing. No comments besides the pinned one, nothing held for review, no "rematch".
