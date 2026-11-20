@@ -1,0 +1,237 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #3fa9ff; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .big { position: absolute; left: 40px; width: 1000px; text-align: center; white-space: nowrap; line-height: .95;
+      font-family: "League Gothic", sans-serif; color: #ffffff; -webkit-text-stroke: 14px #1d0b02; paint-order: stroke fill; opacity: 0; }
+    #root .pill { position: absolute; left: 90px; width: 900px; text-align: center; opacity: 0; }
+    #root .pill span { display: inline-block; padding: 14px 30px 10px; border-radius: 40px; border: 6px solid #1d0b02; line-height: 1; }
+    #root .stamp { position: absolute; left: 90px; width: 900px; text-align: center; opacity: 0; }
+    #root .stamp span { display: inline-block; padding: 16px 40px 8px; border: 12px solid #e0282e; border-radius: 22px; color: #e0282e; background: rgba(255,255,255,.9);
+      font-family: "League Gothic", sans-serif; font-size: 140px; line-height: 1; }
+    #root .speed { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 140px, rgba(255,255,255,.5) 140px 146px, rgba(255,255,255,0) 146px 260px); }
+    #root .grey { position: absolute; inset: 0; background: rgba(40,40,50,.35); opacity: 0; }
+  </style>
+  <!-- The Great Molasses Flood (Boston, 1919), 3D de juguete. Reglas del primer segundo: ESTUDIO_SHORTS.md 19.3. -->
+  <div id="root" data-composition-id="mundo" data-width="1080" data-height="1920">
+    <div id="m-scene" class="clip layer" data-start="0" data-duration="31" data-layout-allow-overlap>
+      <canvas id="m-gl" width="1080" height="1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></canvas>
+      <div id="m-speed" class="speed"></div>
+      <div id="m-grey" class="grey"></div>
+      <div id="t-bos" class="pill" style="top:300px"><span style="background:#ffd23f;color:#1d0b02;font-size:72px">BOSTON · 1919</span></div>
+      <div id="t-gal" class="big" style="top:260px;font-size:200px;color:#ffd23f">2,000,000</div>
+      <div id="t-gal2" class="big" style="top:450px;font-size:110px">GALLONS</div>
+      <div id="t-mph" class="big" style="top:280px;font-size:220px;color:#ffd23f">35 MPH</div>
+      <div id="t-21" class="big" style="top:300px;font-size:300px">21</div>
+      <div id="t-neg" class="stamp" style="top:330px"><span>NEGLIGENT</span></div>
+      <div id="t-rules" class="pill" style="top:560px"><span style="background:#ffffff;color:#1d0b02;font-size:56px">NEW RULES FOR BIG TANKS</span></div>
+      <div id="t-c" class="pill" style="top:330px"><span style="background:#ffd23f;color:#1d0b02;font-size:70px">COMMENT: NEVER ↓</span></div>
+    </div>
+  </div>
+  <script>
+    // ===== tiempos de la voz (voice/cuerpo_words.json) =====
+    const T = { cut: 1.5, s1: 3.15, s2: 4.85, burst: 6.0, two: 7.16, s3: 10.0, mph: 12.69, s4: 14.2, knock: 14.35, twist: 16.91, s5: 19.45,
+      s6: 22.15, s7: 23.9, blamed: 24.32, changed: 25.58, s8: 27.95, comment: 29.11, end: 31 };
+
+    const cv = document.querySelector('#m-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputEncoding = THREE.sRGBEncoding;
+    const scene = new THREE.Scene(); scene.background = new THREE.Color('#3fa9ff'); scene.fog = new THREE.Fog('#8fd0ff', 30, 90);
+    const cam = new THREE.PerspectiveCamera(42, 1080 / 1920, .1, 160);
+    const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .7, metalness: 0, ...o });
+    const mesh = (g, m, sh = true) => { const x = new THREE.Mesh(g, m); x.castShadow = sh; x.receiveShadow = sh; return x; };
+    const hemi = new THREE.HemisphereLight('#ffffff', '#6a4a30', .7); scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#fff1d6', 1.25); sun.position.set(-8, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 }); scene.add(sun); scene.add(sun.target);
+    const rim = new THREE.DirectionalLight('#ffd9a0', .5); rim.position.set(6, 5, -10); scene.add(rim);
+    const front = new THREE.DirectionalLight('#ffe8c0', .6); front.position.set(2, 3, 12); scene.add(front);
+
+    // ---------- la calle de 1919 ----------
+    const city = new THREE.Group(); scene.add(city);
+    const street = mesh(new THREE.PlaneGeometry(14, 160), mat('#4b3b33', { roughness: .95 }), false); street.rotation.x = -Math.PI / 2; street.receiveShadow = true; city.add(street);
+    const grass = mesh(new THREE.PlaneGeometry(200, 200), mat('#5aa04a', { roughness: 1 }), false); grass.rotation.x = -Math.PI / 2; grass.position.y = -.02; grass.receiveShadow = true; city.add(grass);
+    for (const x of [-5.6, 5.6]) { const w = mesh(new THREE.BoxGeometry(2.8, .2, 160), mat('#b9a78f')); w.position.set(x, .1, 0); city.add(w); }
+    const BR = ['#d9442b', '#e8a531', '#3b8f5a', '#c8452e', '#2f6fb3', '#e66a2c'];
+    function building(col, h, w = 5, d = 5.6, facing = 1) {
+      const b = new THREE.Group(), box = mesh(new THREE.BoxGeometry(w, h, d), mat(col, { roughness: .85 })); box.position.y = h / 2; b.add(box);
+      for (let r = 0; r < Math.floor(h / 2) - 1; r++) for (const z of [-1.6, 0, 1.6]) {
+        const wdw = mesh(new THREE.BoxGeometry(.1, 1.0, .8), mat('#fff4d0', { roughness: .3, emissive: '#3a2a10' }), false); wdw.position.set(facing * (w / 2 + .02), 2 + r * 2, z); b.add(wdw); }
+      const roof = mesh(new THREE.BoxGeometry(w + .3, .35, d + .3), mat('#2b2320')); roof.position.y = h; b.add(roof); return b; }
+    for (let i = 0; i < 16; i++) for (const side of [-1, 1]) { const b = building(BR[(i * 3 + (side > 0 ? 1 : 0)) % BR.length], 6 + (i * 7 % 5), 5, 5.6, -side); b.position.set(side * 9.5, 0, 34 - i * 6); city.add(b); }
+    const el = new THREE.Group(); city.add(el);   // tren elevado (verde)
+    const elMat = mat('#2f8a52', { roughness: .6, metalness: .2 }), girders = [];
+    for (let i = 0; i < 14; i++) { const p = mesh(new THREE.BoxGeometry(.35, 6, .35), elMat); p.position.set(-4.4, 3, 34 - i * 6); el.add(p); }
+    for (let i = 0; i < 14; i++) { const g = new THREE.Group(); g.position.set(-4.4, 6.1, 34 - i * 6); const d = mesh(new THREE.BoxGeometry(2.6, .5, 6.05), elMat); g.add(d);
+      for (const x of [-1.1, 1.1]) { const r = mesh(new THREE.BoxGeometry(.12, .12, 6.05), mat('#555a60', { metalness: .6, roughness: .3 })); r.position.set(x * .4, .31, 0); g.add(r); } el.add(g); girders.push(g); }
+    // el tanque gigante al fondo de la calle
+    const tank = new THREE.Group(); tank.position.set(0, 0, -34); city.add(tank);
+    const tankPanels = []; { const tm = mat('#7d8a94', { roughness: .45, metalness: .5 });
+      for (let k = 0; k < 6; k++) { const pv = new THREE.Group(); pv.rotation.y = k / 6 * Math.PI * 2; const hinge = new THREE.Group(); hinge.position.z = 5; pv.add(hinge);
+        const pnl = mesh(new THREE.CylinderGeometry(5, 5, 15, 12, 1, true, -Math.PI / 6, Math.PI / 3), tm); pnl.material.side = THREE.DoubleSide; pnl.position.set(0, 7.5, -5); hinge.add(pnl);
+        for (let r = 0; r < 5; r++) { const band = mesh(new THREE.TorusGeometry(5.05, .07, 6, 12, Math.PI / 3), mat('#5d666e', { metalness: .6, roughness: .4 })); band.rotation.set(Math.PI / 2, 0, Math.PI / 2 - Math.PI / 6); band.position.set(0, 1.5 + r * 3, -5); hinge.add(band); }
+        tank.add(pv); tankPanels.push(hinge); }
+      const lid = mesh(new THREE.ConeGeometry(5.3, 1.6, 24), tm); lid.position.y = 15.8; tank.add(lid); tank.userData.lid = lid;
+      const rivets = new THREE.InstancedMesh(new THREE.SphereGeometry(.18, 8, 6), mat('#c9ccd1', { metalness: .8, roughness: .2 }), 60); rivets.frustumCulled = false; tank.add(rivets); tank.userData.rivets = rivets; }
+    // casa chica (para comparar con la ola) y el cuartel de bomberos
+    const house = building('#f0e0b0', 5, 4, 4, 1); house.position.set(3.2, 0, -2); scene.add(house);
+    { const r = mesh(new THREE.ConeGeometry(3.3, 2.2, 4), mat('#8a2a1a')); r.rotation.y = Math.PI / 4; r.position.y = 6.1; house.add(r); }
+    const fire = building('#c41e1e', 6, 5, 5, 1); scene.add(fire);
+    { const door = mesh(new THREE.BoxGeometry(.1, 3, 3.4), mat('#ffd23f')); door.position.set(2.53, 1.5, 0); fire.add(door);
+      const bell = mesh(new THREE.SphereGeometry(.4, 14, 10), mat('#f2b632', { metalness: .7, roughness: .25 })); bell.position.set(2.6, 4.6, 0); fire.add(bell); }
+    // juzgado
+    const court = new THREE.Group(); scene.add(court);
+    { const wall = mesh(new THREE.BoxGeometry(14, 9, .3), mat('#6b3f22')); wall.position.set(0, 4.5, -4); court.add(wall);
+      const floor = mesh(new THREE.PlaneGeometry(20, 20), mat('#a8743f', { roughness: .6 }), false); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; court.add(floor);
+      const bench = mesh(new THREE.BoxGeometry(5, 2.2, 1.4), mat('#4a2a14', { roughness: .5 })); bench.position.set(0, 1.1, -2.6); court.add(bench);
+      const seal = mesh(new THREE.CylinderGeometry(1.2, 1.2, .1, 30), mat('#f2b632', { metalness: .6, roughness: .3 })); seal.rotation.x = Math.PI / 2; seal.position.set(0, 6, -3.8); court.add(seal); }
+
+    // ---------- la ola de melaza ----------
+    const MOL = mat('#200a02', { roughness: .06, metalness: .35 });
+    function makeWave(width) {
+      const P = [[1.2, 0], [.3, 1.4], [0, 3], [.4, 4.8], [1.4, 6.4], [2.6, 7.2], [3.4, 6.6], [3.1, 5.9], [2.6, 6.3], [1.6, 7.6], [-1, 8.4], [-40, 8.2], [-40, 0]];
+      const sh = new THREE.Shape(); sh.moveTo(-P[0][0], P[0][1]); sh.splineThru(P.slice(1, 10).map(([f, y]) => new THREE.Vector2(-f, y))); for (const [f, y] of P.slice(10)) sh.lineTo(-f, y); sh.closePath();
+      const g = new THREE.ExtrudeGeometry(sh, { depth: width, steps: 80, bevelEnabled: true, bevelSize: .3, bevelThickness: .3, bevelSegments: 3, curveSegments: 40 }); g.translate(0, 0, -width / 2);
+      const pa = g.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), k = Math.max(0, y) / 8.4;
+        pa.setY(i, y + k * k * (.9 * Math.sin(z * .9) + .45 * Math.sin(z * 2.3 + 1))); pa.setX(i, x - k * k * (1.1 * Math.sin(z * .55 + 1) + .4 * Math.sin(z * 1.7))); }
+      g.computeVertexNormals(); const w = mesh(g, MOL); w.rotation.y = Math.PI / 2; return w; }
+    const wave = new THREE.Group(); wave.add(makeWave(16)); scene.add(wave);
+    const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(.14, 10, 8), MOL, 60); drops.frustumCulled = false; scene.add(drops);
+    const DR = []; for (let i = 0; i < 60; i++) DR.push({ x: (i * 37 % 160) / 10 - 8, ph: (i * 53 % 100) / 100, s: .6 + (i * 29 % 10) / 12 });
+    const pool = mesh(new THREE.PlaneGeometry(14, 160), MOL, false); pool.rotation.x = -Math.PI / 2; pool.receiveShadow = true; scene.add(pool);   // la calle cubierta de melaza
+    const gush = mesh(new THREE.CylinderGeometry(5.6, 8, 1, 30), MOL); scene.add(gush);   // la melaza que sale del tanque
+
+    // ---------- personajes de juguete ----------
+    function makeMan(o) {
+      const g = new THREE.Group(), skin = mat('#f2c08e');
+      const legs = []; for (const z of [-.11, .11]) { const p = new THREE.Group(); p.position.set(0, .46, z); const l = mesh(new THREE.CylinderGeometry(.08, .07, .46, 8), mat(o.pants)); l.position.y = -.23; p.add(l); g.add(p); legs.push(p); }
+      const body = mesh(new THREE.CylinderGeometry(.2, .24, .56, 12), mat(o.coat)); body.position.y = .74; g.add(body);
+      const head = new THREE.Group(); head.position.y = 1.2; g.add(head);
+      head.add(mesh(new THREE.SphereGeometry(.24, 20, 16), skin));
+      for (const z of [-.09, .09]) { const w = mesh(new THREE.SphereGeometry(.075, 14, 10), mat('#ffffff', { roughness: .2 }), false); w.position.set(.2, .05, z); head.add(w);
+        const p = mesh(new THREE.SphereGeometry(.038, 10, 8), mat('#111111'), false); p.position.set(.265, .05, z); head.add(p); }
+      const mouth = mesh(new THREE.SphereGeometry(.08, 12, 8), mat('#3a0d0d'), false); mouth.scale.set(.35, o.mouth || 1.2, o.mouthW || 1); mouth.position.set(.22, -.11, 0); head.add(mouth);
+      if (o.wig) { const w = mesh(new THREE.SphereGeometry(.28, 16, 12, 0, Math.PI * 2, 0, Math.PI * .6), mat('#f4f4f4', { roughness: .9 })); w.position.set(-.04, 1.24, 0); g.add(w);
+        for (const z of [-.24, .24]) for (let k = 0; k < 3; k++) { const c = mesh(new THREE.SphereGeometry(.09, 10, 8), mat('#f4f4f4', { roughness: .9 })); c.position.set(-.05, 1.12 - k * .13, z); g.add(c); } }
+      const hat = new THREE.Group(); hat.position.y = 1.4; g.add(hat);
+      if (o.hat) { hat.add(mesh(new THREE.CylinderGeometry(.3, .3, .03, 18), mat(o.hat))); const c = mesh(new THREE.CylinderGeometry(.18, .2, .2, 16), mat(o.hat)); c.position.y = .1; hat.add(c); }
+      const arms = []; for (const z of [-.27, .27]) { const p = new THREE.Group(); p.position.set(0, .95, z); const a = mesh(new THREE.CylinderGeometry(.06, .055, .44, 8), mat(o.coat)); a.position.y = -.22; p.add(a); g.add(p); arms.push(p); }
+      g.userData = { legs, arms, hat, head, run(t, f = 14) { legs[0].rotation.z = .8 * Math.sin(t * f); legs[1].rotation.z = -.8 * Math.sin(t * f); arms[0].rotation.z = -.9 * Math.sin(t * f); arms[1].rotation.z = .9 * Math.sin(t * f); },
+        still() { legs.forEach(l => l.rotation.set(0, 0, 0)); arms.forEach(a => a.rotation.set(0, 0, 0)); } };
+      return g; }
+    const man = makeMan({ coat: '#2f5fd0', pants: '#2b2b38', hat: '#7a4a1f' }); man.scale.setScalar(1.6); scene.add(man);
+    const man2 = makeMan({ coat: '#e0b020', pants: '#3a2a20', hat: '#2b2b2b' }); man2.scale.setScalar(1.5); scene.add(man2);
+    const judge = makeMan({ coat: '#111111', pants: '#111111', wig: true, mouth: .3, mouthW: 1.3 }); judge.scale.setScalar(1.7); scene.add(judge);
+    const gavel = new THREE.Group(); { const h = mesh(new THREE.CylinderGeometry(.04, .04, .6, 8), mat('#7a4a1f')); h.rotation.z = Math.PI / 2; h.position.x = .3; gavel.add(h);
+      const hd = mesh(new THREE.CylinderGeometry(.11, .11, .32, 12), mat('#5a3214')); hd.position.x = .6; gavel.add(hd); } judge.userData.arms[1].add(gavel); gavel.position.set(0, -.44, 0); gavel.rotation.z = -Math.PI / 2;
+    // caballo de juguete
+    const horse = new THREE.Group(); scene.add(horse);
+    { const hm = mat('#8a5a2e'); const b = mesh(new THREE.BoxGeometry(1.6, .7, .6), hm); b.position.y = 1.2; horse.add(b);
+      for (const [x, z] of [[.6, .22], [.6, -.22], [-.6, .22], [-.6, -.22]]) { const l = mesh(new THREE.CylinderGeometry(.09, .08, .9, 8), hm); l.position.set(x, .45, z); horse.add(l); }
+      const n = mesh(new THREE.BoxGeometry(.35, .8, .35), hm); n.position.set(.85, 1.6, 0); n.rotation.z = -.5; horse.add(n);
+      const h = mesh(new THREE.BoxGeometry(.6, .3, .32), hm); h.position.set(1.15, 1.95, 0); horse.add(h);
+      for (const z of [-.17, .17]) { const e = mesh(new THREE.SphereGeometry(.07, 10, 8), mat('#ffffff'), false); e.position.set(1.2, 2.02, z); horse.add(e); const p = mesh(new THREE.SphereGeometry(.035, 8, 6), mat('#111'), false); p.position.set(1.25, 2.02, z * 1.1); horse.add(p); }
+      const mane = mesh(new THREE.BoxGeometry(.5, .12, .1), mat('#2a1a0e')); mane.position.set(.75, 1.95, 0); mane.rotation.z = -.5; horse.add(mane); }
+    const cart = new THREE.Group(); scene.add(cart);
+    { const w = mat('#9a5a2a'); const bed = mesh(new THREE.BoxGeometry(2.2, .3, 1.2), w); bed.position.y = .8; cart.add(bed);
+      for (const [x, z] of [[.8, .65], [.8, -.65], [-.8, .65], [-.8, -.65]]) { const wh = mesh(new THREE.TorusGeometry(.4, .07, 8, 20), mat('#3a2412')); wh.position.set(x, .45, z); cart.add(wh); }
+      for (let i = 0; i < 3; i++) { const b = mesh(new THREE.CylinderGeometry(.32, .32, .75, 14), mat('#c2742e')); b.position.set(-.6 + i * .6, 1.35, 0); cart.add(b); } }
+
+    // ---------- ayudas ----------
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k;
+    const look = new THREE.Vector3(), D = new THREE.Object3D();
+    function camAt(t, a, b, p0, p1, l0, l1, shake = 0) { const k = ease(seg(t, a, b));
+      cam.position.set(lerp(p0[0], p1[0], k) + shake * Math.sin(t * 61), lerp(p0[1], p1[1], k) + shake * .7 * Math.sin(t * 43), lerp(p0[2], p1[2], k)); look.set(lerp(l0[0], l1[0], k), lerp(l0[1], l1[1], k), lerp(l0[2], l1[2], k)); cam.lookAt(look); }
+    function drawDrops(t, on, wz, crest = 7) { DR.forEach((d, i) => { const u = (t * 1.3 + d.ph) % 1; if (!on) D.scale.setScalar(0); else { D.position.set(d.x, crest + Math.sin(u * Math.PI) * 1.4 - u * u * 4, wz + 2.6 + u * 3.5); D.scale.setScalar(d.s * (1 - u * .5)); }
+      D.updateMatrix(); drops.setMatrixAt(i, D.matrix); }); drops.instanceMatrix.needsUpdate = true; }
+    function resetFire() { fire.position.set(3.4, 0, -6); fire.rotation.set(0, 0, 0); fire.visible = false; }
+    function hideAll() { [man, man2, judge, horse, cart, house, court, wave, pool, gush].forEach(o => o.visible = false); city.visible = true; tank.visible = true; resetFire();
+      girders.forEach(g => { g.rotation.set(0, 0, 0); g.position.y = 6.1; }); tankPanels.forEach(h => h.rotation.set(0, 0, 0)); tank.userData.lid.position.y = 15.8; tank.userData.lid.rotation.set(0, 0, 0); tank.userData.lid.visible = true; tank.userData.rivets.visible = false; scene.background.set('#3fa9ff'); hemi.intensity = .7; sun.intensity = 1.25; }
+
+    function burst() { tankPanels.forEach((h, i) => { h.rotation.x = 1.0 + (i % 3) * .25; }); tank.userData.lid.visible = false; }
+    function renderAt(t) {
+      hideAll(); drawDrops(t, false, 0);
+      if (t < T.cut) {                       // S0a: a ras del suelo, el hombre corre hacia la cámara y la ola ya está encima
+        wave.visible = true; wave.position.set(0, 0, -9.5 + 2.4 * t); drawDrops(t, true, wave.position.z);
+        man.visible = man2.visible = true; man.position.set(.2, 0, lerp(-.6, 1.6, t / T.cut)); man.rotation.y = -Math.PI / 2; man.userData.run(t, 16);
+        { const h = seg(t, .15, 1.3); man.userData.hat.position.set(-1.1 * h, 1.4 + Math.sin(Math.PI * h * .8) * 1.3, .9 * h); man.userData.hat.rotation.set(h * 3, 0, h * 4); }
+        man2.position.set(-2.6, 0, lerp(-3, -1.6, t / T.cut)); man2.rotation.y = -Math.PI / 2 - .3; man2.userData.run(t + .3, 15);
+        const sh = .04 * Math.sin(t * 61) + .03 * Math.sin(t * 43); cam.position.set(.4 + sh, .9, lerp(6.6, 6.0, t / T.cut)); cam.lookAt(0, lerp(4.2, 4.8, t / T.cut), -4);
+      } else if (t < T.s1) {                 // S0b: desde lejos, la ola se traga la calle y lanza un carro
+        const u = t - T.cut; wave.visible = true; wave.position.set(0, 0, -4 + 6 * u); drawDrops(t, true, wave.position.z);
+        cart.visible = true; const k = seg(u, .25, 1.2); cart.position.set(1.2, k * 3.2 + Math.sin(Math.PI * k) * 1.5, 4 + k * 5); cart.rotation.set(k * 2.2, 0, k * 1.5);
+        man2.visible = true; man2.position.set(-1.5, 0, 6.5 + u * 3); man2.rotation.y = -Math.PI / 2 - .2; man2.userData.run(t, 18);
+        cam.position.set(lerp(5.4, 4.6, u / 1.6), lerp(3.2, 4.2, u / 1.6), lerp(24, 26, u / 1.6)); cam.lookAt(-.5, 4.2, lerp(2, 4, u / 1.6));
+      } else if (t < T.s2) {                 // S1: Boston, 1919: la calle tranquila y el tanque al fondo
+        man.visible = true; man.userData.still(); man.position.set(.6, 0, 8); man.rotation.y = Math.PI / 2; man.userData.hat.position.set(0, 1.4, 0); man.userData.hat.rotation.set(0, 0, 0);
+        horse.visible = cart.visible = true; horse.position.set(-1.8, 0, 2); horse.rotation.set(0, Math.PI / 2, 0); cart.position.set(-1.8, 0, 4.4); cart.rotation.set(0, Math.PI / 2, 0);
+        camAt(t, T.s1, T.s2, [2, 9, 26], [1.5, 7, 20], [0, 5, -20], [0, 6, -30]);
+      } else if (t < T.s3) {                 // S2: el tanque revienta y sale la melaza
+        const b = seg(t, T.burst, T.burst + .7), bb = ease(b);
+        tankPanels.forEach((h, i) => { h.rotation.x = bb * (1.0 + (i % 3) * .25); });
+        tank.userData.lid.position.y = 15.8 + bb * 9; tank.userData.lid.rotation.z = bb * 1.2;
+        const R = tank.userData.rivets; R.visible = true; for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2, u = Math.max(0, t - T.burst - (i % 7) * .03);
+          D.position.set(Math.cos(a) * (5.2 + u * 9), 3 + (i % 10) * 1.2 + u * 6 - u * u * 9, Math.sin(a) * (5.2 + u * 9)); D.scale.setScalar(t < T.burst ? 0 : 1); D.updateMatrix(); R.setMatrixAt(i, D.matrix); } R.instanceMatrix.needsUpdate = true;
+        gush.visible = t > T.burst; const g = ease(seg(t, T.burst, T.burst + 1.8)); gush.scale.set(1 + g * .9, 1 + g * 5, 1 + g * .9); gush.position.set(0, (1 + g * 5) / 2, -34);
+        pool.visible = t > T.burst + .5; pool.position.set(0, .22, -34 + 80 - seg(t, T.burst + .5, T.s3) * 60); pool.scale.set(1, .5, 1);
+        const shake = t > T.burst && t < T.burst + .6 ? .12 : 0;
+        camAt(t, T.s2, T.s3, [4.5, 4, -6], [5.2, 9, -1], [0, 8, -34], [0, 4, -30], shake);
+      } else if (t < T.s4) {                 // S3: más alta que una casa… y a 56 km/h
+        house.visible = true; wave.visible = true; const u = t - T.s3;
+        wave.position.set(0, 0, t < T.mph ? -14 + u * 1.6 : -14 + (T.mph - T.s3) * 1.6 + (t - T.mph) * 9); drawDrops(t, true, wave.position.z);
+        man2.visible = true; man2.position.set(-1.2, 0, lerp(-4, 6, seg(t, T.mph, T.s4))); man2.rotation.y = -Math.PI / 2; man2.userData.run(t, 18);
+        if (t < T.mph) camAt(t, T.s3, T.mph, [-4.5, 1.4, 7], [-4, 1.8, 6], [2, 4.2, -6], [2, 4.6, -6]);
+        else camAt(t, T.mph, T.s4, [0, 1.2, 14], [0, 1.4, 12], [0, 4.5, 0], [0, 4.5, 0], .05);
+      } else if (t < T.s5) {                 // S4: saca al cuartel de bomberos de sus cimientos y dobla el tren elevado
+        fire.visible = true; wave.visible = true; const u = t - T.s4;
+        if (t < T.twist) { wave.position.set(0, 0, -11 + u * 4.2); drawDrops(t, true, wave.position.z);
+          const k = ease(seg(t, T.knock + .4, T.knock + 1.6)); fire.position.set(3.4 + k * .8, k * .6, -6 + k * 3.2); fire.rotation.set(0, 0, -k * .28);
+          camAt(t, T.s4, T.twist, [-3, 3.5, 12], [-2.5, 4, 10], [3, 3, -5], [3.5, 3, -3]); }
+        else { wave.position.set(0, 0, -6 + (t - T.twist) * 4); drawDrops(t, true, wave.position.z); fire.visible = false;
+          girders.forEach((g, i) => { const z = g.position.z, hit = seg(wave.position.z + 2 - z, 0, 3); g.rotation.set(hit * .5 * Math.sin(i * 2.1 + 1), 0, hit * (.35 + .2 * Math.sin(i))); g.position.y = 6.1 - hit * 1.2; });
+          camAt(t, T.twist, T.s5, [2.5, 4.2, 9], [3, 5, 7], [-4.4, 5.5, 0], [-4.4, 5.2, -2]); }
+      } else if (t < T.s6) {  burst();      // S5: gente y caballos atrapados en la melaza
+        pool.visible = true; pool.position.set(0, .7, 0); pool.scale.set(1, 1, 1);
+        man.visible = horse.visible = true; man.userData.hat.position.set(0, 1.4, 0); man.userData.hat.rotation.set(0, 0, 0);
+        man.position.set(.3, -.55 + .04 * Math.sin(t * 9), 2.2); man.rotation.y = -Math.PI / 2; man.userData.arms.forEach((a, i) => { a.rotation.x = (i ? -1 : 1) * (2.4 + .5 * Math.sin(t * 9 + i)); });
+        horse.position.set(-1.8, -.6 + .05 * Math.sin(t * 7), -1.5); horse.rotation.set(0, Math.PI / 2 + .5, .08 * Math.sin(t * 6));
+        camAt(t, T.s5, T.s6, [.8, 2.1, 6.4], [.5, 1.9, 5.6], [0, 1.4, 0], [0, 1.3, 0]);
+      } else if (t < T.s7) {  burst();      // S6: murieron 21 personas (plano quieto y gris)
+        pool.visible = true; pool.position.set(0, .45, 0); pool.scale.set(1, 1, 1); fire.visible = true; fire.position.set(4.6, .4, -4); fire.rotation.set(0, 0, -.28);
+        girders.forEach((g, i) => { g.rotation.set(.3 * Math.sin(i * 2.1 + 1), 0, .4 + .2 * Math.sin(i)); g.position.y = 4.9; });
+        scene.background.set('#9aa6b2'); hemi.intensity = .5; sun.intensity = .7;
+        camAt(t, T.s6, T.s7, [0, 14, 22], [0, 15, 20], [0, 0, -6], [0, 0, -8]);
+      } else if (t < T.s8) {                 // S7: el juez culpa a la empresa
+        city.visible = false; tank.visible = false; court.visible = judge.visible = true; scene.background.set('#4a2a14');
+        judge.position.set(0, 2.2, -2.9); judge.rotation.y = -Math.PI / 2; judge.userData.still();
+        const hit = [T.blamed, T.blamed + .35, T.changed].some(h => t > h - .12 && t < h + .05); judge.userData.arms[1].rotation.z = hit ? 1.0 : 2.3 + .1 * Math.sin(t * 4);
+        camAt(t, T.s7, T.s8, [.6, 3.4, 8], [.3, 3.4, 6.6], [0, 3.6, -3], [0, 3.6, -3], hit ? .03 : 0);
+      } else {  burst();                      // S8: ¿lo conocías? (el hombre del principio, todo pegajoso, mira a la cámara)
+        pool.visible = true; pool.position.set(0, .7, 0); pool.scale.set(1, 1, 1);
+        man.visible = true; man.userData.still(); man.position.set(0, -.55, 2.2); man.rotation.y = -Math.PI / 2 + .25 * Math.sin(t * 2); man.userData.hat.position.set(0, 1.4, 0); man.userData.hat.rotation.set(0, 0, 0);
+        man.userData.arms[1].rotation.x = -2.0 - .3 * Math.sin(t * 5);
+        camAt(t, T.s8, T.end, [.5, 2.3, 6.8], [.3, 2.15, 6.0], [0, 1.3, 0], [0, 1.3, 0]);
+      }
+      sun.target.position.set(cam.position.x, 0, cam.position.z - 6); sun.position.set(cam.position.x - 8, 14, cam.position.z + 2);
+      renderer.render(scene, cam);
+    }
+    window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+    renderAt(0);
+
+    // ===== textos encima (una palabra o número grande; nunca una placa de título al principio) =====
+    const tl = gsap.timeline({ paused: true });
+    const show = (sel, a, b, s = 1.35) => { tl.fromTo(sel, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: .22, ease: 'back.out(2.2)' }, a); if (b) tl.to(sel, { opacity: 0, duration: .12 }, b - .12); };
+    const stamp = (sel, a, b) => { tl.fromTo(sel, { opacity: 0, scale: 1.8, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: .22, ease: 'back.out(2)' }, a); if (b) tl.to(sel, { opacity: 0, duration: .12 }, b - .12); };
+    show('#t-bos', T.s1 + .05, T.s2);
+    show('#t-gal', T.two, T.s3, 1.6); show('#t-gal2', T.two + .25, T.s3);
+    { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 2000000, duration: 1.1, ease: 'power2.out', onUpdate: () => { document.querySelector('#t-gal').textContent = Math.round(o.v).toLocaleString('en-US'); } }, T.two); }
+    show('#t-mph', T.mph, T.s4, 1.6); tl.to('#t-mph', { scale: 1.08, duration: .15, yoyo: true, repeat: 3 }, T.mph + .3);
+    tl.fromTo('#m-speed', { opacity: 0, x: 0 }, { opacity: .8, x: -260, duration: .4, ease: 'none' }, T.mph); tl.to('#m-speed', { x: -1200, duration: T.s4 - T.mph - .4, ease: 'none' }, T.mph + .4); tl.to('#m-speed', { opacity: 0, duration: .1 }, T.s4 - .1);
+    tl.fromTo('#m-grey', { opacity: 0 }, { opacity: 1, duration: .3 }, T.s6); tl.to('#m-grey', { opacity: 0, duration: .2 }, T.s7 - .2);
+    show('#t-21', T.s6 + .55, T.s7, 1.1);
+    stamp('#t-neg', T.blamed, T.s8); show('#t-rules', T.changed, T.s8);
+    show('#t-c', T.comment, null, 1.4); tl.to('#t-c', { scale: 1.07, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, T.comment + .3);
+    window.__timelines['mundo'] = tl;
+  </script>
+</template>
