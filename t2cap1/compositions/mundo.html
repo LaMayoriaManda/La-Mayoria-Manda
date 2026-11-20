@@ -1,0 +1,314 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffd9e6; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .src { position: absolute; left: 0; top: 0; width: 4px; height: 4px; opacity: .01; }
+    /* letrero de neón de la serie (marca del Cap 12) */
+    #root .neon { position: absolute; left: 110px; top: 170px; width: 860px; padding: 26px 0 18px; text-align: center; border-radius: 28px; background: #12091f; opacity: 0;
+      border: 8px solid #ffd23f; box-shadow: 0 0 40px #ffd23f, inset 0 0 30px rgba(255,210,63,.35); }
+    #root .neon b { display: block; font-size: 120px; line-height: 1; color: #ffd23f; text-shadow: 0 0 18px #ffb000, 0 0 42px #ff8a00; letter-spacing: 2px; white-space: nowrap; }
+    #root .neon i { display: block; font-style: normal; font-size: 44px; color: #ff6b9a; text-shadow: 0 0 12px #ff2d7a; margin-top: 8px; }
+    /* cómic en 2D encima del 3D */
+    #root .fx { position: absolute; font-family: "Bangers", "Archivo Black", sans-serif; color: #ffd23f; -webkit-text-stroke: 12px #16202e; paint-order: stroke fill; opacity: 0; white-space: nowrap; }
+    #root .dots { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle, rgba(22,32,46,.55) 28%, transparent 30%) 0 0 / 26px 26px;
+      -webkit-mask-image: radial-gradient(circle at 50% 55%, transparent 25%, #000 75%); mask-image: radial-gradient(circle at 50% 55%, transparent 25%, #000 75%); }
+    #root .lines { position: absolute; inset: -200px; opacity: 0;
+      background: repeating-conic-gradient(from 0deg at 50% 52%, rgba(255,255,255,.0) 0deg 6deg, rgba(255,255,255,.85) 6deg 7.2deg); -webkit-mask-image: radial-gradient(circle at 50% 52%, transparent 30%, #000 60%); mask-image: radial-gradient(circle at 50% 52%, transparent 30%, #000 60%); }
+    #root .impact { position: absolute; inset: 0; background: #fff; mix-blend-mode: difference; opacity: 0; }
+    #root .stamp { position: absolute; left: 90px; width: 900px; text-align: center; opacity: 0; }
+    #root .stamp span { display: inline-block; padding: 16px 40px 8px; border: 12px solid #e0282e; border-radius: 22px; color: #e0282e; background: rgba(255,255,255,.92);
+      font-family: "Bangers", "League Gothic", sans-serif; font-size: 150px; line-height: 1; }
+    #root .pill { position: absolute; left: 60px; width: 960px; text-align: center; opacity: 0; }
+    #root .pill span { display: inline-block; padding: 16px 34px 12px; border-radius: 40px; border: 7px solid #16202e; line-height: 1; white-space: nowrap; }
+    #root .big { position: absolute; left: 40px; width: 1000px; text-align: center; white-space: nowrap; line-height: .95; opacity: 0;
+      font-family: "League Gothic", sans-serif; color: #ffffff; -webkit-text-stroke: 14px #16202e; paint-order: stroke fill; }
+    #root .badge { position: absolute; left: 300px; top: 180px; width: 480px; text-align: center; opacity: 0; }
+    #root .badge span { display: inline-block; padding: 14px 34px 10px; background: #3ad16b; color: #16202e; border: 7px solid #16202e; border-radius: 20px; font-size: 60px; transform: rotate(-3deg); }
+    #root .opt { position: absolute; left: 70px; width: 940px; height: 132px; border-radius: 30px; border: 8px solid #16202e; background: #fffaf2; opacity: 0;
+      display: flex; align-items: center; box-shadow: 0 12px 0 #16202e; }
+    #root .opt b { flex: 0 0 132px; height: 116px; margin: 0 26px 0 0; border-radius: 22px 0 0 22px; display: flex; align-items: center; justify-content: center; font-size: 88px; color: #fff; -webkit-text-stroke: 8px #16202e; paint-order: stroke fill; }
+    #root .opt span { font-size: 50px; color: #16202e; line-height: 1.05; }
+  </style>
+  <!-- T2 Cap 1 (20 nov): animación mixta = mundo 3D dibujado (cel + contorno) + peones 2D de papel + monedas 3D de verdad + cómic 2D encima. -->
+  <div id="root" data-composition-id="mundo" data-width="1080" data-height="1920">
+    <div id="m-scene" class="clip layer" data-start="0" data-duration="43.6" data-layout-allow-overlap>
+      <img id="i-sweat" class="src" src="assets/img/you_sweat.png" alt="" />
+      <img id="i-wow" class="src" src="assets/img/you_wow.png" alt="" />
+      <img id="i-point" class="src" src="assets/img/you_point.png" alt="" />
+      <img id="i-happy" class="src" src="assets/img/you_happy.png" alt="" />
+      <img id="i-rlaugh" class="src" src="assets/img/rival_laugh.png" alt="" />
+      <img id="i-rhold" class="src" src="assets/img/rival_hold.png" alt="" />
+      <img id="i-rgive" class="src" src="assets/img/rival_give.png" alt="" />
+      <canvas id="m-gl" width="1080" height="1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></canvas>
+      <div id="m-lines" class="lines"></div>
+      <div id="m-dots" class="dots"></div>
+      <div id="neon" class="neon"><b id="neon-n">$1.000.000</b><i id="neon-s">EN MONEDAS DE 1¢</i></div>
+      <div id="fx1" class="fx" style="left:620px;top:560px;font-size:120px;transform:rotate(12deg)">¡CLINK!</div>
+      <div id="fx2" class="fx" style="left:90px;top:760px;font-size:96px;transform:rotate(-10deg)">¡CLINK!</div>
+      <div id="fx3" class="fx" style="left:120px;top:520px;font-size:210px;transform:rotate(-8deg)">¡CRASH!</div>
+      <div id="fx-ting" class="fx" style="left:560px;top:700px;font-size:130px;transform:rotate(10deg)">¡TING!</div>
+      <div id="fx-beep1" class="fx" style="left:620px;top:900px;font-size:100px;transform:rotate(8deg)">¡BIP BIP!</div>
+      <div id="fx-beep2" class="fx" style="left:120px;top:1060px;font-size:100px;transform:rotate(-8deg)">¡BIP BIP!</div>
+      <div id="fx-pum" class="fx" style="left:140px;top:560px;font-size:150px;transform:rotate(-10deg)">¡PUM! ¡PUM!</div>
+      <div id="fx-ja" class="fx" style="left:120px;top:420px;font-size:170px;transform:rotate(-6deg)">¡JA, JA, JA!</div>
+      <div id="fx-clonk" class="fx" style="left:300px;top:540px;font-size:170px;transform:rotate(-8deg)">¡CLONK!</div>
+      <div id="t-vend" class="stamp" style="top:620px"><span>¡VENDIDO!</span></div>
+      <div id="t-fin" class="stamp" style="top:520px"><span>¡SE ACABÓ!</span></div>
+      <div id="t-dato" class="badge"><span>DATO REAL</span></div>
+      <div id="t-25g" class="big" style="top:330px;font-size:250px;color:#ffd23f">2,5 g</div>
+      <div id="t-250" class="big" style="top:300px;font-size:200px;color:#ffd23f">250</div>
+      <div id="t-250b" class="big" style="top:490px;font-size:110px">TONELADAS</div>
+      <div id="t-2025" class="pill" style="top:330px"><span style="background:#ffd23f;color:#16202e;font-size:110px">2025</span></div>
+      <div id="t-cost" class="pill" style="top:560px"><span style="background:#ffffff;color:#16202e;font-size:62px">CADA 1¢ COSTABA <b style="color:#e0282e">3,7¢</b></span></div>
+      <div id="t-t2" class="pill" style="top:440px"><span style="background:#ff4f8b;color:#ffffff;font-size:76px">TEMPORADA 2</span></div>
+      <div id="t-hud" class="pill" style="top:600px"><span style="background:#16202e;color:#ffd23f;font-size:52px">LOS COMENTARIOS DECIDEN</span></div>
+      <div id="o-a" class="opt" style="top:720px"><b style="background:#ff4f4f">A</b><span>Fundirlas y vender el metal</span></div>
+      <div id="o-b" class="opt" style="top:880px"><b style="background:#4f8bff">B</b><span>Devolvérselas en su tienda… de a una</span></div>
+      <div id="o-c" class="opt" style="top:1040px"><b style="background:#3ad16b">C</b><span>Venderlas a coleccionistas</span></div>
+      <div id="o-d" class="opt" style="top:1200px"><b style="background:#ffb81f">D</b><span>Un tobogán de monedas y cobrar la entrada</span></div>
+      <div id="t-com" class="pill" style="top:1370px"><span style="background:#ffd23f;color:#16202e;font-size:72px">COMENTA TU LETRA ↓</span></div>
+      <div id="m-impact" class="impact"></div>
+    </div>
+  </div>
+  <script>
+    // ===== tiempos de la voz (voice/cuerpo_words.json, con tempo 1.08) =====
+    const T = { cut: 2.2, crash: 3.94, s1: 4.7, sold: 6.42, asi: 7.68, s2: 8.1, tr1: 10.04, tr2: 10.95, tr3: 11.63, s3: 12.3, rie: 13.35, s4: 15.08, g25: 16.96, scale: 18.3, ton: 19.89, whale: 21.15,
+      s5: 21.62, y2025: 22.03, stop: 23.61, cost: 25.02, s6: 26.9, mil: 28.77, manda: 30.61, s7: 31.5, oa: 32.70, ob: 34.71, oc: 37.09, od: 38.91, com: 42.27, end: 43.6 };
+
+    const cv = document.querySelector('#m-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputEncoding = THREE.sRGBEncoding;
+    const scene = new THREE.Scene(); scene.background = new THREE.Color('#7fd6ff');
+    const cam = new THREE.PerspectiveCamera(40, 1080 / 1920, .1, 200);
+    const hemi = new THREE.HemisphereLight('#ffffff', '#7a5a6a', .55); scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#fff4e0', 1.15); sun.position.set(-6, 12, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 }); scene.add(sun); scene.add(sun.target);
+    const redL = new THREE.PointLight('#ff3030', 0, 12); scene.add(redL);
+
+    // ---- mundo 3D "dibujado": sombreado de 3 tonos + contorno negro (casco invertido) ----
+    const ramp = new THREE.DataTexture(new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat);
+    ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+    const INK = new THREE.MeshBasicMaterial({ color: '#16202e', side: THREE.BackSide });
+    function toon(geo, color, ink = .045, parent = scene) {
+      const g = new THREE.Group(), m = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ color, gradientMap: ramp }));
+      m.castShadow = m.receiveShadow = true; g.add(m);
+      if (ink) { geo.computeBoundingBox(); const s = new THREE.Vector3(); geo.boundingBox.getSize(s);
+        const o = new THREE.Mesh(geo, INK); o.scale.set(1 + 2 * ink / Math.max(s.x, .01), 1 + 2 * ink / Math.max(s.y, .01), 1 + 2 * ink / Math.max(s.z, .01)); g.add(o); }
+      parent.add(g); return g; }
+    function signTex(text, bg, fg, w = 1024, h = 256, size = 150) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+      x.fillStyle = bg; x.fillRect(0, 0, w, h); x.font = `900 ${size}px "Archivo Black", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.lineWidth = 18; x.strokeStyle = '#16202e'; x.strokeText(text, w / 2, h / 2 + 8); x.fillStyle = fg; x.fillText(text, w / 2, h / 2 + 8);
+      const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; }
+    const sign = (text, bg, fg, w, h, parent) => { const hp = Math.round(2048 * h / w); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: signTex(text, bg, fg, 2048, hp, Math.round(hp * .72)) })); parent.add(m); return m; };
+
+    // escena: tu calle y tu casa
+    const home = new THREE.Group(); scene.add(home);
+    toon(new THREE.BoxGeometry(80, .2, 80), '#b9a7c9', 0, home).position.y = -.1;
+    toon(new THREE.BoxGeometry(80, .22, 10), '#5c5470', 0, home).position.set(0, -.08, 8);
+    const house = new THREE.Group(); home.add(house); house.position.set(0, 0, -3.2);
+    toon(new THREE.BoxGeometry(5.2, 4.2, 3.6), '#ff7aa8', .06, house).position.y = 2.1;
+    { const r = toon(new THREE.ConeGeometry(4.1, 2.2, 4), '#7a2f5a', .06, house); r.position.y = 5.3; r.rotation.y = Math.PI / 4; }
+    const door = toon(new THREE.BoxGeometry(1.3, 2.3, .15), '#5a2d14', .04, house); door.position.set(0, 1.15, 1.82);
+    for (const x of [-1.7, 1.7]) toon(new THREE.BoxGeometry(1.1, 1.1, .12), '#bfefff', .04, house).position.set(x, 2.7, 1.82);
+    const rhouse = new THREE.Group(); home.add(rhouse); rhouse.position.set(-1.5, 0, 17); rhouse.rotation.y = Math.PI;
+    toon(new THREE.BoxGeometry(7, 7, 4), '#9a6bff', .06, rhouse).position.y = 3.5;
+    toon(new THREE.BoxGeometry(2.8, 2.0, .2), '#ffe9a8', .05, rhouse).position.set(1, 4.6, 2.05);
+    toon(new THREE.BoxGeometry(3.4, .35, .7), '#5a3a9a', .05, rhouse).position.set(1, 3.45, 2.2);
+    for (let i = 0; i < 8; i++) { const tr = toon(new THREE.CylinderGeometry(.18, .22, 1.6, 8), '#7a5a3a', .03, home); const x = (i % 2 ? 1 : -1) * (9 + (i % 3) * 3), z = -6 + Math.floor(i / 2) * 6; tr.position.set(x, .8, z);
+      toon(new THREE.SphereGeometry(1.1, 12, 10), '#4fbf6a', .04, home).position.set(x, 2.3, z); }
+    function makeTruck() { const truck = new THREE.Group(); home.add(truck);
+      toon(new THREE.BoxGeometry(2.2, 2, 2.4), '#ffd23f', .05, truck).position.set(0, 1.5, 2.4);
+      toon(new THREE.BoxGeometry(1.8, .9, .1), '#bfefff', .03, truck).position.set(0, 2, 3.62);
+      for (const [x, z] of [[-1.15, 2.3], [1.15, 2.3], [-1.15, -1.5], [1.15, -1.5]]) { const w = toon(new THREE.CylinderGeometry(.6, .6, .45, 20), '#2a2a36', .04, truck); w.position.set(x, .6, z); w.rotation.z = Math.PI / 2; }
+      const bed = new THREE.Group(); bed.position.set(0, 1.2, -2.6); truck.add(bed);
+      toon(new THREE.BoxGeometry(2.6, 1.6, 4.6), '#ff9a2e', .05, bed).position.set(0, .8, 2.3);
+      const load = toon(new THREE.SphereGeometry(1.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), '#c8743a', 0, bed); load.position.set(0, 1.5, 2.3); load.scale.set(.75, .5, 1.3);
+      truck.userData = { bed }; return truck; }
+    const trucks = [makeTruck(), makeTruck(), makeTruck()];
+
+    // escena: el banco
+    const bankSet = new THREE.Group(); scene.add(bankSet);
+    toon(new THREE.BoxGeometry(60, .2, 60), '#d8d0c0', 0, bankSet).position.y = -.1;
+    toon(new THREE.BoxGeometry(9, 6.5, 4), '#8fb3d9', .06, bankSet).position.set(0, 3.25, -3);
+    toon(new THREE.BoxGeometry(10, 1, 4.6), '#5c7aa0', .06, bankSet).position.set(0, 7, -3);
+    for (const x of [-3.4, -1.7, 1.7, 3.4]) toon(new THREE.CylinderGeometry(.32, .36, 5.6, 14), '#f4efe4', .04, bankSet).position.set(x, 2.8, -.5);
+    toon(new THREE.BoxGeometry(2, 3.2, .2), '#3a2a5a', .04, bankSet).position.set(0, 1.6, -.95);
+    const signA = sign('BANCO', '#ffffff', '#2f6fb3', 9.6, 1.1, bankSet, 150); signA.position.set(0, 7.05, -.66);
+    const signB = sign('SU BANCO', '#9a6bff', '#ffd23f', 9.6, 1.1, bankSet, 150); signB.position.set(0, 7.05, -.65);
+
+    // escena: la balanza (dato real)
+    const scaleSet = new THREE.Group(); scene.add(scaleSet);
+    toon(new THREE.BoxGeometry(60, .2, 60), '#3a2a5a', 0, scaleSet).position.y = -.1;
+    toon(new THREE.CylinderGeometry(1.4, 1.8, .6, 24), '#ffd23f', .05, scaleSet).position.y = .3;
+    toon(new THREE.CylinderGeometry(.22, .22, 6, 14), '#ffd23f', .05, scaleSet).position.y = 3.3;
+    const beam = new THREE.Group(); beam.position.y = 6.3; scaleSet.add(beam);
+    toon(new THREE.BoxGeometry(9, .35, .35), '#ffb81f', .05, beam);
+    const pans = [-4.2, 4.2].map(x => { const p = new THREE.Group(); p.position.x = x; beam.add(p);
+      for (const s of [-1, 1]) { const c = toon(new THREE.CylinderGeometry(.03, .03, 2.6, 6), '#16202e', 0, p); c.position.set(s * .9, -1.3, 0); c.rotation.z = s * -.33; }
+      const dish = toon(new THREE.CylinderGeometry(1.9, 1.5, .3, 28), '#ffd23f', .05, p); dish.position.y = -2.6; return p; });
+    const pile = toon(new THREE.ConeGeometry(1.7, 2.2, 30), '#c8743a', .04, pans[0]); pile.position.y = -1.35;
+    const whale = new THREE.Group(); pans[1].add(whale); whale.position.y = -1.2; whale.scale.setScalar(1.25);
+    { const b = toon(new THREE.SphereGeometry(1, 24, 16), '#3a7bd5', .05, whale); b.scale.set(1.9, .85, .9);
+      const belly = toon(new THREE.SphereGeometry(.95, 20, 12), '#bfe3ff', 0, whale); belly.scale.set(1.7, .55, .85); belly.position.y = -.25;
+      const tail = toon(new THREE.ConeGeometry(.6, 1.2, 4), '#3a7bd5', .04, whale); tail.position.set(-2.2, .35, 0); tail.rotation.z = Math.PI / 2 + .5;
+      for (const z of [-.8, .8]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' })); e.position.set(1.15, .25, z * .62); whale.add(e);
+        const p = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 6), new THREE.MeshBasicMaterial({ color: '#111' })); p.position.set(1.22, .25, z * .66); whale.add(p); } }
+
+    // escena: la máquina de hacer centavos
+    const pressSet = new THREE.Group(); scene.add(pressSet);
+    toon(new THREE.BoxGeometry(60, .2, 60), '#5a6070', 0, pressSet).position.y = -.1;
+    toon(new THREE.BoxGeometry(3.2, 4.6, 2.6), '#4f8bff', .06, pressSet).position.set(0, 2.3, -1.2);
+    toon(new THREE.BoxGeometry(3.6, .7, 3), '#2f5fb3', .06, pressSet).position.set(0, 5, -1.2);
+    const piston = toon(new THREE.CylinderGeometry(.5, .5, 1.6, 18), '#c9ccd1', .04, pressSet); toon(new THREE.BoxGeometry(3.6, .6, 1.2), '#2f5fb3', .05, pressSet).position.set(2.4, 4.4, .9);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(.35, 16, 10), new THREE.MeshBasicMaterial({ color: '#3ad16b' })); lamp.position.set(1.2, 5.6, 0); pressSet.add(lamp);
+    toon(new THREE.BoxGeometry(9, .4, 1.4), '#2a2a36', .05, pressSet).position.set(3, .9, .9);
+    const mintSign = sign('U.S. MINT', '#ffffff', '#16202e', 2.8, .7, pressSet, 140); mintSign.position.set(0, 3.6, .11);
+
+    // ---- monedas 3D "de verdad" (cobre metálico) ----
+    const coinMat = new THREE.MeshStandardMaterial({ color: '#d0803f', metalness: .75, roughness: .28, emissive: '#3a1606' });
+    const NC = 900, coins = new THREE.InstancedMesh(new THREE.CylinderGeometry(.19, .19, .035, 18), coinMat, NC); coins.castShadow = true; coins.frustumCulled = false; scene.add(coins);
+    let seed = 2025; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const C = []; for (let i = 0; i < NC; i++) C.push({ x: rnd(), z: rnd(), d: rnd(), sx: rnd() * 6, sy: rnd() * 6, sz: rnd() * 6, b: rnd() });
+    const mound = toon(new THREE.ConeGeometry(1, 1, 40, 1, true), '#c8743a', .03); mound.children[0].material = coinMat;
+    const faceTex = signTex('1¢', '#d0803f', '#ffe0b0', 512, 512, 260); faceTex.center.set(.5, .5); faceTex.rotation = Math.PI / 2;
+    const bigCoin = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, .25, 64), [coinMat, new THREE.MeshStandardMaterial({ map: faceTex, metalness: .6, roughness: .3, emissive: '#2a0e04' }), new THREE.MeshStandardMaterial({ map: faceTex, metalness: .6, roughness: .3, emissive: '#2a0e04' })]);
+    bigCoin.castShadow = true; scene.add(bigCoin);
+    const flick = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, .035, 18), coinMat); scene.add(flick);
+    const D = new THREE.Object3D();
+    const hideCoins = (from = 0) => { for (let i = from; i < NC; i++) { D.scale.setScalar(0); D.updateMatrix(); coins.setMatrixAt(i, D.matrix); } coins.instanceMatrix.needsUpdate = true; };
+
+    // ---- peones 2D como recortes de papel (borde blanco + sombra real) ----
+    function paper(img, h) {
+      const pad = 22, w = img.naturalWidth, hh = img.naturalHeight, c = document.createElement('canvas'); c.width = w + pad * 2; c.height = hh + pad * 2; const x = c.getContext('2d');
+      for (let a = 0; a < 24; a++) x.drawImage(img, pad + Math.cos(a / 24 * 6.283) * 14, pad + Math.sin(a / 24 * 6.283) * 14);
+      x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fffaf2'; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = 'source-over'; x.drawImage(img, pad, pad);
+      const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding; const aspect = c.width / c.height;
+      const g = new THREE.Group(), geo = new THREE.PlaneGeometry(h * aspect, h); geo.translate(0, h / 2 - h * .02, 0);
+      const front = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, alphaTest: .5, side: THREE.DoubleSide }));
+      front.castShadow = true; front.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: .5 }); g.add(front);
+      const back = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#d8cfc2', alphaMap: tex, alphaTest: .5 })); back.position.z = -.03; g.add(back);
+      return g; }
+    const P = {};
+    function cut(id, h, key = id) { if (P[key]) return P[key]; const im = document.querySelector('#' + id); if (!im || !im.complete || !im.naturalWidth) return null; P[key] = paper(im, h); scene.add(P[key]); return P[key]; }
+    function show(p, x, y, z, ry = 0, s = 1) { if (!p) return; p.visible = true; p.position.set(x, y, z); p.rotation.set(0, ry, 0); p.scale.setScalar(s); }
+
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k;
+    const twos = t => Math.floor(t * 12) / 12;   // los personajes se mueven "a dos" (stop-motion), la cámara no
+    const look = new THREE.Vector3();
+    function camAt(t, a, b, p0, p1, l0, l1, shake = 0) { const k = ease(seg(t, a, b));
+      cam.position.set(lerp(p0[0], p1[0], k) + shake * Math.sin(t * 61), lerp(p0[1], p1[1], k) + shake * .6 * Math.sin(t * 43), lerp(p0[2], p1[2], k)); look.set(lerp(l0[0], l1[0], k), lerp(l0[1], l1[1], k), lerp(l0[2], l1[2], k)); cam.lookAt(look); }
+    function setMound(x, h, z, w = 1.2, d = .9) { mound.visible = h > .01; mound.position.set(x, h / 2, z); mound.scale.set(Math.max(.2, h * w), Math.max(.01, h), Math.max(.2, h * d)); }
+    function truckDump(tr, t, t0, x, z, ry) { tr.visible = true; tr.position.set(x, 0, z); tr.rotation.y = ry; tr.userData.bed.rotation.x = .95 * ease(seg(t, t0, t0 + .6)); }
+
+    function renderAt(t) {
+      const ids = { sweat: cut('i-sweat', 3.2), wow: cut('i-wow', 3.2), point: cut('i-point', 3.2), happy: cut('i-happy', 3.2), laugh: cut('i-rlaugh', 4.2), hold: cut('i-rhold', 4.2), give: cut('i-rgive', 4.2),
+        win: cut('i-sweat', 1.3, 'win'), rwin: cut('i-rlaugh', 2.6, 'rwin') };
+      Object.values(ids).forEach(p => p && (p.visible = false));
+      [home, bankSet, scaleSet, pressSet, bigCoin, flick, mound, ...trucks].forEach(o => o.visible = false); hideCoins();
+      scene.background.set('#7fd6ff'); hemi.intensity = .55; sun.intensity = 1.15; redL.intensity = 0; door.rotation.set(0, 0, 0);
+      const q = twos(t);
+      if (t < T.cut) {                     // S0a: de cerca, te llueven centavos en la cabeza
+        home.visible = true; const me = q < 1.1 ? ids.sweat : ids.wow;
+        if (me) { me.visible = true; me.position.set(0, Math.abs(Math.sin(q * 9)) * .06, 1.2); me.rotation.set(0, .08 * Math.sin(q * 7), .04 * Math.sin(q * 11)); }
+        for (let i = 0; i < 420; i++) { const c = C[i];
+          const u = (t * 1.3 + c.d) % 1.6, side = c.x < .5 ? -1 : 1, x = side * (.75 + Math.abs(c.x - .5) * 4.4) * (c.z < .45 ? .55 : 1), z = c.z < .45 ? -.2 - c.z * 2 : 1.2 + (c.z - .45) * 1.2,
+            fall = 9 - u * u * 8.8, floor = .02 + c.b * .2 * seg(t, 0, T.cut), y = Math.max(floor, fall), landed = fall <= floor;
+          D.position.set(x, y, z); D.rotation.set(landed ? .1 : c.sx + t * 9, c.sy, landed ? 0 : c.sz + t * 7); D.scale.setScalar(1); D.updateMatrix(); coins.setMatrixAt(i, D.matrix); }
+        coins.instanceMatrix.needsUpdate = true; setMound(0, .25 + .5 * seg(t, 0, T.cut), 1.3, 9.6, 6.4);
+        cam.position.set(.15 + .02 * Math.sin(t * 47), lerp(2.2, 2.05, t / T.cut), lerp(7.2, 6.3, t / T.cut)); cam.lookAt(0, 2.2, 0);
+      } else if (t < T.s1) {               // S0b: el camión vuelca una montaña de centavos en tu puerta
+        home.visible = true; const u = t - T.cut, tr = trucks[0]; truckDump(tr, t, T.cut, 2.2, 4.6, -.35);
+        const mh = 3.4 * ease(seg(t, T.crash - .5, T.s1)); setMound(.7, mh, -.5, 1.1, .95);
+        for (let i = 0; i < NC; i++) { const c = C[i]; const st = T.cut + .45 + c.d * 1.6, v = t - st;
+          if (v < 0) D.scale.setScalar(0); else { const sx = 3.1 - v * (2.9 + c.sx * .25), sy = 2.8 + v * 1.6 - v * v * 7, sz = 2.0 - v * (3.2 + c.sz * .25);
+            D.position.set(sx + (c.x - .5) * 1.4, Math.max(.05 + c.b * mh, sy), sz + (c.z - .5) * 1.6); D.rotation.set(c.sx + t * 8, c.sy, c.sz + t * 6); D.scale.setScalar(1); }
+          D.updateMatrix(); coins.setMatrixAt(i, D.matrix); }
+        coins.instanceMatrix.needsUpdate = true;
+        const sh = t > T.crash && t < T.crash + .3 ? .08 : 0; camAt(t, T.cut, T.s1, [-4.6, 1.2, 12], [-5.4, 1.6, 13.4], [1, 2.6, 0], [1, 2.6, 0], sh);
+      } else if (t < T.s2) {               // S1: el de enfrente compró tu banco… y te paga así
+        bankSet.visible = true; scene.background.set('#ffe9a8'); signA.visible = t < T.sold; signB.visible = t >= T.sold;
+        const r = t < T.asi - .3 ? ids.hold : (t < T.asi + .4 ? ids.give : ids.laugh); show(r, 0, Math.abs(Math.sin(q * 8)) * .05, 1.4, .06 * Math.sin(q * 6));
+        if (t > T.asi - .1) { flick.visible = true; const v = t - T.asi + .1; flick.position.set(.4 + v * .3, 2.6 + v * 3 - v * v * 4.5, 1.6 + v * 4.6); flick.rotation.set(t * 20, 0, t * 9); }
+        camAt(t, T.s1, T.s2, [0, 2.8, 18], [.3, 2.8, 15.8], [0, 4.6, -1], [0, 4.2, 0], t > T.sold && t < T.sold + .25 ? .05 : 0);
+      } else if (t < T.s3) {               // S2: cien millones de monedas: un camión… y otro… y otro (desde arriba)
+        home.visible = true;
+        [T.tr1, T.tr2, T.tr3].forEach((a, i) => { const tr = trucks[i], k = ease(seg(t, a - .7, a)); tr.visible = t > a - .7; tr.position.set(lerp(26, 3 + i * 3.4, k), 0, 4.3 - i * .2); tr.rotation.y = -Math.PI / 2; tr.userData.bed.rotation.x = .95 * ease(seg(t, a + .2, a + .7)); });
+        setMound(.5, 1.5 + 2.2 * seg(t, T.s2, T.s3), -.4, 1.2, 1);
+        camAt(t, T.s2, T.s3, [2, 22, 18], [3, 19, 15], [2, 0, 0], [3, 0, 0]);
+      } else if (t < T.s4) {               // S3: tu puerta ya no abre… y él se ríe desde su ventana
+        home.visible = true;
+        if (t < T.rie) { setMound(0, 1.7, -.7, 1.6, .8); door.rotation.set(0, .04 * Math.sin(t * 40), 0); show(ids.win, 1.7, 2.1, -1.32);
+          camAt(t, T.s3, T.rie, [2.4, 2.3, 7.4], [2.0, 2.3, 6.4], [.7, 1.9, -1.4], [.8, 2.0, -1.4], .015); }
+        else { show(ids.rwin, -2.5, 3.0 + Math.abs(Math.sin(q * 10)) * .1, 14.6, Math.PI);
+          camAt(t, T.rie, T.s4, [-2.5, 4.4, 9.6], [-2.5, 4.3, 10.6], [-2.5, 4.3, 15], [-2.5, 4.3, 15]); }
+      } else if (t < T.s5) {               // S4: dato real: 2,5 g… 250 toneladas… más que una ballena azul
+        if (t < T.scale) { scene.background.set('#2b1d3a'); hemi.intensity = .8; bigCoin.visible = true; bigCoin.position.set(0, 2.6, 0); bigCoin.rotation.order = 'YXZ'; bigCoin.rotation.set(Math.PI / 2 - .15, .45 * Math.sin((t - T.s4) * 2.4), 0);
+          camAt(t, T.s4, T.scale, [0, 2.8, 8.4], [0, 2.7, 7.2], [0, 2.4, 0], [0, 2.4, 0]); }
+        else { scaleSet.visible = true; scene.background.set('#2b1d3a'); hemi.intensity = .8;
+          const k = ease(seg(t, T.whale - .15, T.whale + .5)), wob = t > T.whale ? .03 * Math.sin((t - T.whale) * 18) * Math.exp(-(t - T.whale) * 3) : 0, a = lerp(-.12, .26, k) + wob;
+          beam.rotation.z = a; pans.forEach(p => p.rotation.z = -a);
+          camAt(t, T.scale, T.s5, [0, 4.4, 27], [0, 4.2, 25], [0, 3.6, 0], [0, 3.4, 0], t > T.whale && t < T.whale + .25 ? .06 : 0); }
+      } else if (t < T.s6) {               // S5: en 2025 dejaron de fabricarlos (la máquina se apaga)
+        pressSet.visible = true; scene.background.set('#ffd9e6');
+        const running = t < T.stop, ph = running ? (t * 4) % 1 : 0; piston.position.set(3.2, running ? 3.1 - Math.abs(Math.sin(ph * Math.PI)) * 1.4 : 3.4, .9);
+        lamp.material.color.set(running ? '#3ad16b' : '#ff3030'); redL.intensity = running ? 0 : 1.6 + .6 * Math.sin(t * 12); redL.position.set(1.2, 5.6, 1);
+        for (let i = 0; i < 40; i++) { const c = C[i]; const x = ((t - T.s5) * 2.2 + i * .25) % 9, stopped = !running && ((T.stop - T.s5) * 2.2 + i * .25) % 9 < x;
+          const xx = running ? x : ((T.stop - T.s5) * 2.2 + i * .25) % 9; D.position.set(-1.5 + xx, 1.15, .9 + (c.z - .5) * .6); D.rotation.set(0, c.sy, 0); D.scale.setScalar(1); D.updateMatrix(); coins.setMatrixAt(i, D.matrix); }
+        coins.instanceMatrix.needsUpdate = true;
+        camAt(t, T.s5, T.s6, [5.5, 3.6, 13], [4, 3.4, 11], [1.8, 2.8, 0], [1.6, 3, 0], t > T.stop && t < T.stop + .2 ? .05 : 0);
+      } else if (t < T.s7) {               // S6: temporada 2: del millón a los mil millones (tú, arriba de la montaña de centavos)
+        home.visible = true; setMound(0, 4.2, -.2, 1.5, 1.2); show(q < T.mil ? ids.happy : ids.wow, 0, 4.1 + Math.abs(Math.sin(q * 7)) * .25, -.2, .1 * Math.sin(q * 5));
+        for (let i = 0; i < 140; i++) { const c = C[i], u = (t * .9 + c.d) % 1.4, sd = c.x < .5 ? -1 : 1; D.position.set(sd * (1.2 + Math.abs(c.x - .5) * 9 * u), 4.3 + u * 6 - u * u * 6.5, -.2 + (c.z - .5) * 4 * u); D.rotation.set(c.sx + t * 7, c.sy, c.sz + t * 5); D.scale.setScalar(1); D.updateMatrix(); coins.setMatrixAt(i, D.matrix); }
+        coins.instanceMatrix.needsUpdate = true;
+        camAt(t, T.s6, T.s7, [0, 5.2, 13], [1.2, 5.6, 10], [0, 5.6, -.2], [0, 5.8, -.2]);
+      } else {                             // S7: ¿qué haces con tus monedas? (las 4 opciones)
+        home.visible = true; setMound(0, 4.2, -.2, 1.5, 1.2); show(q < T.com ? ids.point : ids.wow, .2, 4.1 + Math.abs(Math.sin(q * 5)) * .1, -.2, -.2 + .08 * Math.sin(q * 3));
+        const a = (t - T.s7) * .045; camAt(t, T.s7, T.end, [Math.sin(a) * 15, 3.6, Math.cos(a) * 15], [Math.sin(a) * 13, 3.8, Math.cos(a) * 13], [0, 3.6, -.2], [0, 3.8, -.2]);
+        cam.position.set(Math.sin(a) * lerp(13, 11, seg(t, T.s7, T.end)), 6.4, Math.cos(a) * lerp(13, 11, seg(t, T.s7, T.end))); cam.lookAt(0, 3.6, -.2);
+      }
+      sun.target.position.set(cam.position.x, 0, cam.position.z - 8); sun.position.set(cam.position.x - 6, 12, cam.position.z + 2);
+      renderer.render(scene, cam);
+    }
+    window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+    renderAt(0);
+
+    // ===== capa 2D: neón, cómic, datos, opciones =====
+    const tl = gsap.timeline({ paused: true }), $ = s => document.querySelector(s);
+    const pop = (sel, a, b, s = 1.6) => { tl.fromTo(sel, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: .1, ease: 'back.out(3)' }, a); if (b) tl.to(sel, { opacity: 0, duration: .08 }, b - .08); };
+    const stamp = (sel, a, b) => { tl.fromTo(sel, { opacity: 0, scale: 1.9, rotation: -16 }, { opacity: 1, scale: 1, rotation: -6, duration: .18, ease: 'back.out(2)' }, a); if (b) tl.to(sel, { opacity: 0, duration: .1 }, b - .1); };
+    const impact = a => { tl.fromTo('#m-impact', { opacity: 0 }, { opacity: 1, duration: .001, immediateRender: false }, a).to('#m-impact', { opacity: 0, duration: .001 }, a + .067);
+      tl.fromTo('#m-dots', { opacity: 0 }, { opacity: .85, duration: .05, immediateRender: false }, a).to('#m-dots', { opacity: 0, duration: .3 }, a + .4); };
+    const count = (a, dur, from, to, fmt) => { const o = { v: from }; tl.fromTo(o, { v: from }, { v: to, duration: dur, ease: 'power2.out', immediateRender: false, onUpdate: () => { $('#neon-n').textContent = fmt(o.v); } }, a); };
+    const fmt = v => '$' + Math.round(v).toLocaleString('de-DE');
+    // S0
+    tl.set('#neon', { opacity: 1 }, 0); tl.fromTo('#neon', { y: 0 }, { y: -6, duration: .06, yoyo: true, repeat: 7 }, .3); tl.to('#neon', { opacity: 0, duration: .05 }, T.cut - .05);
+    pop('#fx1', .35, .85); pop('#fx2', 1.2, 1.8);
+    tl.fromTo('#m-dots', { opacity: 0 }, { opacity: .9, duration: .05 }, .35); tl.to('#m-dots', { opacity: 0, duration: .25 }, .65);
+    impact(T.crash); tl.fromTo('#m-lines', { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 8, duration: .5 }, T.crash); tl.to('#m-lines', { opacity: 0, duration: .2 }, T.s1 - .2);
+    pop('#fx3', T.crash, T.s1, 2.2);
+    // S1
+    stamp('#t-vend', T.sold, T.asi - .2); impact(T.sold); pop('#fx-ting', T.asi, T.s2);
+    // S2: contador de monedas en el neón
+    tl.set('#neon-s', { textContent: 'MONEDAS DE 1¢' }, T.s2); tl.fromTo('#neon', { opacity: 0 }, { opacity: 1, duration: .1, immediateRender: false }, T.s2); tl.to('#neon', { opacity: 0, duration: .08 }, T.s3 - .08);
+    count(T.s2 + .05, 1.4, 0, 100000000, v => Math.round(v).toLocaleString('de-DE'));
+    pop('#fx-beep1', T.tr2 - .1, T.tr2 + .55); pop('#fx-beep2', T.tr3 - .1, T.s3);
+    // S3
+    pop('#fx-pum', T.s3 + .15, T.rie); pop('#fx-ja', T.rie + .1, T.s4, 1.9); impact(T.rie + .1);
+    // S4 dato real
+    pop('#t-dato', T.s4, T.s5, 1.3); pop('#t-25g', T.g25, T.scale, 1.7);
+    pop('#t-250', T.ton - .4, T.s5, 1.7); pop('#t-250b', T.ton, T.s5); pop('#fx-clonk', T.whale + .05, T.s5, 2); impact(T.whale + .05);
+    // S5 máquina
+    pop('#t-2025', T.y2025, T.s6, 1.5); stamp('#t-fin', T.stop, T.cost); impact(T.stop); pop('#t-cost', T.cost, T.s6, 1.3);
+    // S6 temporada 2
+    tl.set('#neon-s', { textContent: 'DEL MILLÓN A LOS MIL MILLONES' }, T.s6); tl.set('#neon-n', { textContent: '$1.000.000' }, T.s6);
+    tl.fromTo('#neon', { opacity: 0 }, { opacity: 1, duration: .1, immediateRender: false }, T.s6); tl.to('#neon', { opacity: 0, duration: .08 }, T.s7 - .08);
+    tl.set('#neon-n', { fontSize: '100px' }, T.mil - .5); count(T.mil - .5, 1.2, 1000000, 1000000000, fmt); pop('#t-t2', T.s6 + .05, T.s7, 1.6); pop('#t-hud', T.manda - .3, T.s7, 1.3);
+    tl.fromTo('#m-lines', { opacity: 0 }, { opacity: .8, duration: .2, immediateRender: false }, T.mil); tl.to('#m-lines', { opacity: 0, duration: .3 }, T.s7 - .3);
+    // S7 opciones
+    [['#o-a', T.oa], ['#o-b', T.ob], ['#o-c', T.oc], ['#o-d', T.od]].forEach(([s, a]) => tl.fromTo(s, { opacity: 0, x: -120, rotation: -3 }, { opacity: 1, x: 0, rotation: 0, duration: .22, ease: 'back.out(2)' }, a - .05));
+    pop('#t-com', T.com, null, 1.5); tl.to('#t-com', { scale: 1.08, duration: .2, yoyo: true, repeat: 5, ease: 'sine.inOut' }, T.com + .25);
+    window.__timelines['mundo'] = tl;
+  </script>
+</template>
