@@ -3,7 +3,7 @@
 First video made with the first-second rules of ESTUDIO_SHORTS.md 19.3 (voice starts on frame 0 with the strong moment, action up close, no title card, new shot at 1.5 s, saturated colours). 3-second test approved by the owner on Nov 19 ("Sí, hazlos"); side by side in `pruebas/comparacion_3s.mp4`.
 Voice: Mako (AI Studio), 2nd take (the 1st skipped the court sentence): F0 160 Hz, 18.4 st range (Emus EN: 139 Hz, 18.9 st). 31.0 s.
 File: `sueltos/melaza-en/out/final.mp4` · light: `out/subir.mp4` (2000k) · thumbnail: `out/miniatura.jpg` (frame 0).
-**Scheduled: https://youtube.com/shorts/h_9Yt7YW2hc — Nov 20, 2026, 4:00 pm Caracas (GMT-4)**, uploaded Nov 19 ~11:40 pm with thumbnail, "not made for kids" (checked), AI "No", no paid promotion, language English, Entertainment. Pinned comment: pending (the video has to be public first).
+**Published: https://youtube.com/shorts/h_9Yt7YW2hc — Nov 20, 2026, ~12:20 am Caracas** (it was scheduled for 4 pm; the owner: "súbelos ya, tú sabes que yo nunca los programo"), uploaded Nov 19 ~11:40 pm with thumbnail, "not made for kids" (checked), AI "No", no paid promotion, language English, Entertainment. Pinned comment posted and pinned as @TheMajorityRules; account switched back to LaMayoriaManda.
 
 ## Checked facts (Nov 19)
 - Jan 15, 1919, Boston's North End: a storage tank collapsed and more than two million gallons of molasses (2.3 million per some sources) flowed through the streets (Britannica; History.com; boston.gov).

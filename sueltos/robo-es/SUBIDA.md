@@ -3,7 +3,7 @@
 Primer video en español con las reglas del primer segundo de ESTUDIO_SHORTS.md 19.3 (voz con el momento fuerte en el cuadro 0, acción de cerca, sin placa de título, plano nuevo antes de los 2,5 s, colores fuertes). Prueba de 3 s aprobada por el dueño el 19 nov ("Sí, hazlos"); lado a lado en `pruebas/comparacion_3s.mp4`.
 Voz: Mako (AI Studio), F0 157 Hz y 21,9 st de rango (Emúes ES rehecha: 137 Hz, 17,8 st); silencios acortados a 0,25 s y tempo 1,08. 36,5 s.
 Archivo: `sueltos/robo-es/out/final.mp4` · liviano: `out/subir.mp4` (2000k) · miniatura: `out/miniatura.jpg` (cuadro 0).
-**Programado: https://youtube.com/shorts/PtD0l0yy0mI — 21 nov 2026, 4:00 p. m. de Caracas (GMT-4)**, subido el 19 nov ~11:45 p. m. con miniatura, "No es para niños" (comprobado), IA "No", sin promoción pagada, idioma español, Entretenimiento. Comentario fijado: pendiente (el video tiene que estar público) (el 20 sale la melaza en el canal en inglés; en este canal se alterna serie y sueltos).
+**Publicado: https://youtube.com/shorts/PtD0l0yy0mI — 20 nov 2026, ~12:20 a. m. de Caracas** (iba programado al 21 nov, 4 p. m.; el dueño: "súbelos ya, tú sabes que yo nunca los programo"), subido el 19 nov ~11:45 p. m. con miniatura, "No es para niños" (comprobado), IA "No", sin promoción pagada, idioma español, Entretenimiento. Comentario fijado puesto como @LaMayoriaManda (el 20 sale la melaza en el canal en inglés; en este canal se alterna serie y sueltos).
 
 ## Datos comprobados (19 nov)
 - 13 de enero de 2006, sucursal Acassuso del Banco Río (San Isidro, Argentina). Armas de juguete (réplicas) y 23 rehenes; negociaron con la policía mientras vaciaban las cajas de seguridad (146 según unas fuentes, ~150 según otras: "casi ciento cincuenta").
