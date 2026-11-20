@@ -1,0 +1,159 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffd9e6; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .src { position: absolute; left: 0; top: 0; width: 4px; height: 4px; opacity: .01; }
+    /* letrero de neón de la serie (marca del Cap 12) */
+    #root .neon { position: absolute; left: 140px; top: 170px; width: 800px; padding: 26px 0 18px; text-align: center; border-radius: 28px; background: #12091f;
+      border: 8px solid #ffd23f; box-shadow: 0 0 40px #ffd23f, inset 0 0 30px rgba(255,210,63,.35); }
+    #root .neon b { display: block; font-size: 128px; line-height: 1; color: #ffd23f; text-shadow: 0 0 18px #ffb000, 0 0 42px #ff8a00; letter-spacing: 2px; }
+    #root .neon i { display: block; font-style: normal; font-size: 44px; color: #ff6b9a; text-shadow: 0 0 12px #ff2d7a; margin-top: 8px; }
+    /* cómic en 2D encima del 3D */
+    #root .fx { position: absolute; font-family: "Bangers", "Archivo Black", sans-serif; color: #ffd23f; -webkit-text-stroke: 12px #16202e; paint-order: stroke fill; opacity: 0; white-space: nowrap; }
+    #root .dots { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle, rgba(22,32,46,.55) 28%, transparent 30%) 0 0 / 26px 26px;
+      -webkit-mask-image: radial-gradient(circle at 50% 55%, transparent 25%, #000 75%); mask-image: radial-gradient(circle at 50% 55%, transparent 25%, #000 75%); }
+    #root .lines { position: absolute; inset: -200px; opacity: 0;
+      background: repeating-conic-gradient(from 0deg at 50% 52%, rgba(255,255,255,.0) 0deg 6deg, rgba(255,255,255,.85) 6deg 7.2deg); -webkit-mask-image: radial-gradient(circle at 50% 52%, transparent 30%, #000 60%); mask-image: radial-gradient(circle at 50% 52%, transparent 30%, #000 60%); }
+    #root .impact { position: absolute; inset: 0; background: #fff; mix-blend-mode: difference; opacity: 0; }
+    #root .cap { position: absolute; left: 40px; width: 1000px; top: 1500px; text-align: center; white-space: nowrap; line-height: 1.05;
+      font-size: 96px; color: #ffffff; -webkit-text-stroke: 18px #16202e; paint-order: stroke fill; opacity: 0; }
+    #root .cap b { color: #ffd23f; font-weight: inherit; }
+  </style>
+  <!-- Prueba de 3 s del T2 Cap 1 (20 nov): animación mixta = mundo 3D dibujado (cel + contorno) + peones 2D de papel + monedas 3D de verdad + cómic 2D encima. -->
+  <div id="root" data-composition-id="mundo" data-width="1080" data-height="1920">
+    <div id="m-scene" class="clip layer" data-start="0" data-duration="3" data-layout-allow-overlap>
+      <img id="i-sweat" class="src" src="assets/img/you_sweat.png" alt="" />
+      <img id="i-wow" class="src" src="assets/img/you_wow.png" alt="" />
+      <img id="i-rival" class="src" src="assets/img/rival_laugh.png" alt="" />
+      <canvas id="m-gl" width="1080" height="1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></canvas>
+      <div id="m-lines" class="lines"></div>
+      <div id="m-dots" class="dots"></div>
+      <div id="neon" class="neon"><b id="neon-n">$1.000.000</b><i id="neon-s">EN MONEDAS DE 1¢</i></div>
+      <div id="fx1" class="fx" style="left:620px;top:560px;font-size:120px;transform:rotate(12deg)">¡CLINK!</div>
+      <div id="fx2" class="fx" style="left:90px;top:760px;font-size:96px;transform:rotate(-10deg)">¡CLINK!</div>
+      <div id="fx3" class="fx" style="left:120px;top:520px;font-size:210px;transform:rotate(-8deg)">¡CRASH!</div>
+      <div id="m-impact" class="impact"></div>
+      <div id="c1" class="cap">TIENES UN <b>MILLÓN</b></div>
+      <div id="c2" class="cap">DE DÓLARES…</div>
+      <div id="c3" class="cap" style="top:1440px">…EN MONEDAS<br>DE UN <b>CENTAVO</b></div>
+    </div>
+  </div>
+  <script>
+    const T = { cut: 1.6, crash: 2.25, end: 3 };
+    const cv = document.querySelector('#m-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputEncoding = THREE.sRGBEncoding;
+    const scene = new THREE.Scene(); scene.background = new THREE.Color('#7fd6ff');
+    const cam = new THREE.PerspectiveCamera(40, 1080 / 1920, .1, 200);
+    scene.add(new THREE.HemisphereLight('#ffffff', '#7a5a6a', .55));
+    const sun = new THREE.DirectionalLight('#fff4e0', 1.15); sun.position.set(-6, 12, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 }); scene.add(sun); scene.add(sun.target);
+
+    // ---- mundo 3D "dibujado": sombreado de 3 tonos + contorno negro (casco invertido) ----
+    const ramp = new THREE.DataTexture(new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat);
+    ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+    const INK = new THREE.MeshBasicMaterial({ color: '#16202e', side: THREE.BackSide });
+    function toon(geo, color, ink = .045, parent = scene) {
+      const g = new THREE.Group(), m = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ color, gradientMap: ramp }));
+      m.castShadow = m.receiveShadow = true; g.add(m);
+      if (ink) { geo.computeBoundingBox(); const s = new THREE.Vector3(); geo.boundingBox.getSize(s);
+        const o = new THREE.Mesh(geo, INK); o.scale.set(1 + 2 * ink / Math.max(s.x, .01), 1 + 2 * ink / Math.max(s.y, .01), 1 + 2 * ink / Math.max(s.z, .01)); g.add(o); }
+      parent.add(g); return g; }
+    const world = new THREE.Group(); scene.add(world);
+    toon(new THREE.BoxGeometry(60, .2, 60), '#b9a7c9', 0, world).position.y = -.1;            // vereda
+    toon(new THREE.BoxGeometry(12, .22, 60), '#5c5470', 0, world).position.set(0, -.08, 9);   // calle
+    // tu casa (rosa, la de la serie)
+    const house = new THREE.Group(); world.add(house); house.position.set(0, 0, -3.2);
+    toon(new THREE.BoxGeometry(5.2, 4.2, 3.6), '#ff7aa8', .06, house).position.y = 2.1;
+    { const r = toon(new THREE.ConeGeometry(4.1, 2.2, 4), '#7a2f5a', .06, house); r.position.y = 5.3; r.rotation.y = Math.PI / 4; }
+    toon(new THREE.BoxGeometry(1.3, 2.3, .15), '#5a2d14', .04, house).position.set(0, 1.15, 1.82);
+    for (const x of [-1.7, 1.7]) toon(new THREE.BoxGeometry(1.1, 1.1, .12), '#bfefff', .04, house).position.set(x, 2.7, 1.82);
+    // la casa del de enfrente (violeta, al otro lado de la calle)
+    const rhouse = new THREE.Group(); world.add(rhouse); rhouse.position.set(-1.5, 0, 17); rhouse.rotation.y = Math.PI;
+    toon(new THREE.BoxGeometry(7, 7, 4), '#9a6bff', .06, rhouse).position.y = 3.5;
+    toon(new THREE.BoxGeometry(2.4, 1.8, .2), '#ffe9a8', .05, rhouse).position.set(1, 4.6, 2.05);
+    // el camión volcador
+    const truck = new THREE.Group(); world.add(truck);
+    toon(new THREE.BoxGeometry(2.2, 2, 2.4), '#ffd23f', .05, truck).position.set(0, 1.5, 2.4);
+    toon(new THREE.BoxGeometry(1.8, .9, .1), '#bfefff', .03, truck).position.set(0, 2, 3.62);
+    for (const [x, z] of [[-1.15, 2.3], [1.15, 2.3], [-1.15, -1.5], [1.15, -1.5]]) { const w = toon(new THREE.CylinderGeometry(.6, .6, .45, 20), '#2a2a36', .04, truck); w.position.set(x, .6, z); w.rotation.z = Math.PI / 2; }
+    const bed = new THREE.Group(); bed.position.set(0, 1.2, -2.6); truck.add(bed);   // bisagra atrás
+    toon(new THREE.BoxGeometry(2.6, 1.6, 4.6), '#ff9a2e', .05, bed).position.set(0, .8, 2.3);
+    const load = toon(new THREE.SphereGeometry(1.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), '#c8743a', 0, bed); load.position.set(0, 1.5, 2.3); load.scale.set(.75, .5, 1.3);
+
+    // ---- monedas 3D "de verdad" (cobre metálico) ----
+    const coinMat = new THREE.MeshStandardMaterial({ color: '#d0803f', metalness: .75, roughness: .28, emissive: '#3a1606' });
+    const NC = 900, coins = new THREE.InstancedMesh(new THREE.CylinderGeometry(.19, .19, .035, 18), coinMat, NC); coins.castShadow = true; coins.frustumCulled = false; scene.add(coins);
+    let seed = 2025; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const C = []; for (let i = 0; i < NC; i++) C.push({ x: rnd(), z: rnd(), d: rnd(), sx: rnd() * 6, sy: rnd() * 6, sz: rnd() * 6, b: rnd() });
+    const mound = toon(new THREE.ConeGeometry(1, 1, 40, 1, true), '#c8743a', .03); const moundCap = mound.children[0]; moundCap.material = coinMat;
+    const D = new THREE.Object3D();
+
+    // ---- peones 2D como recortes de papel (borde blanco + sombra real) ----
+    function paper(img, h) {
+      const pad = 22, w = img.naturalWidth, hh = img.naturalHeight, c = document.createElement('canvas'); c.width = w + pad * 2; c.height = hh + pad * 2; const x = c.getContext('2d');
+      for (let a = 0; a < 24; a++) x.drawImage(img, pad + Math.cos(a / 24 * 6.283) * 14, pad + Math.sin(a / 24 * 6.283) * 14);
+      x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fffaf2'; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = 'source-over'; x.drawImage(img, pad, pad);
+      const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding; const aspect = c.width / c.height;
+      const g = new THREE.Group(), geo = new THREE.PlaneGeometry(h * aspect, h); geo.translate(0, h / 2 - h * .02, 0);
+      const front = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, alphaTest: .5, side: THREE.DoubleSide }));
+      front.castShadow = true; front.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: .5 }); g.add(front);
+      const back = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#d8cfc2', alphaMap: tex, alphaTest: .5 })); back.position.z = -.03; g.add(back);   // grosor del cartón
+      g.userData = { tex, c }; return g; }
+    const P = {};
+    function cut(id, h) { if (P[id]) return P[id]; const im = document.querySelector('#' + id); if (!im || !im.complete || !im.naturalWidth) return null; P[id] = paper(im, h); scene.add(P[id]); return P[id]; }
+
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k;
+    const twos = t => Math.floor(t * 12) / 12;   // los personajes se mueven "a dos" (stop-motion), la cámara no
+    function renderAt(t) {
+      const sweat = cut('i-sweat', 3.2), wow = cut('i-wow', 3.2), rival = cut('i-rival', 4.2);
+      [sweat, wow, rival].forEach(p => p && (p.visible = false)); mound.visible = false; truck.visible = false;
+      const q = twos(t);
+      if (t < T.cut) {        // PLANO 1: de cerca, te llueven centavos en la cabeza frente a tu casa
+        const me = q < .8 ? sweat : wow;
+        if (me) { me.visible = true; me.position.set(0, Math.abs(Math.sin(q * 9)) * .06, 1.2); me.rotation.set(0, .08 * Math.sin(q * 7), .04 * Math.sin(q * 11)); }
+        for (let i = 0; i < NC; i++) { const c = C[i]; if (i > 420) { D.scale.setScalar(0); D.updateMatrix(); coins.setMatrixAt(i, D.matrix); continue; }
+          const u = (t * 1.3 + c.d) % 1.6, side = c.x < .5 ? -1 : 1, x = side * (.75 + Math.abs(c.x - .5) * 4.4) * (c.z < .45 ? .55 : 1), z = c.z < .45 ? -.2 - c.z * 2 : 1.2 + (c.z - .45) * 1.2, fall = 9 - u * u * 9.8 * .9, floor = Math.abs(x) < .8 && Math.abs(z - 1.2) < .5 ? 2.9 : .02 + c.b * .2 * seg(t, 0, T.cut);
+          const y = Math.max(floor, fall); const landed = fall <= floor;
+          D.position.set(x + (landed ? (c.sx - 3) * .05 * (u - 1) : 0), y, z); D.rotation.set(landed ? Math.PI / 2 * .1 : c.sx + t * 9, c.sy, landed ? 0 : c.sz + t * 7); D.scale.setScalar(1); D.updateMatrix(); coins.setMatrixAt(i, D.matrix); }
+        coins.instanceMatrix.needsUpdate = true;
+        mound.visible = true; const mh = .25 + .5 * seg(t, 0, T.cut); mound.position.set(0, mh / 2, 1.3); mound.scale.set(2.4, mh, 1.6);
+        truck.visible = false;
+        const sh = .02 * Math.sin(t * 47); cam.position.set(.15 + sh, lerp(2.2, 2.05, t / T.cut), lerp(7.2, 6.4, t / T.cut)); cam.lookAt(0, 2.2, 0);
+      } else {                // PLANO 2: plano bajo y abierto: el camión vuelca una montaña de centavos; el de enfrente se ríe en su ventana
+        const u = t - T.cut, tip = ease(seg(t, T.cut, T.crash));
+        truck.visible = true; truck.position.set(2.2, 0, 4.6); truck.rotation.y = -.35; bed.rotation.x = tip * .95;
+        mound.visible = true; const mh = 3.4 * ease(seg(t, T.crash - .25, T.end)); mound.position.set(.7, mh / 2, -.5); mound.scale.set(3.8 * Math.max(.2, mh / 3.4), Math.max(.01, mh), 3.2 * Math.max(.2, mh / 3.4));
+        for (let i = 0; i < NC; i++) { const c = C[i]; const st = T.cut + .25 + c.d * .9, v = t - st;
+          if (v < 0) { D.scale.setScalar(0); } else { const sx = 3.1 - v * (2.9 + c.sx * .25), sy = 2.8 + v * 1.6 - v * v * 7, sz = 2.0 - v * (3.2 + c.sz * .25);
+            D.position.set(sx + (c.x - .5) * 1.4, Math.max(.05 + c.b * mh, sy), sz + (c.z - .5) * 1.6); D.rotation.set(c.sx + t * 8, c.sy, c.sz + t * 6); D.scale.setScalar(1); }
+          D.updateMatrix(); coins.setMatrixAt(i, D.matrix); }
+        coins.instanceMatrix.needsUpdate = true;
+        
+        const sh = t > T.crash && t < T.crash + .3 ? .08 * Math.sin(t * 80) : 0;
+        cam.position.set(lerp(-4.6, -5.2, u / 1.4) + sh, lerp(1.2, 1.5, u / 1.4), lerp(12, 13, u / 1.4)); cam.lookAt(1, 2.6, 0);
+      }
+      sun.target.position.set(0, 0, 2);
+      renderer.render(scene, cam);
+    }
+    window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+    renderAt(0);
+
+    // ---- capa 2D (neón, cómic, subtítulos) ----
+    const tl = gsap.timeline({ paused: true });
+    const pop = (sel, a, b, s = 1.6) => { tl.fromTo(sel, { opacity: 0, scale: s }, { opacity: 1, scale: 1, duration: .1, ease: 'back.out(3)' }, a); if (b) tl.to(sel, { opacity: 0, duration: .08 }, b - .08); };
+    tl.set('#c1', { opacity: 1 }, 0); tl.to('#c1', { opacity: 0, duration: .05 }, .85); pop('#c2', .9, T.cut, 1.2); pop('#c3', T.cut + .03, T.end, 1.2);
+    tl.fromTo('#neon', { opacity: 1, y: 0 }, { y: -6, duration: .06, yoyo: true, repeat: 7 }, .3);
+    tl.to('#neon', { opacity: 0, duration: .05 }, T.cut - .05);
+    pop('#fx1', .3, .75); pop('#fx2', .9, 1.4);
+    tl.fromTo('#m-dots', { opacity: 0 }, { opacity: .9, duration: .05 }, .3); tl.to('#m-dots', { opacity: 0, duration: .25 }, .55);
+    // ¡CRASH!: cuadro de impacto (2 cuadros invertidos) + líneas de acción + trama
+    tl.fromTo('#m-impact', { opacity: 0 }, { opacity: 1, duration: .001 }, T.crash).to('#m-impact', { opacity: 0, duration: .001 }, T.crash + .067);
+    tl.fromTo('#m-lines', { opacity: 0, rotation: 0 }, { opacity: 1, rotation: 8, duration: .5 }, T.crash); tl.to('#m-lines', { opacity: 0, duration: .2 }, T.end - .2);
+    tl.fromTo('#m-dots', { opacity: 0 }, { opacity: .8, duration: .05, immediateRender: false }, T.crash); tl.to('#m-dots', { opacity: 0, duration: .3 }, T.crash + .45);
+    pop('#fx3', T.crash, null, 2.2); tl.to('#fx3', { scale: 1.06, duration: .08, yoyo: true, repeat: 5 }, T.crash + .12);
+    window.__timelines['mundo'] = tl;
+  </script>
+</template>
