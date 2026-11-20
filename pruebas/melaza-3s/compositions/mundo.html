@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #3fa9ff; font-family: "Archivo Black", sans-serif; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .cap { position: absolute; left: 40px; width: 1000px; top: 1480px; text-align: center; white-space: nowrap; line-height: 1;
+      font-size: 120px; color: #ffffff; -webkit-text-stroke: 18px #16202e; paint-order: stroke fill; opacity: 0; }
+    #root .cap b { color: #ffd23f; font-weight: inherit; }
+  </style>
+  <!-- Prueba de 3 s (19 nov, ESTUDIO_SHORTS.md 19.3): voz y acción en el cuadro 0, de cerca, sin placa de título, plano nuevo a los 1,5 s, colores fuertes. -->
+  <div id="root" data-composition-id="mundo" data-width="1080" data-height="1920">
+    <div id="m-scene" class="clip layer" data-start="0" data-duration="3" data-layout-allow-overlap>
+      <canvas id="m-gl" width="1080" height="1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></canvas>
+      <div id="c1" class="cap">A WAVE</div>
+      <div id="c2" class="cap">OF <b>SYRUP</b></div>
+      <div id="c3" class="cap" style="top:1420px;line-height:1.05">FLATTENED<br>A STREET</div>
+    </div>
+  </div>
+  <script>
+    const T = { cut: 1.5, end: 3 };
+    const cv = document.querySelector('#m-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputEncoding = THREE.sRGBEncoding;
+    const scene = new THREE.Scene(); scene.background = new THREE.Color('#3fa9ff'); scene.fog = new THREE.Fog('#8fd0ff', 30, 80);
+    const cam = new THREE.PerspectiveCamera(42, 1080 / 1920, .1, 150);
+    const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .7, metalness: 0, ...o });
+    const mesh = (g, m, sh = true) => { const x = new THREE.Mesh(g, m); x.castShadow = sh; x.receiveShadow = sh; return x; };
+    scene.add(new THREE.HemisphereLight('#ffffff', '#6a4a30', .7));
+    const sun = new THREE.DirectionalLight('#fff1d6', 1.25); sun.position.set(-8, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 }); scene.add(sun);
+    const rim = new THREE.DirectionalLight('#ffd9a0', .5); rim.position.set(6, 5, -10); scene.add(rim);
+    const front = new THREE.DirectionalLight('#ffe8c0', .6); front.position.set(2, 3, 12); scene.add(front);
+
+    // calle de 1919: adoquines, veredas, edificios de ladrillo de colores fuertes y el tren elevado verde
+    const street = mesh(new THREE.PlaneGeometry(14, 120), mat('#4b3b33', { roughness: .95 }), false); street.rotation.x = -Math.PI / 2; street.receiveShadow = true; scene.add(street);
+    for (const x of [-5.6, 5.6]) { const w = mesh(new THREE.BoxGeometry(2.8, .2, 120), mat('#b9a78f')); w.position.set(x, .1, 0); scene.add(w); }
+    const BR = ['#d9442b', '#e8a531', '#3b8f5a', '#c8452e', '#2f6fb3', '#e66a2c'];
+    for (let i = 0; i < 14; i++) for (const side of [-1, 1]) {
+      const h = 6 + (i * 7 % 5), b = new THREE.Group(), col = BR[(i * 3 + (side > 0 ? 1 : 0)) % BR.length];
+      const box = mesh(new THREE.BoxGeometry(5, h, 5.6), mat(col, { roughness: .85 })); box.position.y = h / 2; b.add(box);
+      for (let r = 0; r < Math.floor(h / 2) - 1; r++) for (const z of [-1.6, 0, 1.6]) {
+        const wdw = mesh(new THREE.BoxGeometry(.1, 1.0, .8), mat('#fff4d0', { roughness: .3, emissive: '#3a2a10' }), false); wdw.position.set(-side * 2.52, 2 + r * 2, z); b.add(wdw); }
+      const roof = mesh(new THREE.BoxGeometry(5.3, .35, 5.9), mat('#2b2320')); roof.position.y = h; b.add(roof);
+      b.position.set(side * 9.5, 0, 30 - i * 6); scene.add(b); }
+    const el = new THREE.Group(); scene.add(el);   // tren elevado (la ola lo dobló en la historia real)
+    { const g = mat('#2f8a52', { roughness: .6, metalness: .2 });
+      for (let i = 0; i < 12; i++) { const p = mesh(new THREE.BoxGeometry(.35, 6, .35), g); p.position.set(-4.4, 3, 28 - i * 6); el.add(p); }
+      const deck = mesh(new THREE.BoxGeometry(2.6, .5, 72), g); deck.position.set(-4.4, 6.1, -6); el.add(deck); }
+
+    // la ola de melaza: un "rizo" brillante + el cuerpo detrás, con gotas
+    const MOL = mat('#200a02', { roughness: .06, metalness: .35 });
+    const wave = new THREE.Group(); scene.add(wave);
+    { // perfil de la ola (adelante = +f) extruido a lo ancho de la calle: cara cóncava, cresta que se curva hacia adelante
+      const P = [[1.2, 0], [.3, 1.4], [0, 3], [.4, 4.8], [1.4, 6.4], [2.6, 7.2], [3.4, 6.6], [3.1, 5.9], [2.6, 6.3], [1.6, 7.6], [-1, 8.4], [-30, 8.2], [-30, 0]];
+      const sh = new THREE.Shape(); sh.moveTo(-P[0][0], P[0][1]); sh.splineThru(P.slice(1, 10).map(([f, y]) => new THREE.Vector2(-f, y))); for (const [f, y] of P.slice(10)) sh.lineTo(-f, y); sh.closePath();
+      const g = new THREE.ExtrudeGeometry(sh, { depth: 16, steps: 80, bevelEnabled: true, bevelSize: .3, bevelThickness: .3, bevelSegments: 3, curveSegments: 40 }); g.translate(0, 0, -8);
+      { const pa = g.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), k = Math.max(0, y) / 8.4;
+          pa.setY(i, y + k * k * (.9 * Math.sin(z * .9) + .45 * Math.sin(z * 2.3 + 1))); pa.setX(i, x - k * k * (1.1 * Math.sin(z * .55 + 1) + .4 * Math.sin(z * 1.7))); }
+        g.computeVertexNormals(); }
+      const w = mesh(g, MOL); w.rotation.y = Math.PI / 2; wave.add(w);
+      const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(.14, 10, 8), MOL, 90); wave.add(drops); wave.userData = { drops }; }
+    const DR = []; for (let i = 0; i < 90; i++) DR.push({ x: (i * 37 % 160) / 10 - 8, ph: (i * 53 % 100) / 100, s: .6 + (i * 29 % 10) / 12 });
+
+    // personaje de juguete con cara (ojos grandes, boca abierta)
+    function makeMan(o) {
+      const g = new THREE.Group(), skin = mat('#f2c08e');
+      const legs = []; for (const z of [-.11, .11]) { const p = new THREE.Group(); p.position.set(0, .46, z); const l = mesh(new THREE.CylinderGeometry(.08, .07, .46, 8), mat(o.pants)); l.position.y = -.23; p.add(l); g.add(p); legs.push(p); }
+      const body = mesh(new THREE.CylinderGeometry(.2, .24, .56, 12), mat(o.coat)); body.position.y = .74; g.add(body);
+      const head = new THREE.Group(); head.position.y = 1.2; g.add(head);
+      head.add(mesh(new THREE.SphereGeometry(.24, 20, 16), skin));
+      for (const z of [-.09, .09]) { const w = mesh(new THREE.SphereGeometry(.075, 14, 10), mat('#ffffff', { roughness: .2 }), false); w.position.set(.2, .05, z); head.add(w);
+        const p = mesh(new THREE.SphereGeometry(.038, 10, 8), mat('#111111'), false); p.position.set(.265, .05, z); head.add(p); }
+      const mouth = mesh(new THREE.SphereGeometry(.08, 12, 8), mat('#3a0d0d'), false); mouth.scale.set(.35, 1.2, 1); mouth.position.set(.22, -.11, 0); head.add(mouth);
+      const hat = new THREE.Group(); hat.position.y = 1.4; g.add(hat);
+      hat.add(mesh(new THREE.CylinderGeometry(.3, .3, .03, 18), mat(o.hat))); { const c = mesh(new THREE.CylinderGeometry(.18, .2, .2, 16), mat(o.hat)); c.position.y = .1; hat.add(c); }
+      const arms = []; for (const z of [-.27, .27]) { const p = new THREE.Group(); p.position.set(0, .95, z); const a = mesh(new THREE.CylinderGeometry(.06, .055, .44, 8), mat(o.coat)); a.position.y = -.22; p.add(a); g.add(p); arms.push(p); }
+      g.userData = { legs, arms, hat, run(t, f = 14) { legs[0].rotation.z = .8 * Math.sin(t * f); legs[1].rotation.z = -.8 * Math.sin(t * f); arms[0].rotation.z = -.9 * Math.sin(t * f); arms[1].rotation.z = .9 * Math.sin(t * f); } };
+      return g;
+    }
+    const man = makeMan({ coat: '#2f5fd0', pants: '#2b2b38', hat: '#7a4a1f' }); man.scale.setScalar(1.6); scene.add(man);
+    const man2 = makeMan({ coat: '#e0b020', pants: '#3a2a20', hat: '#2b2b2b' }); man2.scale.setScalar(1.5); scene.add(man2);
+    // carro de caballos sin caballo (barril y carro de madera que salen volando en el plano 2)
+    const cart = new THREE.Group(); scene.add(cart);
+    { const w = mat('#9a5a2a'); const bed = mesh(new THREE.BoxGeometry(2.2, .3, 1.2), w); bed.position.y = .8; cart.add(bed);
+      for (const [x, z] of [[.8, .65], [.8, -.65], [-.8, .65], [-.8, -.65]]) { const wh = mesh(new THREE.TorusGeometry(.4, .07, 8, 20), mat('#3a2412')); wh.position.set(x, .45, z); cart.add(wh); }
+      for (let i = 0; i < 3; i++) { const b = mesh(new THREE.CylinderGeometry(.32, .32, .75, 14), mat('#c2742e')); b.position.set(-.6 + i * .6, 1.35, 0); cart.add(b); } }
+
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k;
+    const D = new THREE.Object3D();
+    function drawWave(t, z0, speed) {
+      const z = z0 + speed * t; wave.position.set(0, 0, z);
+      const { drops } = wave.userData;
+      DR.forEach((d, i) => { if (i >= 45) { D.scale.setScalar(0); D.updateMatrix(); drops.setMatrixAt(i, D.matrix); return; } const u = (t * 1.3 + d.ph) % 1; D.position.set(d.x, 7 + Math.sin(u * Math.PI) * 1.4 - u * u * 4, 2.6 + u * 3.5); D.scale.setScalar(d.s * (1 - u * .5)); D.updateMatrix(); drops.setMatrixAt(i, D.matrix); });
+      drops.instanceMatrix.needsUpdate = true;
+    }
+    function renderAt(t) {
+      cart.visible = man2.visible = false;
+      if (t < T.cut) {          // PLANO 1: a ras del suelo, el hombre corre hacia la cámara y la ola ya está encima
+        drawWave(t, -9.5, 2.4);
+        man.visible = true; man.position.set(.2, 0, lerp(-.6, 1.6, t / T.cut)); man.rotation.y = -Math.PI / 2; man.userData.run(t, 16);
+        { const h = seg(t, .15, 1.3); man.userData.hat.position.set(-1.1 * h, 1.4 + Math.sin(Math.PI * h * .8) * 1.3, .9 * h); man.userData.hat.rotation.set(h * 3, 0, h * 4); }
+        man2.visible = true; man2.position.set(-2.6, 0, lerp(-3, -1.6, t / T.cut)); man2.rotation.y = -Math.PI / 2 - .3; man2.userData.run(t + .3, 15);
+        const sh = .04 * Math.sin(t * 61) + .03 * Math.sin(t * 43);
+        cam.position.set(.4 + sh, .9, lerp(6.6, 6.0, t / T.cut)); cam.lookAt(0, lerp(4.2, 4.8, t / T.cut), -4);
+      } else {                  // PLANO 2: de costado y desde arriba, la ola se traga la calle y lanza el carro
+        const u = t - T.cut; drawWave(u, -4, 6);
+        man.visible = false; cart.visible = true;
+        const k = seg(u, .25, 1.2); cart.position.set(1.2, k * 3.2 + Math.sin(Math.PI * k) * 1.5, 4 + k * 5); cart.rotation.set(k * 2.2, 0, k * 1.5);
+        man2.visible = true; man2.position.set(-1.5, 0, 6.5 + u * 3); man2.rotation.y = -Math.PI / 2 - .2; man2.userData.run(t, 18);
+        cam.position.set(lerp(5.4, 4.6, u / 1.5), lerp(3.2, 4.2, u / 1.5), lerp(24, 26, u / 1.5)); cam.lookAt(-.5, 4.2, lerp(2, 4, u / 1.5));
+      }
+      sun.target.position.set(cam.position.x, 0, cam.position.z - 6); scene.add(sun.target);
+      renderer.render(scene, cam);
+    }
+    window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+    renderAt(0);
+
+    const tl = gsap.timeline({ paused: true });
+    const cap = (sel, a, b) => { tl.fromTo(sel, { opacity: 0, scale: .82 }, { opacity: 1, scale: 1, duration: .08, ease: 'back.out(2.4)' }, a); tl.to(sel, { opacity: 0, duration: .06 }, b - .06); };
+    tl.set('#c1', { opacity: 1 }, 0); tl.fromTo('#c1', { scale: 1.12 }, { scale: 1, duration: .2, ease: 'back.out(2.4)' }, 0); tl.to('#c1', { opacity: 0, duration: .06 }, .74);
+    cap('#c2', .8, T.cut); tl.fromTo('#c2 b', { scale: 1 }, { scale: 1.15, duration: .1, yoyo: true, repeat: 1 }, 1.0);
+    cap('#c3', T.cut + .05, T.end);
+    window.__timelines['mundo'] = tl;
+  </script>
+</template>
