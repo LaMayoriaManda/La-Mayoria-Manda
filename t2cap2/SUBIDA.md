@@ -1,4 +1,5 @@
 # T2 · Cap 2 — "¿Un centavo puede valer 2 millones?" (La Mayoría Manda)
+**Publicado: https://youtube.com/shorts/7dCpJoOxPlE — 24 nov 2026, ~12:40 a. m. de Caracas** (público al momento, a pedido del dueño: "sí, súbelos"), con miniatura, "No es para niños", IA "No", sin promoción pagada, español, Entretenimiento, video relacionado = T2 Cap 1. Comentario fijado puesto como @LaMayoriaManda.
 
 Primer capítulo con el estilo **mix** (aprobado por el dueño el 23 nov): peones dibujados con sombreado y caras con gestos, mundo ilustrado, marcador fijo y subtítulos grandes de 1–3 palabras. Plan del estudio 21: se juega entero en el video ("¿Tú qué harías?" en la mitad) y el voto es de 2 opciones de una palabra.
 Guion hecho en mesa redonda (los tres juntos, 23 nov): estructura y datos de Claude, gancho y precisión de ChatGPT, chistes visuales de Gemini. Ver `GUION.md`.

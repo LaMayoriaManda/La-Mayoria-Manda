@@ -1,4 +1,5 @@
 # Standalone video 4 — "Real Dilemma" #1: 27 years of salary by mistake (Majority Rules)
+**Published: https://youtube.com/shorts/PIhwHjyKgHA — Nov 24, 2026, ~12:50 am Caracas** (public right away; the owner: "sí, súbelos"), with thumbnail, not made for kids, AI "No", no paid promotion, English, Entertainment, related video = molasses. Pinned comment posted as @TheMajorityRules; account switched back to LaMayoriaManda.
 
 New format from study 21.4: a true money story cut at the moment of decision; the viewer answers with ONE word; then what really happened. Mix style. Same composition as the Spanish version (`sueltos/sueldo-es`, facts and sources in its `GUION.md`), on-screen text in `assets/txt.js`.
 Voice: Mako (AI Studio), F0 136 Hz, 19.8 st; silences cut to 0.25 s, 1.1 s thinking pause after "or quit?", tempo 1.08. 37.3 s.
