@@ -1,0 +1,504 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #20245e; font-family: "Archivo Black", sans-serif; }
+    #root .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    #root .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .pawn { position: absolute; }
+    #root .pawn svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    #root .coin { position: absolute; left: 0; top: 0; border-radius: 50%; border: 6px solid #16202e;
+      background: radial-gradient(circle at 34% 30%, #ffd1a1 0 14%, #f08a45 38%, #b9581f 78%);
+      box-shadow: inset 0 0 0 7px rgba(255,214,168,.45), 0 6px 0 rgba(22,32,46,.35);
+      display: flex; align-items: center; justify-content: center; color: #7a330d; font-weight: 900; }
+    #root .conf { position: absolute; left: 0; top: 0; width: 22px; height: 36px; border: 4px solid #16202e; border-radius: 5px; }
+    /* marcador fijo arriba: la meta de la temporada siempre a la vista */
+    #root .hud { position: absolute; left: 50px; top: 186px; width: 980px; height: 156px; border-radius: 32px; background: #120c26;
+      border: 7px solid #ffd23f; box-shadow: 0 0 34px rgba(255,210,63,.75), inset 0 0 26px rgba(255,210,63,.25), 0 12px 0 #16202e; }
+    #root .hud .lab { position: absolute; font-size: 28px; color: #a9adff; letter-spacing: 1px; }
+    #root .hud .val { position: absolute; left: 30px; top: 44px; font-family: "League Gothic", sans-serif; font-size: 112px; line-height: 1; color: #ffd23f;
+      text-shadow: 0 0 16px #ffb000, 0 0 40px #ff8a00; }
+    #root .hud .bar { position: absolute; left: 520px; top: 74px; width: 300px; height: 40px; border-radius: 20px; background: #2b2456; border: 5px solid #3f3a7a; overflow: hidden; }
+    #root .hud .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; border-radius: 20px; background: #3ad16b; box-shadow: 0 0 14px #3ad16b; }
+    #root .hud .pct { position: absolute; left: 836px; top: 62px; font-family: "League Gothic", sans-serif; font-size: 64px; line-height: 1; color: #ffffff; }
+    #root .tag { position: absolute; left: 80px; top: 352px; padding: 12px 26px 8px; border-radius: 22px; background: #f08a45; border: 7px solid #16202e;
+      font-size: 46px; color: #16202e; white-space: nowrap; box-shadow: 0 8px 0 #16202e; opacity: 0; }
+    #root .boom { position: absolute; font-size: 104px; color: #ffd23f; -webkit-text-stroke: 16px #16202e; paint-order: stroke fill; white-space: nowrap; opacity: 0;
+      text-shadow: 0 8px 0 #16202e; }
+    #root .banner { position: absolute; left: 262px; top: 860px; width: 556px; height: 128px; border-radius: 18px; background: #7a4dff; border: 9px solid #16202e;
+      display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 50px; color: #fff; -webkit-text-stroke: 3px #16202e; box-shadow: 0 10px 0 #16202e; opacity: 0; }
+    #root .stamp { position: absolute; left: 140px; top: 600px; width: 800px; text-align: center; opacity: 0; }
+    #root .stamp span { display: inline-block; padding: 18px 44px 10px; border: 14px solid #e0282e; border-radius: 26px; color: #e0282e; background: rgba(255,255,255,.94);
+      font-family: "League Gothic", sans-serif; font-size: 190px; line-height: 1; letter-spacing: 4px; }
+    #root .flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="mix" data-width="1080" data-height="1920">
+
+    <!-- ===== Toma 1-2 (0–4.65 s): tu casa de noche; el millón… en monedas de un centavo ===== -->
+    <div id="shotA" class="clip shot" data-start="0" data-duration="4.65" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="camA" class="cam">
+        <svg class="bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d55"/><stop offset=".55" stop-color="#3b2f86"/><stop offset="1" stop-color="#6a3f98"/></linearGradient>
+            <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff4c9" stop-opacity=".9"/><stop offset="1" stop-color="#fff4c9" stop-opacity="0"/></radialGradient>
+            <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffe08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="winA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset="1" stop-color="#ffb54a"/></linearGradient>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#skyA)"/>
+          <g fill="#fff6d8">
+            <circle cx="90" cy="420" r="5"/><circle cx="200" cy="520" r="3"/><circle cx="330" cy="400" r="4"/><circle cx="760" cy="410" r="3"/>
+            <circle cx="1010" cy="600" r="4"/><circle cx="60" cy="640" r="3"/><circle cx="700" cy="530" r="4"/><circle cx="420" cy="560" r="3"/>
+          </g>
+          <circle cx="925" cy="470" r="150" fill="url(#moonGlow)"/>
+          <circle cx="925" cy="470" r="62" fill="#fff4c9" stroke="#16202e" stroke-width="10"/>
+          <circle cx="905" cy="455" r="12" fill="#f0dfa0"/><circle cx="944" cy="492" r="8" fill="#f0dfa0"/>
+          <!-- casa de enfrente (a la derecha, al fondo): la del rival -->
+          <rect x="930" y="760" width="260" height="620" fill="#4b2f9e" stroke="#16202e" stroke-width="12"/>
+          <rect x="968" y="840" width="90" height="120" rx="8" fill="url(#winA)" stroke="#16202e" stroke-width="10"/>
+          <!-- tu casa -->
+          <polygon points="96,660 540,370 984,660" fill="#c7376e" stroke="#16202e" stroke-width="14" stroke-linejoin="round"/>
+          <polygon points="170,640 540,402 910,640" fill="#e04a83"/>
+          <rect x="140" y="640" width="800" height="740" fill="#ff9dbb" stroke="#16202e" stroke-width="14"/>
+          <rect x="140" y="640" width="800" height="40" fill="#f07da2"/>
+          <rect x="640" y="640" width="300" height="740" fill="#f58aae" opacity=".55"/>
+          <g stroke="#16202e" stroke-width="12" stroke-linejoin="round">
+            <rect x="210" y="760" width="220" height="200" rx="10" fill="url(#winA)"/>
+            <rect x="650" y="760" width="220" height="200" rx="10" fill="url(#winA)"/>
+          </g>
+          <g stroke="#16202e" stroke-width="9"><line x1="320" y1="760" x2="320" y2="960"/><line x1="210" y1="860" x2="430" y2="860"/>
+            <line x1="760" y1="760" x2="760" y2="960"/><line x1="650" y1="860" x2="870" y2="860"/></g>
+          <rect x="190" y="955" width="260" height="26" rx="8" fill="#c7376e" stroke="#16202e" stroke-width="10"/>
+          <rect x="630" y="955" width="260" height="26" rx="8" fill="#c7376e" stroke="#16202e" stroke-width="10"/>
+          <rect x="460" y="1090" width="160" height="290" rx="12" fill="#7a2c4a" stroke="#16202e" stroke-width="12"/>
+          <circle cx="595" cy="1240" r="10" fill="#ffd23f" stroke="#16202e" stroke-width="5"/>
+          <!-- arbustos -->
+          <g stroke="#16202e" stroke-width="11" fill="#2fb36a">
+            <circle cx="190" cy="1340" r="70"/><circle cx="290" cy="1355" r="58"/><circle cx="800" cy="1345" r="66"/><circle cx="895" cy="1352" r="56"/>
+          </g>
+          <g fill="#5fd690"><circle cx="170" cy="1318" r="18"/><circle cx="780" cy="1322" r="16"/></g>
+          <!-- farol -->
+          <circle cx="70" cy="980" r="190" fill="url(#lampGlow)"/>
+          <rect x="58" y="990" width="24" height="420" fill="#2a2f5e" stroke="#16202e" stroke-width="8"/>
+          <path d="M30 930 L110 930 L95 1000 L45 1000 Z" fill="#ffe08a" stroke="#16202e" stroke-width="10" stroke-linejoin="round"/>
+          <!-- vereda -->
+          <rect x="0" y="1370" width="1080" height="560" fill="#4c4f93" stroke="#16202e" stroke-width="12"/>
+          <rect x="0" y="1370" width="1080" height="34" fill="#6266b0"/>
+          <g stroke="#3b3e7c" stroke-width="8"><line x1="180" y1="1404" x2="120" y2="1920"/><line x1="540" y1="1404" x2="540" y2="1920"/><line x1="900" y1="1404" x2="960" y2="1920"/></g>
+        </svg>
+        <div id="confA" style="position:absolute;inset:0" data-layout-ignore></div>
+        <div id="youA" class="pawn" style="left:160px;top:402px;width:760px;height:1089px"></div>
+        <div id="coinsA" style="position:absolute;inset:0" data-layout-ignore></div>
+        <svg id="pileA" class="bg" viewBox="0 0 1080 1920" style="top:0" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-40 1920 L-40 1560 Q 60 1470 160 1520 Q 240 1440 340 1500 Q 430 1420 540 1480 Q 640 1410 740 1490 Q 840 1430 930 1510 Q 1030 1460 1120 1540 L1120 1920 Z"
+            fill="#d8722f" stroke="#16202e" stroke-width="14" stroke-linejoin="round"/>
+          <g fill="#f39a55" stroke="#16202e" stroke-width="8">
+            <ellipse cx="110" cy="1560" rx="48" ry="20"/><ellipse cx="300" cy="1530" rx="50" ry="21"/><ellipse cx="480" cy="1540" rx="46" ry="19"/>
+            <ellipse cx="660" cy="1520" rx="52" ry="21"/><ellipse cx="850" cy="1540" rx="48" ry="20"/><ellipse cx="1000" cy="1580" rx="44" ry="19"/>
+            <ellipse cx="210" cy="1640" rx="50" ry="21"/><ellipse cx="400" cy="1620" rx="46" ry="19"/><ellipse cx="600" cy="1630" rx="52" ry="21"/>
+            <ellipse cx="780" cy="1620" rx="48" ry="20"/><ellipse cx="950" cy="1660" rx="46" ry="19"/><ellipse cx="80" cy="1700" rx="44" ry="19"/>
+            <ellipse cx="320" cy="1720" rx="50" ry="21"/><ellipse cx="520" cy="1740" rx="46" ry="19"/><ellipse cx="700" cy="1730" rx="52" ry="21"/><ellipse cx="900" cy="1760" rx="48" ry="20"/>
+          </g>
+        </svg>
+        <div id="clink1" class="boom" style="left:140px;top:700px">¡CLINK!</div>
+        <div id="clink2" class="boom" style="left:500px;top:860px;font-size:92px">¡CLONK!</div>
+        <div id="toc" class="boom" style="left:600px;top:700px;font-size:90px">¡TOC!</div>
+      </div>
+    </div>
+
+    <!-- ===== Toma 3 (4.65–5.72 s): el de enfrente, en su ventana ===== -->
+    <div id="shotC" class="clip shot" data-start="4.65" data-duration="1.07" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="camC" class="cam">
+        <svg class="bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="brick" width="120" height="60" patternUnits="userSpaceOnUse">
+              <rect width="120" height="60" fill="#5b3fb8"/>
+              <path d="M0 0 H120 M0 30 H120 M30 0 V30 M90 30 V60" stroke="#4a2f9e" stroke-width="6"/>
+            </pattern>
+            <radialGradient id="warm" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#fff0b8"/><stop offset=".6" stop-color="#ffc35e"/><stop offset="1" stop-color="#e98a3a"/></radialGradient>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#brick)"/>
+          <rect x="100" y="456" width="880" height="1040" rx="26" fill="#3a237c" stroke="#16202e" stroke-width="14"/>
+          <rect x="146" y="500" width="788" height="950" fill="url(#warm)" stroke="#16202e" stroke-width="10"/>
+          <!-- cuadro: él mismo, con galera -->
+          <rect x="600" y="560" width="250" height="230" rx="10" fill="#ffd23f" stroke="#16202e" stroke-width="10"/>
+          <rect x="626" y="586" width="198" height="178" fill="#c9b5ff"/>
+          <circle cx="725" cy="705" r="52" fill="#9a6bff" stroke="#16202e" stroke-width="8"/>
+          <rect x="690" y="606" width="70" height="58" rx="6" fill="#1d1a2b" stroke="#16202e" stroke-width="6"/>
+          <rect x="672" y="656" width="106" height="16" rx="6" fill="#1d1a2b" stroke="#16202e" stroke-width="6"/>
+          <!-- bolsas de plata -->
+          <g stroke="#16202e" stroke-width="9" stroke-linejoin="round">
+            <path d="M190 1000 Q 170 900 230 880 L 215 850 L 265 850 L 250 880 Q 310 900 290 1000 Z" fill="#ffe08a"/>
+            <path d="M300 1010 Q 285 930 335 912 L 322 888 L 362 888 L 350 912 Q 398 930 384 1010 Z" fill="#ffe08a"/>
+          </g>
+          <text x="240" y="975" font-family="Archivo Black" font-size="58" text-anchor="middle" fill="#2fb36a" stroke="#16202e" stroke-width="3">$</text>
+          <text x="342" y="985" font-family="Archivo Black" font-size="46" text-anchor="middle" fill="#2fb36a" stroke="#16202e" stroke-width="3">$</text>
+          <!-- cortinas -->
+          <path d="M146 500 L 330 500 Q 300 760 360 980 Q 250 1000 230 1120 Q 200 1300 146 1450 Z" fill="#e0384f" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M934 500 L 750 500 Q 780 760 720 980 Q 830 1000 850 1120 Q 880 1300 934 1450 Z" fill="#e0384f" stroke="#16202e" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M200 520 Q 230 760 215 960" stroke="#b81f38" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M880 520 Q 850 760 865 960" stroke="#b81f38" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <rect x="120" y="470" width="840" height="46" rx="14" fill="#ffd23f" stroke="#16202e" stroke-width="10"/>
+        </svg>
+        <div id="rivC" class="pawn" style="left:190px;top:430px;width:700px;height:1003px"></div>
+        <svg class="bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <rect x="70" y="1380" width="940" height="96" rx="18" fill="#7a5ae0" stroke="#16202e" stroke-width="14"/>
+          <rect x="70" y="1380" width="940" height="26" rx="12" fill="#9b80ff"/>
+          <!-- maceta con hojas de billete -->
+          <g stroke="#16202e" stroke-width="9" stroke-linejoin="round">
+            <path d="M790 1270 L 960 1270 L 940 1380 L 810 1380 Z" fill="#c7376e"/>
+            <rect x="808" y="1180" width="56" height="94" rx="6" fill="#59c27a" transform="rotate(-18 836 1227)"/>
+            <rect x="868" y="1160" width="56" height="110" rx="6" fill="#59c27a"/>
+            <rect x="922" y="1180" width="56" height="94" rx="6" fill="#59c27a" transform="rotate(18 950 1227)"/>
+          </g>
+          <g font-family="Archivo Black" font-size="40" fill="#1e7a44" text-anchor="middle">
+            <text x="836" y="1244" transform="rotate(-18 836 1227)">$</text><text x="896" y="1230">$</text><text x="950" y="1244" transform="rotate(18 950 1227)">$</text>
+          </g>
+        </svg>
+        <div id="spark" class="boom" style="left:610px;top:610px;font-size:120px;-webkit-text-stroke:10px #16202e;color:#fff">✦</div>
+      </div>
+    </div>
+
+    <!-- ===== Toma 4 (5.72–6.95 s): compró tu banco ===== -->
+    <div id="shotD" class="clip shot" data-start="5.72" data-duration="1.23" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="camD" class="cam">
+        <svg class="bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d55"/><stop offset="1" stop-color="#5a3c98"/></linearGradient>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#skyD)"/>
+          <g fill="#fff6d8"><circle cx="120" cy="450" r="4"/><circle cx="960" cy="430" r="5"/><circle cx="880" cy="560" r="3"/><circle cx="210" cy="590" r="3"/></g>
+          <polygon points="50,880 540,560 1030,880" fill="#f2eeff" stroke="#16202e" stroke-width="14" stroke-linejoin="round"/>
+          <polygon points="160,850 540,610 920,850" fill="#ddd6fa" stroke="#16202e" stroke-width="8" stroke-linejoin="round"/>
+          <circle cx="540" cy="770" r="40" fill="#ffd23f" stroke="#16202e" stroke-width="9"/>
+          <text x="540" y="790" font-family="Archivo Black" font-size="54" text-anchor="middle" fill="#16202e">$</text>
+          <rect x="80" y="980" width="920" height="560" fill="#dcd5f7" stroke="#16202e" stroke-width="14"/>
+          <rect x="60" y="862" width="960" height="128" fill="#cbc2f0" stroke="#16202e" stroke-width="14"/>
+          <rect x="300" y="886" width="480" height="82" rx="12" fill="#2a2f6e" stroke="#16202e" stroke-width="10"/>
+          <text x="540" y="950" font-family="Archivo Black" font-size="62" text-anchor="middle" fill="#ffd23f" letter-spacing="10">BANCO</text>
+          <rect x="468" y="1170" width="144" height="370" rx="10" fill="#1a1d45" stroke="#16202e" stroke-width="12"/>
+          <g stroke="#16202e" stroke-width="12" stroke-linejoin="round">
+            <g fill="#f4f0ff">
+              <rect x="150" y="1010" width="100" height="520"/><rect x="350" y="1010" width="100" height="520"/>
+              <rect x="630" y="1010" width="100" height="520"/><rect x="830" y="1010" width="100" height="520"/>
+            </g>
+            <g fill="#cbc2f0">
+              <rect x="130" y="990" width="140" height="36" rx="6"/><rect x="330" y="990" width="140" height="36" rx="6"/>
+              <rect x="610" y="990" width="140" height="36" rx="6"/><rect x="810" y="990" width="140" height="36" rx="6"/>
+            </g>
+          </g>
+          <g stroke="#c6bdee" stroke-width="10">
+            <line x1="185" y1="1040" x2="185" y2="1520"/><line x1="215" y1="1040" x2="215" y2="1520"/><line x1="385" y1="1040" x2="385" y2="1520"/><line x1="415" y1="1040" x2="415" y2="1520"/>
+            <line x1="665" y1="1040" x2="665" y2="1520"/><line x1="695" y1="1040" x2="695" y2="1520"/><line x1="865" y1="1040" x2="865" y2="1520"/><line x1="895" y1="1040" x2="895" y2="1520"/>
+          </g>
+          <g stroke="#16202e" stroke-width="12">
+            <rect x="40" y="1530" width="1000" height="56" fill="#b9b0e6"/><rect x="10" y="1582" width="1060" height="56" fill="#a59bd9"/>
+            <rect x="-20" y="1634" width="1120" height="320" fill="#4c4f93"/>
+          </g>
+        </svg>
+        <div id="rivD" class="pawn" style="left:560px;top:1176px;width:470px;height:674px"></div>
+        <div id="banner" class="banner">
+          <svg viewBox="0 0 80 70" width="64" height="56"><rect x="18" y="4" width="44" height="44" rx="6" fill="#1d1a2b" stroke="#16202e" stroke-width="5"/><rect x="18" y="32" width="44" height="10" fill="#ff4a5a"/><rect x="4" y="46" width="72" height="14" rx="6" fill="#1d1a2b" stroke="#16202e" stroke-width="5"/></svg>
+          <span>DEL DE ENFRENTE</span>
+        </div>
+        <div id="stamp" class="stamp" style="top:540px"><span>¡VENDIDO!</span></div>
+      </div>
+    </div>
+
+    <!-- ===== Toma 5 (6.95–8.2 s): y ahora te paga así ===== -->
+    <div id="shotE" class="clip shot" data-start="6.95" data-duration="1.25" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="camE" class="cam">
+        <svg class="bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="tile" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#2e3576"/><path d="M0 0 H90 V90" stroke="#262c63" stroke-width="6" fill="none"/></pattern>
+            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6440"/><stop offset="1" stop-color="#6e4630"/></linearGradient>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#tile)"/>
+          <rect x="360" y="400" width="360" height="92" rx="16" fill="#ffd23f" stroke="#16202e" stroke-width="10"/>
+          <text x="540" y="466" font-family="Archivo Black" font-size="52" text-anchor="middle" fill="#16202e">CAJA 1</text>
+          <rect x="70" y="560" width="200" height="200" rx="14" fill="#3a428c" stroke="#16202e" stroke-width="10"/>
+          <circle cx="170" cy="660" r="70" fill="#fff6d8" stroke="#16202e" stroke-width="9"/>
+          <path d="M170 660 L170 612 M170 660 L205 680" stroke="#16202e" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+        <div id="rivE" class="pawn" style="left:430px;top:540px;width:580px;height:831px"></div>
+        <svg class="bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <rect x="-20" y="1110" width="1120" height="120" rx="10" fill="#b37a4f" stroke="#16202e" stroke-width="14"/>
+          <rect x="-20" y="1110" width="1120" height="30" fill="#cf9566"/>
+          <rect x="-20" y="1226" width="1120" height="720" fill="url(#wood)" stroke="#16202e" stroke-width="14"/>
+          <g stroke="#5a3824" stroke-width="10" fill="none"><rect x="60" y="1290" width="420" height="560" rx="14"/><rect x="600" y="1290" width="420" height="560" rx="14"/></g>
+          <path d="M360 1110 Q 360 1060 400 1060 Q 440 1060 440 1110 Z" fill="#ffd23f" stroke="#16202e" stroke-width="9"/>
+          <circle cx="400" cy="1052" r="10" fill="#ffd23f" stroke="#16202e" stroke-width="6"/>
+        </svg>
+        <div id="youE" class="pawn" style="left:-40px;top:1170px;width:600px;height:860px"></div>
+        <div id="coinsE" style="position:absolute;inset:0" data-layout-ignore></div>
+        <svg id="pileE" class="bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-60 1920 L-60 1700 Q 40 1610 140 1660 Q 230 1580 330 1650 Q 430 1590 520 1680 Q 600 1650 660 1720 L 700 1920 Z"
+            fill="#d8722f" stroke="#16202e" stroke-width="14" stroke-linejoin="round"/>
+          <g fill="#f39a55" stroke="#16202e" stroke-width="8">
+            <ellipse cx="80" cy="1700" rx="48" ry="20"/><ellipse cx="250" cy="1690" rx="50" ry="21"/><ellipse cx="420" cy="1700" rx="46" ry="19"/>
+            <ellipse cx="170" cy="1780" rx="50" ry="21"/><ellipse cx="360" cy="1790" rx="46" ry="19"/><ellipse cx="560" cy="1780" rx="44" ry="19"/>
+          </g>
+        </svg>
+        <div id="jaja" class="boom" style="left:40px;top:830px;color:#c9a6ff;font-size:110px">¡JA, JA!</div>
+      </div>
+    </div>
+
+    <!-- marcador fijo (todo el video) -->
+    <div id="hudClip" class="clip" data-start="0" data-duration="8.2" style="position:absolute;inset:0" data-layout-allow-overlap>
+      <div id="hud" class="hud">
+        <div class="lab" style="left:34px;top:16px">TU DINERO</div>
+        <div id="hudVal" class="val">$1.000.000</div>
+        <div class="lab" style="left:520px;top:22px">META: $1.000.000.000</div>
+        <div class="bar"><i id="hudBar"></i></div>
+        <div class="pct">0,1 %</div>
+      </div>
+      <div id="tag" class="tag">EN MONEDAS DE 1¢</div>
+      <div id="flash" class="flash"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const O = "#16202e";
+      // ---------- peón dibujado (sombreado de dibujo animado, contorno grueso, caras con gestos) ----------
+      function arm(c) {
+        return `<path d="M0 0 C -18 -70 -26 -140 -16 -200" stroke="${O}" stroke-width="64" stroke-linecap="round" fill="none"/>
+          <path d="M0 0 C -18 -70 -26 -140 -16 -200" stroke="${c.main}" stroke-width="40" stroke-linecap="round" fill="none"/>
+          <path d="M-8 -20 C -20 -80 -24 -130 -20 -170" stroke="${c.light}" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/>
+          <circle cx="-16" cy="-210" r="40" fill="${c.main}" stroke="${O}" stroke-width="12"/>
+          <circle cx="-30" cy="-224" r="10" fill="${c.light}" opacity=".9"/>`;
+      }
+      function eye(x, y) {
+        return `<ellipse cx="${x}" cy="${y}" rx="38" ry="48" fill="#fff" stroke="${O}" stroke-width="10"/>`;
+      }
+      function star(x, y, r) {
+        let p = [];
+        for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; p.push((x + rr * Math.cos(a)).toFixed(1) + "," + (y + rr * Math.sin(a)).toFixed(1)); }
+        return `<polygon points="${p.join(" ")}" fill="#ffd23f" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>`;
+      }
+      function pawn(id, c, x) {
+        x = x || {};
+        const BODY = "M 212 452 C 202 560 182 640 160 724 L 440 724 C 418 640 398 560 388 452 Z";
+        const L = [248, 284], R = [352, 284];
+        let s = `<svg viewBox="0 -60 600 880" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="${id}-hc"><circle cx="300" cy="290" r="150"/></clipPath><clipPath id="${id}-bc"><path d="${BODY}"/></clipPath></defs>
+          <g id="${id}-all">
+          <ellipse cx="300" cy="770" rx="236" ry="40" fill="#000" opacity=".28"/>
+          <ellipse cx="300" cy="736" rx="204" ry="54" fill="${c.dark}" stroke="${O}" stroke-width="14"/>
+          <ellipse cx="300" cy="722" rx="184" ry="34" fill="${c.shade}"/>
+          <path d="${BODY}" fill="${c.main}"/>
+          <g clip-path="url(#${id}-bc)"><path d="M 336 440 C 362 560 380 650 404 740 L 480 740 L 480 440 Z" fill="${c.shade}"/></g>
+          <path d="M 232 486 C 222 566 206 640 194 700" stroke="${c.light}" stroke-width="16" stroke-linecap="round" fill="none" opacity=".75"/>
+          <path d="${BODY}" fill="none" stroke="${O}" stroke-width="14" stroke-linejoin="round"/>
+          ${x.tie ? `<path d="M300 470 L 326 500 L 312 620 L 300 640 L 288 620 L 274 500 Z" fill="#ff4a5a" stroke="${O}" stroke-width="8" stroke-linejoin="round"/>` : ""}
+          <ellipse cx="300" cy="452" rx="120" ry="30" fill="${c.shade}" stroke="${O}" stroke-width="12"/>
+          <g transform="translate(222 500)"><g id="${id}-aL">${arm(c)}</g></g>
+          <g transform="translate(378 500) scale(-1 1)"><g id="${id}-aR">${arm(c)}${x.shovel ? `
+            <line x1="-16" y1="-120" x2="-16" y2="-372" stroke="${O}" stroke-width="30" stroke-linecap="round"/>
+            <line x1="-16" y1="-120" x2="-16" y2="-372" stroke="#b37a4f" stroke-width="14" stroke-linecap="round"/>
+            <path d="M -76 -372 L 44 -372 L 30 -470 Q -16 -500 -62 -470 Z" fill="#9aa3c7" stroke="${O}" stroke-width="12" stroke-linejoin="round"/>
+            <g fill="#f08a45" stroke="${O}" stroke-width="7"><ellipse cx="-40" cy="-470" rx="26" ry="12"/><ellipse cx="10" cy="-478" rx="26" ry="12"/><ellipse cx="-16" cy="-492" rx="26" ry="12"/></g>` : ""}</g></g>
+          <g id="${id}-head">
+            <g clip-path="url(#${id}-hc)"><circle cx="300" cy="290" r="150" fill="${c.shade}"/><circle cx="276" cy="262" r="150" fill="${c.main}"/></g>
+            <path d="M 196 226 A 118 118 0 0 1 280 160" stroke="${c.light}" stroke-width="20" stroke-linecap="round" fill="none" opacity=".9"/>
+            <circle cx="300" cy="290" r="150" fill="none" stroke="${O}" stroke-width="14"/>
+            <ellipse cx="208" cy="352" rx="30" ry="17" fill="${c.blush}" opacity=".5"/><ellipse cx="392" cy="352" rx="30" ry="17" fill="${c.blush}" opacity=".5"/>
+            <g id="${id}-face">
+              <g id="${id}-eOpen">${eye(L[0], L[1])}${eye(R[0], R[1])}
+                <g id="${id}-pup"><ellipse cx="${L[0] + 6}" cy="${L[1] + 8}" rx="19" ry="25" fill="${O}"/><ellipse cx="${R[0] + 6}" cy="${R[1] + 8}" rx="19" ry="25" fill="${O}"/>
+                <circle cx="${L[0] + 1}" cy="${L[1] - 2}" r="7" fill="#fff"/><circle cx="${R[0] + 1}" cy="${R[1] - 2}" r="7" fill="#fff"/></g></g>
+              <g id="${id}-eStar" opacity="0">${eye(L[0], L[1])}${eye(R[0], R[1])}${star(L[0], L[1] + 4, 26)}${star(R[0], R[1] + 4, 26)}</g>
+              <g id="${id}-eShock" opacity="0"><ellipse cx="${L[0] - 4}" cy="${L[1] - 4}" rx="44" ry="56" fill="#fff" stroke="${O}" stroke-width="10"/><ellipse cx="${R[0] + 4}" cy="${R[1] - 4}" rx="44" ry="56" fill="#fff" stroke="${O}" stroke-width="10"/>
+                <circle cx="${L[0] - 2}" cy="${L[1]}" r="9" fill="${O}"/><circle cx="${R[0] + 2}" cy="${R[1]}" r="9" fill="${O}"/></g>
+              <g id="${id}-eHappy" opacity="0" stroke="${O}" stroke-width="13" stroke-linecap="round" fill="none">
+                <path d="M ${L[0] - 32} ${L[1] + 10} Q ${L[0]} ${L[1] - 34} ${L[0] + 32} ${L[1] + 10}"/><path d="M ${R[0] - 32} ${R[1] + 10} Q ${R[0]} ${R[1] - 34} ${R[0] + 32} ${R[1] + 10}"/></g>
+              ${x.monocle ? `<circle cx="${R[0]}" cy="${R[1]}" r="54" fill="none" stroke="#ffd23f" stroke-width="10"/><circle cx="${R[0]}" cy="${R[1]}" r="60" fill="none" stroke="${O}" stroke-width="4"/>
+                <path d="M ${R[0] + 40} ${R[1] + 40} Q 430 420 400 470" stroke="#ffd23f" stroke-width="5" fill="none"/>` : ""}
+              <g stroke="${O}" stroke-width="${x.thickBrows ? 20 : 14}" stroke-linecap="round" fill="none">
+                <path id="${id}-bL" d="M ${L[0] - 34} ${L[1] - 74} Q ${L[0]} ${L[1] - 90} ${L[0] + 34} ${L[1] - 74}"/>
+                <path id="${id}-bR" d="M ${R[0] - 34} ${R[1] - 74} Q ${R[0]} ${R[1] - 90} ${R[0] + 34} ${R[1] - 74}"/></g>
+              <g id="${id}-mGrin" opacity="0"><path d="M 236 354 Q 300 366 364 354 Q 358 436 300 440 Q 242 436 236 354 Z" fill="#5a1020" stroke="${O}" stroke-width="10" stroke-linejoin="round"/>
+                <path d="M 248 359 L 352 359 L 349 376 L 251 376 Z" fill="#fff"/><path d="M 262 420 Q 300 396 338 420 Q 320 437 300 438 Q 280 437 262 420 Z" fill="#ff7aa2"/></g>
+              <g id="${id}-mO" opacity="0"><ellipse cx="300" cy="392" rx="25" ry="33" fill="#5a1020" stroke="${O}" stroke-width="10"/></g>
+              <g id="${id}-mWob" opacity="0"><path d="M 246 398 Q 258 380 272 396 Q 286 412 300 396 Q 314 380 328 396 Q 342 412 354 394" stroke="${O}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <g id="${id}-mSmirk" opacity="0"><path d="M 252 392 Q 306 412 356 366" stroke="${O}" stroke-width="13" fill="none" stroke-linecap="round"/></g>
+              <g id="${id}-mLaugh" opacity="0"><path d="M 222 350 Q 300 364 378 350 Q 370 460 300 464 Q 230 460 222 350 Z" fill="#5a1020" stroke="${O}" stroke-width="10" stroke-linejoin="round"/>
+                <path d="M 236 356 L 364 356 L 360 376 L 240 376 Z" fill="#fff"/><path d="M 256 440 Q 300 410 344 440 Q 322 461 300 462 Q 278 461 256 440 Z" fill="#ff7aa2"/></g>
+              ${x.mustache ? `<path d="M 300 346 C 268 322 226 328 214 360 C 236 346 262 352 300 370 C 338 352 364 346 386 360 C 374 328 332 322 300 346 Z" fill="${O}"/>` : ""}
+            </g>
+            <path id="${id}-sw" opacity="0" d="M 446 168 Q 478 222 462 248 Q 446 266 430 248 Q 416 224 446 168 Z" fill="#8fd8ff" stroke="${O}" stroke-width="9"/>
+            ${x.hat ? `<g id="${id}-hat" transform="rotate(-7 300 160)"><rect x="204" y="-14" width="192" height="178" rx="18" fill="#1d1a2b" stroke="${O}" stroke-width="12"/>
+              <rect x="210" y="104" width="180" height="36" fill="#ff4a5a"/><path d="M 228 10 L 228 96" stroke="#4a4466" stroke-width="14" stroke-linecap="round"/>
+              <ellipse cx="300" cy="164" rx="172" ry="30" fill="#1d1a2b" stroke="${O}" stroke-width="12"/></g>` : ""}
+          </g>
+          </g></svg>`;
+        return s;
+      }
+      const YOU = { main: "#ff4f8b", shade: "#d42d6c", dark: "#a3164d", light: "#ffb3cf", blush: "#ff2d6f" };
+      const RIV = { main: "#9a6bff", shade: "#7446e6", dark: "#5a2fc0", light: "#d6c5ff", blush: "#ff6fb0" };
+      document.getElementById("youA").innerHTML = pawn("ya", YOU);
+      document.getElementById("rivC").innerHTML = pawn("rc", RIV, { hat: 1, mustache: 1, monocle: 1, thickBrows: 1, tie: 1 });
+      document.getElementById("rivD").innerHTML = pawn("rd", RIV, { hat: 1, mustache: 1, monocle: 1, thickBrows: 1, tie: 1 });
+      document.getElementById("rivE").innerHTML = pawn("re", RIV, { hat: 1, mustache: 1, monocle: 1, thickBrows: 1, tie: 1, shovel: 1 });
+      document.getElementById("youE").innerHTML = pawn("ye", YOU);
+
+      // azar con semilla: el mismo resultado en cada render
+      let seed = 20261123;
+      const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+      const tl = gsap.timeline({ paused: true });
+      const face = (p, eyes, mouth, t) => {
+        ["eOpen", "eStar", "eShock", "eHappy"].forEach(e => tl.set(`#${p}-${e}`, { opacity: e === eyes ? 1 : 0 }, t));
+        ["mGrin", "mO", "mWob", "mSmirk", "mLaugh"].forEach(m => tl.set(`#${p}-${m}`, { opacity: m === mouth ? 1 : 0 }, t));
+      };
+      const pose = (p, aL, aR, t, d, ease) => {
+        tl.to(`#${p}-aL`, { rotation: aL, svgOrigin: "0 0", duration: d || 0.18, ease: ease || "back.out(2)" }, t);
+        tl.to(`#${p}-aR`, { rotation: aR, svgOrigin: "0 0", duration: (d || 0.18) * 1.15, ease: ease || "back.out(2)" }, t + 0.03);
+      };
+      const hop = (sel, t, h, sq) => {   // anticipación, salto, aplaste y asentarse
+        tl.to(sel, { scaleY: 1 - (sq || .08), scaleX: 1 + (sq || .08) * .7, transformOrigin: "50% 100%", duration: 0.06, ease: "power2.out" }, t - 0.06)
+          .to(sel, { y: -(h || 40), scaleY: 1.06, scaleX: .96, duration: 0.14, ease: "power2.out" }, t)
+          .to(sel, { y: 0, scaleY: 1, scaleX: 1, duration: 0.16, ease: "power2.in" }, t + 0.14)
+          .to(sel, { scaleY: .94, scaleX: 1.04, duration: 0.05 }, t + 0.30)
+          .to(sel, { scaleY: 1, scaleX: 1, duration: 0.12, ease: "back.out(3)" }, t + 0.35);
+      };
+      const brows = (p, l, r, y, t) => {
+        tl.to(`#${p}-bL`, { rotation: l, y: y || 0, svgOrigin: "248 204", duration: 0.12 }, t);
+        tl.to(`#${p}-bR`, { rotation: r, y: y || 0, svgOrigin: "352 204", duration: 0.12 }, t);
+      };
+      const shake = (sel, t, a) => { a = a || 18; tl.to(sel, { keyframes: [{ x: a, y: -a * .6 }, { x: -a * .8, y: a * .5 }, { x: a * .5, y: a * .3 }, { x: -a * .3, y: -a * .2 }, { x: 0, y: 0 }], duration: 0.28, ease: "none" }, t); };
+      const flash = t => tl.set("#flash", { opacity: .85 }, t).set("#flash", { opacity: 0 }, t + 0.067);
+      const pop = (sel, t, out, rot) => {
+        tl.set(sel, { opacity: 1 }, t);
+        tl.fromTo(sel, { scale: 0.2, rotation: rot || -8 }, { scale: 1, rotation: (rot || -8) * .5, duration: 0.2, ease: "back.out(3)" }, t);
+        tl.to(sel, { opacity: 0, scale: 1.15, duration: 0.12 }, out);
+      };
+
+      // ---------- Toma 1 (0–2.25): ¡tienes un millón! ----------
+      face("ya", "eStar", "mGrin", 0);
+      tl.set("#ya-aL", { rotation: -28, svgOrigin: "0 0" }, 0).set("#ya-aR", { rotation: -28, svgOrigin: "0 0" }, 0);
+      brows("ya", -8, 8, -10, 0);
+      tl.fromTo("#camA", { scale: 1.0, transformOrigin: "540px 900px" }, { scale: 1.07, duration: 2.25, ease: "none" }, 0);
+      [0.34, 0.87, 1.54].forEach((t, i) => hop("#youA", t, i % 2 ? 30 : 46));
+      [0.34, 0.87, 1.15, 1.54].forEach((t, i) => {
+        tl.to("#ya-aL", { rotation: i % 2 ? -22 : -40, svgOrigin: "0 0", duration: 0.12 }, t);
+        tl.to("#ya-aR", { rotation: i % 2 ? -40 : -22, svgOrigin: "0 0", duration: 0.12 }, t + 0.04);
+      });
+      tl.to("#ya-eStar", { scaleY: 0.1, svgOrigin: "300 284", duration: 0.05 }, 1.86).to("#ya-eStar", { scaleY: 1, svgOrigin: "300 284", duration: 0.07 }, 1.93);
+      // confeti dorado (ya en el aire en el cuadro 0)
+      const confA = document.getElementById("confA"), CC = ["#ffd23f", "#3ad16b", "#4fd3ff", "#ffffff", "#ff9a4d"];
+      for (let i = 0; i < 42; i++) {
+        const d = document.createElement("div"); d.className = "conf"; d.style.background = CC[i % 5]; confA.appendChild(d);
+        const x0 = rnd() * 1080, y0 = 300 + rnd() * 900, sp = 500 + rnd() * 500, r0 = rnd() * 360;
+        tl.fromTo(d, { x: x0, y: y0, rotation: r0 }, { x: x0 + (rnd() - .5) * 160, y: y0 + sp * 2.3, rotation: r0 + 540, duration: 2.3, ease: "none" }, 0);
+      }
+
+      // ---------- Toma 2 (2.25–4.65): … en monedas de un centavo ----------
+      tl.set("#camA", { scale: 1.2, x: 0, y: -150, transformOrigin: "540px 900px" }, 2.25);
+      tl.to("#camA", { scale: 1.27, y: -170, duration: 2.4, ease: "none" }, 2.25);
+      face("ya", "eOpen", "mGrin", 2.25);
+      tl.to("#ya-pup", { y: -16, duration: 0.12 }, 2.3);      // mira hacia arriba
+      pose("ya", -10, -10, 2.25, 0.2);
+      // la primera moneda le pega en la cabeza
+      const coinsA = document.getElementById("coinsA");
+      const mk = (host, s) => { const d = document.createElement("div"); d.className = "coin"; d.style.width = d.style.height = s + "px"; d.style.fontSize = (s * .5) + "px"; d.textContent = "¢"; host.appendChild(d); return d; };
+      const bonk = mk(coinsA, 110);
+      tl.fromTo(bonk, { x: 500, y: -200, rotation: 0 }, { x: 485, y: 560, rotation: 200, duration: 0.3, ease: "power2.in" }, 2.27)
+        .to(bonk, { x: 760, y: 420, rotation: 420, duration: 0.22, ease: "power2.out" }, 2.57)
+        .to(bonk, { x: 900, y: 1500, rotation: 700, duration: 0.4, ease: "power2.in" }, 2.79);
+      pop("#toc", 2.57, 2.84, 10);
+      tl.to("#youA", { scaleY: .9, scaleX: 1.06, transformOrigin: "50% 100%", duration: 0.05 }, 2.57).to("#youA", { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)" }, 2.62);
+      face("ya", "eShock", "mO", 2.6);
+      tl.set("#ya-pup", { y: 0 }, 2.6);
+      brows("ya", 0, 0, -22, 2.6);
+      pose("ya", -70, -70, 2.6, 0.14);
+      // la lluvia de monedas
+      for (let i = 0; i < 64; i++) {
+        const s = 74 + rnd() * 46, c = mk(coinsA, s);
+        const t0 = 2.75 + (i / 64) * 1.7 + rnd() * 0.08, x0 = -40 + rnd() * 1080, dur = 0.42 + rnd() * 0.18;
+        const yEnd = 1760 - ((t0 + dur - 2.75) / 1.9) * 560 + rnd() * 120;
+        tl.fromTo(c, { x: x0, y: -220 - rnd() * 200, rotation: rnd() * 360 }, { x: x0 + (rnd() - .5) * 90, y: yEnd, rotation: "+=" + (300 + rnd() * 400), duration: dur, ease: "power2.in" }, t0);
+      }
+      tl.fromTo("#pileA", { y: 560 }, { y: -170, duration: 1.9, ease: "power1.inOut" }, 2.75);
+      pop("#clink1", 2.98, 3.5, -10);
+      pop("#clink2", 3.42, 3.92, 8);
+      tl.to("#ya-sw", { opacity: 1, duration: 0.05 }, 3.2).fromTo("#ya-sw", { y: 0 }, { y: 30, duration: 1.2, ease: "none" }, 3.2);
+      face("ya", "eShock", "mWob", 3.3);
+      brows("ya", 18, -18, -6, 3.3);
+      // golpe en "centavo"
+      tl.set("#tag", { opacity: 1 }, 3.94);
+      tl.fromTo("#tag", { scale: 2.4, rotation: -14 }, { scale: 1, rotation: -3, duration: 0.18, ease: "back.out(2.5)" }, 3.94);
+      flash(3.94);
+      shake("#camA", 3.94, 26);
+      tl.to("#youA", { y: 120, duration: 0.6, ease: "power2.out" }, 3.94);
+      tl.to("#ya-aL", { keyframes: [{ rotation: -10 }, { rotation: -55 }, { rotation: -15 }, { rotation: -50 }], svgOrigin: "0 0", duration: 0.7, ease: "none" }, 3.98);
+      tl.to("#ya-aR", { keyframes: [{ rotation: -50 }, { rotation: -12 }, { rotation: -55 }, { rotation: -20 }], svgOrigin: "0 0", duration: 0.7, ease: "none" }, 3.98);
+
+      // ---------- Toma 3 (4.65–5.72): fue el de enfrente ----------
+      face("rc", "eOpen", "mSmirk", 4.65);
+      brows("rc", -18, 14, -4, 4.65);
+      tl.set("#rc-pup", { x: -10, y: 8 }, 4.65);
+      tl.set("#rc-aL", { rotation: -165, svgOrigin: "0 0" }, 4.65).set("#rc-aR", { rotation: -160, svgOrigin: "0 0" }, 4.65);
+      tl.fromTo("#camC", { scale: 1.12, transformOrigin: "540px 900px" }, { scale: 1.02, duration: 1.07, ease: "power2.out" }, 4.65);
+      tl.fromTo("#rivC", { y: 120 }, { y: 0, duration: 0.3, ease: "back.out(2)" }, 4.65);
+      // saluda, levanta la ceja y brilla el monóculo
+      tl.to("#rc-aR", { rotation: -35, svgOrigin: "0 0", duration: 0.16, ease: "back.out(2)" }, 5.0);
+      tl.to("#rc-aR", { keyframes: [{ rotation: -10 }, { rotation: -45 }, { rotation: -10 }, { rotation: -45 }], svgOrigin: "0 0", duration: 0.55, ease: "none" }, 5.16);
+      brows("rc", -30, 18, -14, 5.07);
+      tl.to("#rc-pup", { x: 0, y: 0, duration: 0.1 }, 5.07);
+      pop("#spark", 5.1, 5.5, 0);
+      tl.to("#rc-head", { rotation: 6, svgOrigin: "300 440", duration: 0.2, ease: "back.out(2)" }, 5.07);
+
+      // ---------- Toma 4 (5.72–6.95): compró tu banco ----------
+      face("rd", "eOpen", "mSmirk", 5.72);
+      brows("rd", -16, 16, -6, 5.72);
+      tl.set("#rd-aL", { rotation: -165, svgOrigin: "0 0" }, 5.72).set("#rd-aR", { rotation: -40, svgOrigin: "0 0" }, 5.72);
+      tl.fromTo("#camD", { scale: 1.0, y: 0, transformOrigin: "540px 960px" }, { scale: 1.12, y: 70, duration: 1.23, ease: "power1.inOut" }, 5.72);
+      tl.set("#banner", { opacity: 1 }, 6.18);
+      tl.fromTo("#banner", { y: -700, rotation: -6 }, { y: 0, rotation: -2, duration: 0.26, ease: "bounce.out" }, 6.18);
+      tl.set("#stamp", { opacity: 1 }, 6.42);
+      tl.fromTo("#stamp", { scale: 3, rotation: -24 }, { scale: 1, rotation: -11, duration: 0.14, ease: "power3.in" }, 6.42);
+      flash(6.42);
+      shake("#camD", 6.42, 24);
+      face("rd", "eHappy", "mLaugh", 6.46);
+      pose("rd", -32, -30, 6.46, 0.16);
+      hop("#rivD", 6.5, 40);
+
+      // ---------- Toma 5 (6.95–8.2): y ahora te paga así ----------
+      face("re", "eHappy", "mLaugh", 6.95);
+      brows("re", -10, 10, -10, 6.95);
+      tl.set("#re-aL", { rotation: -150, svgOrigin: "0 0" }, 6.95);
+      face("ye", "eShock", "mWob", 6.95);
+      brows("ye", 18, -18, -6, 6.95);
+      tl.set("#ye-sw", { opacity: 1 }, 6.95);
+      tl.set("#ye-aL", { rotation: -20, svgOrigin: "0 0" }, 6.95).set("#ye-aR", { rotation: -30, svgOrigin: "0 0" }, 6.95);
+      tl.to("#ye-aL", { keyframes: [{ rotation: -5 }, { rotation: -35 }, { rotation: -8 }, { rotation: -32 }, { rotation: -10 }], svgOrigin: "0 0", duration: 1.2, ease: "none" }, 6.95);
+      tl.to("#ye-aR", { keyframes: [{ rotation: -40 }, { rotation: -12 }, { rotation: -42 }, { rotation: -15 }, { rotation: -38 }], svgOrigin: "0 0", duration: 1.2, ease: "none" }, 6.95);
+      tl.fromTo("#camE", { scale: 1.08, transformOrigin: "540px 1000px" }, { scale: 1.0, duration: 1.25, ease: "power2.out" }, 6.95);
+      tl.fromTo("#youE", { y: 0 }, { y: 70, duration: 1.25, ease: "none" }, 6.95);
+      tl.fromTo("#pileE", { y: 60 }, { y: -40, duration: 1.25, ease: "none" }, 6.95);
+      const coinsE = document.getElementById("coinsE");
+      [7.0, 7.4, 7.8].forEach((t, k) => {
+        tl.fromTo("#re-aR", { rotation: -150, svgOrigin: "0 0" }, { rotation: -20, svgOrigin: "0 0", duration: 0.2, ease: "power3.out" }, t)
+          .to("#re-aR", { rotation: -150, svgOrigin: "0 0", duration: 0.18, ease: "power2.in" }, t + 0.22);
+        tl.to("#rivE", { keyframes: [{ y: -18, rotation: 3 }, { y: 0, rotation: 0 }], duration: 0.3, ease: "none" }, t);
+        for (let j = 0; j < 7; j++) {
+          const c = mk(coinsE, 64 + rnd() * 30), xs = 900 + rnd() * 80, ys = 620 + rnd() * 60, xe = 60 + rnd() * 460, ye = 1560 + rnd() * 160;
+          c.style.opacity = 0; tl.set(c, { opacity: 1 }, t + 0.12 + j * 0.02);
+          tl.fromTo(c, { x: xs, y: ys, rotation: 0 },
+            { keyframes: [{ x: 300 + rnd() * 120, y: 520 + rnd() * 80, rotation: 300, ease: "power1.out" }, { x: xe, y: ye, rotation: 700, ease: "power2.in" }], duration: 0.55 + rnd() * 0.15 }, t + 0.12 + j * 0.02);
+        }
+      });
+      pop("#jaja", 7.1, 8.1, -6);
+      tl.to("#jaja", { y: -20, duration: 0.9, ease: "none" }, 7.2);
+
+      // marcador: entra ya puesto; el centavo lo deja temblando
+      tl.fromTo("#hudBar", { width: 6 }, { width: 14, duration: 0.6, ease: "power2.out" }, 0.3);
+      tl.fromTo("#hudVal", { scale: 1.18, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 0.87);
+      tl.to("#hud", { keyframes: [{ rotation: -2 }, { rotation: 2 }, { rotation: -1 }, { rotation: 0 }], duration: 0.3, ease: "none" }, 3.94);
+      tl.set("#tag", { opacity: 0 }, 4.65);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["mix"] = tl;
+    })();
+  </script>
+</template>

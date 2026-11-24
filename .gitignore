@@ -20,3 +20,6 @@ cap9/voice/mako.wav
 en5/voice/mako.wav
 **/hoja*.jpg
 **/.hyperframes/
+
+# artefactos de HyperFrames (checks y snapshots)
+**/.hyperframes/

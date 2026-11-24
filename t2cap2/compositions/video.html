@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a1d55; font-family: "Archivo Black", sans-serif; }
+    /* las fuentes van aquí, fijas: HyperFrames solo empaqueta las que ve en el CSS del archivo (el resto del estilo lo pone mix_kit.js) */
+    #root .grp, #root .big, #root .stamp span, #root .hud .val, #root .voto .lado b { font-family: "League Gothic", sans-serif; }
+    #root .boom, #root .pill span, #root .hud .lab, #root .coin, #root .voto .ox { font-family: "Archivo Black", sans-serif; }
+  </style>
+  <div id="root" data-composition-id="video" data-width="1080" data-height="1920">
+    <!-- Una sola pista; cada frase de la voz (assets/datos.js) es una escena. Chistes visuales de Gemini, gancho de ChatGPT (ver GUION.md). -->
+    <div id="todo" class="clip" data-start="0" data-duration="43.6" style="position:absolute;inset:0" data-layout-allow-overflow data-layout-allow-overlap data-layout-ignore>
+      <div id="escenas" style="position:absolute;inset:0"></div>
+      <div id="hudHost" style="position:absolute;inset:0"></div>
+      <div id="subs" style="position:absolute;inset:0"></div>
+      <div id="flash" class="flash"></div>
+    </div>
+  </div>
+  <script src="assets/peon_mix.js"></script>
+  <script src="assets/mix_kit.js"></script>
+  <script src="assets/datos.js"></script>
+  <script>
+    (function () {
+      const K = window.Kit, P = window.PeonMix, D = window.DATOS, O = K.O, L = D.lines, END = 43.6;
+      const st = document.createElement("style"); st.textContent = K.css; document.querySelector('[data-composition-id="video"]').appendChild(st);
+      const nz = s => s.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑÜ0-9$]/g, "");
+      const tw = (pre, desde) => { const w = D.words.find(w => w.s >= (desde || 0) && nz(w.w).startsWith(nz(pre))); if (!w) throw new Error("palabra no encontrada: " + pre); return w.s; };
+      const hornoSVG = `<svg viewBox="0 0 420 460"><rect x="10" y="60" width="400" height="390" rx="22" fill="#e9e4ff" stroke="${O}" stroke-width="12"/>
+        <rect x="50" y="150" width="320" height="230" rx="16" fill="#2a2f5e" stroke="${O}" stroke-width="10"/><rect class="vidrio" x="70" y="170" width="280" height="190" rx="10" fill="#3b3f7a"/>
+        <g fill="#ff9a4d" stroke="${O}" stroke-width="6"><circle cx="90" cy="105" r="20"/><circle cx="160" cy="105" r="20"/><circle cx="330" cy="105" r="20"/></g>
+        <path d="M120 60 L120 20 L300 20 L300 60" fill="#9aa3c7" stroke="${O}" stroke-width="10"/><g fill="#f08a45" stroke="${O}" stroke-width="6"><ellipse cx="170" cy="20" rx="34" ry="12"/><ellipse cx="240" cy="14" rx="34" ry="12"/></g></svg>`;
+      const lupaSVG = `<svg viewBox="0 0 200 200"><line x1="120" y1="120" x2="190" y2="190" stroke="${O}" stroke-width="30" stroke-linecap="round"/><line x1="120" y1="120" x2="186" y2="186" stroke="#b37a4f" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="80" cy="80" r="64" fill="rgba(180,230,255,.55)" stroke="${O}" stroke-width="16"/><circle cx="80" cy="80" r="64" fill="none" stroke="#ffd23f" stroke-width="7"/><path d="M48 58 Q 60 40 82 38" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`;
+      const maletinSVG = `<svg viewBox="0 0 300 240"><rect x="100" y="10" width="100" height="50" rx="14" fill="none" stroke="${O}" stroke-width="16"/><rect x="10" y="50" width="280" height="180" rx="22" fill="#6e4630" stroke="${O}" stroke-width="12"/>
+        <rect x="10" y="110" width="280" height="22" fill="#5a3824"/><text x="150" y="200" font-family="Archivo Black" font-size="64" text-anchor="middle" fill="#ffd23f" stroke="${O}" stroke-width="4">$2M</text></svg>`;
+      const mazoSVG = `<svg viewBox="0 0 260 260"><line x1="70" y1="190" x2="170" y2="90" stroke="${O}" stroke-width="30" stroke-linecap="round"/><line x1="70" y1="190" x2="170" y2="90" stroke="#b37a4f" stroke-width="16" stroke-linecap="round"/>
+        <rect x="120" y="20" width="130" height="80" rx="16" fill="#8a5a3c" stroke="${O}" stroke-width="12" transform="rotate(45 185 60)"/></svg>`;
+      const rayos = (id, x, y, s) => `<div id="${id}" style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,120,.55) 0 10deg, rgba(255,226,120,0) 10deg 22deg);-webkit-mask-image:radial-gradient(circle, #000 30%, transparent 70%);mask-image:radial-gradient(circle, #000 30%, transparent 70%)"></div>`;
+      const obj = (id, x, y, w, h, svg, extra) => `<div id="${id}" class="obj" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra || ""}">${svg}</div>`;
+      const pill = (id, top, txt, bg, col) => `<div id="${id}" class="pill" style="top:${top}px"><span style="background:${bg};color:${col || O}">${txt}</span></div>`;
+      const big = (id, top, txt, size, col) => `<div id="${id}" class="big" style="top:${top}px;font-size:${size}px;color:${col || "#ffd23f"}">${txt}</div>`;
+      const boom = (id, x, y, txt, size, col) => `<div id="${id}" class="boom" style="left:${x}px;top:${y}px;font-size:${size || 100}px;color:${col || "#ffd23f"}">${txt}</div>`;
+      const scene = (id, inner) => `<div id="${id}" class="scene"><div id="${id}cam" class="cam">${inner}</div></div>`;
+
+      document.getElementById("escenas").innerHTML = [
+        scene("s0", K.BG.foco() + rayos("ray0", 190, 280, 700) + `<div id="c0" style="position:absolute;left:370px;top:450px">${K.coin(340, "1943", "bronce")}</div>`
+          + pill("emp", 880, "USTEDES EMPATARON: A Y C", "#ffd23f") + K.pawnDiv("yA", 260, 1103, 560)),
+        scene("s1", K.BG.foco("#2b2456", "#4a3a8e") + K.voto("vB", "A · FUNDIR", "C · VENDER", "#ff9a4d", "#4fd3ff",
+          obj("hb", 63, 300, 360, 400, hornoSVG), obj("lb", 103, 300, 280, 280, lupaSVG) + `<div style="position:absolute;left:160px;top:600px">${K.coin(170, "¢", "cobre")}</div>`)
+          + K.pawnDiv("yB", 330, 1290, 420)),
+        scene("s2", K.BG.cocina() + K.pawnDiv("rC", 705, 560, 170) + `<div id="luz2" style="position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 20% 20%, rgba(255,40,60,.55), transparent 55%), radial-gradient(circle at 80% 20%, rgba(40,90,255,.55), transparent 55%)"></div>`
+          + obj("hC", 90, 880, 420, 460, hornoSVG) + K.pawnDiv("yC", 560, 1180, 460) + boom("ring", 560, 420, "¡RING!", 96, "#ff4f8b")),
+        scene("s3", K.BG.foco("#3a0f1f", "#7a1a2e") + pill("dr3", 380, "DATO REAL · EE. UU.", "#3ad16b") + big("b3a", 500, "$10.000", 240) + big("b3b", 760, "5 AÑOS", 240, "#ff6b6b")
+          + K.pawnDiv("yD", 260, 1103, 560) + `<svg id="rejas" class="bg" viewBox="0 0 1080 1920" style="opacity:0"><g fill="#596178" stroke="${O}" stroke-width="10">${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${150 + i * 125}" y="1150" width="44" height="780" rx="10"/>`).join("")}<rect x="120" y="1180" width="840" height="40" rx="12"/></g></svg>`),
+        scene("s4", K.BG.cocina() + K.pawnDiv("yE", 40, 1260, 420) + `<div id="poli" style="position:absolute;left:0;top:0">` + K.pawnDiv("pE", 520, 1180, 460) + obj("hE", 585, 1290, 300, 330, hornoSVG) + `</div>`),
+        scene("s5", K.BG.cuarto() + `<svg class="bg" viewBox="0 0 1080 1920"><path d="M-60 1940 L 300 1240 Q 540 1040 780 1240 L 1140 1940 Z" fill="#d8722f" stroke="${O}" stroke-width="14" stroke-linejoin="round"/>
+          <g fill="#f39a55" stroke="${O}" stroke-width="8">${[[470, 1130], [600, 1150], [380, 1260], [540, 1240], [700, 1270], [300, 1400], [460, 1380], [640, 1390], [800, 1420], [220, 1560], [400, 1540], [580, 1560], [760, 1550], [900, 1600], [140, 1720], [340, 1700], [540, 1720], [740, 1710], [920, 1760]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="46" ry="19"/>`).join("")}</g></svg>`
+          + pill("cnt5", 380, "100.000.000 MONEDAS", "#ff9a4d") + K.pawnDiv("yF", 390, 690, 300) + obj("lF", 610, 840, 150, 150, lupaSVG)),
+        scene("s6", K.BG.cuarto() + pill("d3", 380, "DÍA 3", "#4fd3ff") + pill("d9", 380, "DÍA 9", "#c9a6ff") + K.pawnDiv("yG", 240, 1060, 600) + boom("zzz", 720, 980, "Zzz", 110, "#a9c6ff")),
+        scene("s7", K.BG.foco() + rayos("ray7", 330, 280, 760) + `<div id="cAc" style="position:absolute;left:90px;top:600px">${K.coin(280, "1943", "acero")}</div>`
+          + `<div id="cBr" style="position:absolute;left:520px;top:470px">${K.coin(400, "1943", "bronce")}</div>` + boom("lBr", 580, 900, "BRONCE", 92, "#ffb347") + boom("lAc", 90, 900, "ACERO", 92, "#dbe0ea")
+          + K.pawnDiv("yH", 260, 1103, 560)),
+        scene("s8", K.BG.subasta() + pill("dr8", 380, "DATO REAL · 2010", "#3ad16b") + big("cnt8", 470, "$0", 200)
+          + `<svg class="bg" viewBox="0 0 1080 1920"><path d="M380 880 L700 880 L660 1400 L420 1400 Z" fill="#e9e4ff" stroke="${O}" stroke-width="12"/><rect x="350" y="850" width="380" height="50" rx="10" fill="#cbc2f0" stroke="${O}" stroke-width="10"/></svg>`
+          + `<div id="cI" style="position:absolute;left:420px;top:630px">${K.coin(240, "1943", "bronce")}</div>` + obj("mzI", 720, 640, 260, 260, mazoSVG)
+          + `<div id="vend" class="stamp" style="top:1430px"><span>¡VENDIDA!</span></div>`),
+        scene("s9", K.BG.puerta() + boom("toc9", 330, 440, "¡TOC, TOC!", 96) + K.pawnDiv("rJ", 280, 1120, 520) + obj("malJ", 650, 1500, 300, 240, maletinSVG)
+          + big("ofJ", 560, "$2.000.000", 200)),
+        scene("s10", K.BG.foco("#1a1d55", "#3b2f86") + pill("com", 352, "COMENTA UNA PALABRA", "#fff")
+          + K.voto("vK", "VENDER", "SUBASTAR", "#3ad16b", "#ff9a4d", obj("malK", 93, 330, 300, 240, maletinSVG), obj("mzK", 113, 300, 260, 260, mazoSVG))
+          + K.pawnDiv("yK", 360, 1300, 360)),
+      ].join("");
+      document.getElementById("hudHost").innerHTML = `<div id="hud" class="hud"><div class="lab" style="left:34px;top:16px">TU DINERO</div><div class="val" style="left:30px;top:44px">$1.000.000</div>
+        <div class="lab" style="left:520px;top:22px">META: $1.000.000.000</div><div class="bar"><i></i></div><div class="val" style="left:836px;top:62px;font-size:64px;color:#fff;text-shadow:none">0,1 %</div></div>`;
+      const pw = (id, c, x) => document.getElementById(id).innerHTML = P.pawn(id, c, x || {});
+      const RV = { hat: 1, mustache: 1, monocle: 1, thickBrows: 1, tie: 1 };
+      ["yA", "yB", "yC", "yD", "yE", "yF", "yH", "yK"].forEach(i => pw(i, P.YOU)); pw("yG", P.YOU, { beard: 1 });
+      pw("rC", P.RIV, RV); pw("rJ", P.RIV, RV); pw("pE", P.BLUE, { cap: "#1d2a6b" });
+
+      const tl = gsap.timeline({ paused: true }), H = K.helpers(tl);
+      H.scenes(["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"], [0, ...L.slice(1)], END);
+      H.life(["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"], [0, ...L.slice(1)], END, ["yA","yB","yC","yD","yE","yF","yG","yH","yK","rC","rJ","pE"]);
+
+      // 0 — ¿Un centavo puede valer dos millones? (anticipo del final, cara mirando la moneda)
+      H.face("yA", "eStar", "mO", 0); H.arms("yA", -150, -150, 0); H.brows("yA", -8, 8, -12, 0); tl.set("#yA-pup", { y: -16 }, 0);
+      tl.fromTo("#ray0", { rotation: 0 }, { rotation: 60, duration: L[1], ease: "none" }, 0);
+      tl.fromTo("#c0", { y: 0 }, { keyframes: [{ y: -24 }, { y: 0 }, { y: -24 }, { y: 0 }], duration: L[1], ease: "sine.inOut" }, 0);
+      H.pop("#emp", .15, null, -3); H.push("#s0cam", 0, L[1], 1.0, 1.06);
+      H.hop("#yA", tw("2 MILLONES") + .05, 36); H.pose("yA", -35, -35, tw("2 MILLONES") + .05); H.face("yA", "eStar", "mGrin", tw("2 MILLONES") + .05);
+      tl.fromTo("#c0", { scale: 1 }, { scale: 1.12, duration: .15, yoyo: true, repeat: 1 }, tw("2 MILLONES"));
+      // 1 — Empataron: fundir o vender. Haces las dos.
+      tl.set("#vB", { opacity: 1 }, L[1]).fromTo("#vB", { y: 80, scale: .9 }, { y: 0, scale: 1, duration: .25, ease: "back.out(2)" }, L[1]);
+      H.face("yB", "eOpen", "mGrin", L[1]); H.arms("yB", -160, -160, L[1]); tl.fromTo("#yB", { y: 500 }, { y: 0, duration: .3, ease: "back.out(2)" }, tw("HACES") - .1);
+      H.pose("yB", -30, -30, tw("HACES") + .1); H.hop("#yB", tw("DOS.") + .05, 40); H.shake("#vB", tw("DOS.") + .05, 12);
+      // 2 — Prendes el horno… y el de enfrente llama a la policía.
+      H.face("yC", "eHappy", "mGrin", L[2]); H.arms("yC", -110, -150, L[2]); H.face("rC", "eOpen", "mSmirk", L[2]); H.arms("rC", -165, -40, L[2]);
+      tl.to("#hC .vidrio", { fill: "#ff8a3a", duration: .5 }, tw("HORNO")); H.push("#s2cam", L[2], L[3], 1.04, 1.0);
+      H.pop("#ring", tw("POLICÍA") - .3, L[3] - .05, 8); tl.fromTo("#luz2", { opacity: 0 }, { keyframes: [{ opacity: .9 }, { opacity: .2 }, { opacity: .9 }, { opacity: .2 }, { opacity: .9 }], duration: L[3] - tw("POLICÍA"), ease: "none" }, tw("POLICÍA"));
+      H.face("yC", "eShock", "mO", tw("POLICÍA")); tl.set("#yC-sw", { opacity: 1 }, tw("POLICÍA")); H.brows("yC", 18, -18, -6, tw("POLICÍA"));
+      // 3 — Dato real: delito, $10.000 o 5 años
+      H.pop("#dr3", L[3] + .05, null, -2); H.face("yD", "eShock", "mWob", L[3]); tl.set("#yD-sw", { opacity: 1 }, L[3]); H.brows("yD", 18, -18, -6, L[3]); H.arms("yD", -170, -170, L[3]);
+      H.pop("#b3a", tw("$10.000"), null, -4); H.pop("#b3b", tw("5 AÑOS"), null, 4);
+      tl.set("#rejas", { opacity: 1 }, tw("CÁRCEL")).fromTo("#rejas", { y: -900 }, { y: 0, duration: .22, ease: "bounce.out" }, tw("CÁRCEL")); H.flash(tw("CÁRCEL") + .2); H.shake("#s3cam", tw("CÁRCEL") + .2, 20);
+      // 4 — No te llevan preso… pero se llevan el horno (el policía se va abrazando el horno)
+      H.face("yE", "eHappy", "mGrin", L[4]); H.arms("yE", -30, -30, L[4]); H.face("pE", "eHappy", "mGrin", L[4]); H.arms("pE", -100, -100, L[4]);
+      tl.to("#poli", { x: 760, duration: 1.3, ease: "power1.in" }, tw("PERO")); tl.to("#poli", { keyframes: [{ y: -14 }, { y: 0 }, { y: -14 }, { y: 0 }, { y: -14 }, { y: 0 }], duration: 1.3, ease: "none" }, tw("PERO"));
+      H.face("yE", "eShock", "mWob", tw("PERO")); H.pose("yE", -60, -100, tw("PERO") + .1); tl.set("#yE-sw", { opacity: 1 }, tw("PERO"));
+      // 5 — Plan C: revisar cien millones de monedas. ¿Tú qué harías?
+      H.face("yF", "eOpen", "mSmirk", L[5]); H.arms("yF", -160, -70, L[5]); H.pop("#cnt5", tw("100 MILLONES"), null, -3);
+      tl.fromTo("#lF", { rotation: -10 }, { keyframes: [{ rotation: 12 }, { rotation: -10 }, { rotation: 12 }], duration: 1.6, ease: "sine.inOut" }, L[5]);
+      H.push("#s5cam", tw("¿TÚ"), L[6], 1.0, 1.35, "540px 900px"); H.face("yF", "eOpen", "mO", tw("¿TÚ")); tl.set("#yF-pup", { x: 0, y: 6 }, tw("¿TÚ"));
+      // 6 — Día tres: quedas bizco. Día nueve: sueñas con Lincoln.
+      H.pop("#d3", L[6], tw("NUEVE") - .25, -3); H.face("yG", "eOpen", "mWob", L[6]); H.arms("yG", -170, -170, L[6]); tl.set("#yG-beard", { opacity: 0 }, L[6]);
+      H.face("yG", "eSpiral", "mWob", tw("BIZCO")); tl.fromTo("#yG-head", { rotation: -6 }, { keyframes: [{ rotation: 6 }, { rotation: -6 }, { rotation: 6 }, { rotation: 0 }], svgOrigin: "300 440", duration: 1.1, ease: "sine.inOut" }, tw("BIZCO"));
+      H.pop("#d9", tw("NUEVE") - .2, null, 3); H.face("yG", "eHappy", "mO", tw("SUEÑAS")); tl.set("#yG-beard", { opacity: 1 }, tw("LINCOLN")); H.pop("#zzz", tw("SUEÑAS"), null, 6);
+      tl.to("#zzz", { y: -60, duration: L[7] - tw("SUEÑAS"), ease: "none" }, tw("SUEÑAS"));
+      // 7 — Y de golpe… una de 1943. De bronce. Ese año eran de acero.
+      tl.set(["#cBr", "#ray7", "#cAc"], { opacity: 0 }, L[7]); H.face("yH", "eOpen", "mSmirk", L[7]); H.arms("yH", -170, -170, L[7]);
+      tl.set(["#cBr", "#ray7"], { opacity: 1 }, tw("1943")).fromTo("#cBr", { scale: .2, rotation: -40 }, { scale: 1, rotation: 0, duration: .3, ease: "back.out(2)" }, tw("1943")); H.flash(tw("1943"));
+      tl.fromTo("#ray7", { rotation: 0 }, { rotation: 50, duration: L[8] - tw("1943"), ease: "none" }, tw("1943")); H.face("yH", "eStar", "mO", tw("1943")); H.hop("#yH", tw("1943") + .1, 30);
+      H.pop("#lBr", tw("BRONCE"), null, -6); tl.set("#cAc", { opacity: 1 }, tw("ACERO")).fromTo("#cAc", { y: -700 }, { y: 0, duration: .3, ease: "bounce.out" }, tw("ACERO") - .3); H.pop("#lAc", tw("ACERO"), null, 6);
+      // 8 — En 2010, una así se vendió por $1.700.000
+      H.pop("#dr8", L[8] + .05, null, -2); tl.set("#cnt8", { opacity: 1 }, L[8]);
+      H.count(document.getElementById("cnt8"), tw("$1.700.000") - .4, 1.0, 0, 1700000, v => "$" + v.toLocaleString("es-ES").replace(/\s/g, "."));
+      tl.fromTo("#mzI", { rotation: -40 }, { rotation: 20, duration: .12, ease: "power3.in", transformOrigin: "80% 80%" }, L[9] - .5);
+      H.slam("#vend", L[9] - .38); H.shake("#s8cam", L[9] - .38, 14);
+      // 9 — El de enfrente toca la puerta: "Te doy dos millones. Ya."
+      H.pop("#toc9", L[9] + .05, tw("TE", L[9]) - .05, 6); H.face("rJ", "eOpen", "mSmirk", L[9]); H.brows("rJ", -18, 14, -6, L[9]); H.arms("rJ", -165, -150, L[9]);
+      tl.fromTo("#rJ", { x: 500 }, { x: 0, duration: .3, ease: "back.out(2)" }, L[9]); tl.fromTo("#malJ", { x: 500 }, { x: 0, duration: .34, ease: "back.out(2)" }, L[9]);
+      H.pop("#ofJ", tw("2 MILLONES", L[9]), null, -4); H.face("rJ", "eHappy", "mLaugh", tw("YA")); H.hop("#rJ", tw("YA") + .05, 30); H.shake("#s9cam", tw("YA") + .05, 12);
+      // 10 — ¿Se la vendes… o la subastas? Comenta: VENDER o SUBASTAR.
+      tl.set("#vK", { opacity: 1 }, L[10]).fromTo("#vK", { scale: .85 }, { scale: 1, duration: .25, ease: "back.out(2)" }, L[10]); H.pop("#com", L[10] + .1, null, -2);
+      H.face("yK", "eOpen", "mSmirk", L[10]); H.arms("yK", -165, -90, L[10]);
+      tl.fromTo("#yK-pup", { x: -14 }, { keyframes: [{ x: 14 }, { x: -14 }, { x: 14 }, { x: -14 }, { x: 0 }], duration: END - L[10], ease: "sine.inOut" }, L[10]);
+      tl.fromTo("#vK .lado", { scale: 1 }, { scale: 1.04, duration: .25, yoyo: true, repeat: 5, stagger: .25, ease: "sine.inOut" }, tw("COMENTA"));
+
+      K.captions(tl, document.getElementById("subs"), D.words, ["CENTAVO", "EMPATARON", "FUNDIR", "VENDÉRSELAS", "HORNO", "POLICÍA", "DELITO", "CÁRCEL", "PRESO", "BIZCO", "LINCOLN", "BRONCE", "ACERO", "PUERTA", "YA", "VENDES", "SUBASTAS", "VENDER", "SUBASTAR"], END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["video"] = tl;
+    })();
+  </script>
+</template>

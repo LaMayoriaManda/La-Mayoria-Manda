@@ -1,0 +1,120 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #14204a; font-family: "Archivo Black", sans-serif; }
+    /* fuentes fijas aquí (HyperFrames empaqueta las que ve en este CSS); el resto del estilo lo pone mix_kit.js */
+    #root .grp, #root .big, #root .stamp span, #root .hud .val, #root .voto .lado b, #root .tnum { font-family: "League Gothic", sans-serif; }
+    #root .boom, #root .pill span, #root .hud .lab, #root .coin, #root .voto .ox, #root .tlab { font-family: "Archivo Black", sans-serif; }
+    #root .tel { position: absolute; border-radius: 64px; background: #16202e; box-shadow: 0 16px 0 rgba(22,32,46,.5); }
+    #root .tel .pan { position: absolute; left: 24px; top: 24px; right: 24px; bottom: 24px; border-radius: 44px; background: #f4f6fb; overflow: hidden; }
+    #root .tel .cab { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: #2fb36a; color: #fff; font-size: 44px; display: flex; align-items: center; justify-content: center; }
+    #root .tel .lab { position: absolute; left: 0; right: 0; text-align: center; color: #6b7280; font-size: 40px; }
+    #root .tel .num { position: absolute; left: 0; right: 0; text-align: center; color: #16202e; line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="video" data-width="1080" data-height="1920">
+    <!-- "Dilema real": cada frase de la voz (assets/datos.js) es una escena; los textos de pantalla salen de assets/txt.js (español o inglés). -->
+    <div id="todo" class="clip" data-start="0" data-duration="37.3" style="position:absolute;inset:0" data-layout-allow-overflow data-layout-allow-overlap data-layout-ignore>
+      <div id="escenas" style="position:absolute;inset:0"></div>
+      <div id="hudHost" style="position:absolute;inset:0"></div>
+      <div id="subs" style="position:absolute;inset:0"></div>
+      <div id="flash" class="flash"></div>
+    </div>
+  </div>
+  <script src="assets/peon_mix.js"></script>
+  <script src="assets/mix_kit.js"></script>
+  <script src="assets/datos.js"></script>
+  <script src="assets/txt.js"></script>
+  <script>
+    (function () {
+      const K = window.Kit, P = window.PeonMix, D = window.DATOS, T = window.TXT, O = K.O, L = D.lines, END = 37.3;
+      const st = document.createElement("style"); st.textContent = K.css; document.querySelector('[data-composition-id="video"]').appendChild(st);
+      const nz = s => s.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑÜ0-9$]/g, "");
+      const tw = (pre, desde) => { const w = D.words.find(w => w.s >= (desde || 0) && nz(w.w).startsWith(nz(pre))); if (!w) throw new Error("palabra no encontrada: " + pre); return w.s; };
+      const C = T.cue, fmt = v => v.toLocaleString("en-US").replace(/,/g, T.sep);
+      const pill = (id, top, txt, bg, col) => `<div id="${id}" class="pill" style="top:${top}px"><span style="background:${bg};color:${col || O}">${txt}</span></div>`;
+      const big = (id, top, txt, size, col) => `<div id="${id}" class="big" style="top:${top}px;font-size:${size}px;color:${col || "#ffd23f"}">${txt}</div>`;
+      const boom = (id, x, y, txt, size, col) => `<div id="${id}" class="boom" style="left:${x}px;top:${y}px;font-size:${size || 100}px;color:${col || "#ffd23f"}">${txt}</div>`;
+      const obj = (id, x, y, w, h, svg) => `<div id="${id}" class="obj" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${svg}</div>`;
+      const scene = (id, inner) => `<div id="${id}" class="scene"><div id="${id}cam" class="cam">${inner}</div></div>`;
+      const stamp = (id, top, txt, col) => `<div id="${id}" class="stamp" style="top:${top}px"><span style="color:${col || "#e0282e"};border-color:${col || "#e0282e"}">${txt}</span></div>`;
+      const tel = (id, x, y, w, h, numId, size) => `<div id="${id}" class="tel" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="pan"><div class="cab tlab">${T.banco}</div>
+        <div class="lab tlab" style="top:${Math.round(h * .3)}px">${T.saldo}</div><div id="${numId}" class="num tnum" style="top:${Math.round(h * .42)}px;font-size:${size}px">$500${T.sep}000</div></div></div>`;
+      const carta = `<svg viewBox="0 0 300 380"><rect x="10" y="10" width="280" height="360" rx="16" fill="#fff" stroke="${O}" stroke-width="12"/><text x="150" y="90" font-family="Archivo Black" font-size="${T.carta.length > 9 ? 30 : 40}" text-anchor="middle" fill="${O}">${T.carta}</text>
+        <g stroke="#c4cad6" stroke-width="12" stroke-linecap="round"><line x1="50" y1="150" x2="250" y2="150"/><line x1="50" y1="200" x2="250" y2="200"/><line x1="50" y1="250" x2="200" y2="250"/></g><path d="M60 320 Q 110 290 150 320 T 240 310" stroke="#3d7bff" stroke-width="8" fill="none"/></svg>`;
+      const banco = `<svg viewBox="0 0 360 360"><polygon points="20,120 180,20 340,120" fill="#f2eeff" stroke="${O}" stroke-width="12" stroke-linejoin="round"/><rect x="40" y="120" width="280" height="200" fill="#dcd5f7" stroke="${O}" stroke-width="12"/>
+        <g fill="#f4f0ff" stroke="${O}" stroke-width="10"><rect x="70" y="150" width="40" height="150"/><rect x="160" y="150" width="40" height="150"/><rect x="250" y="150" width="40" height="150"/></g><rect x="20" y="310" width="320" height="34" fill="#b9b0e6" stroke="${O}" stroke-width="10"/></svg>`;
+      const bolsa = `<svg viewBox="0 0 300 320"><path d="M80 300 Q 20 170 110 120 L 90 70 L 210 70 L 190 120 Q 280 170 220 300 Z" fill="#ffe08a" stroke="${O}" stroke-width="12" stroke-linejoin="round"/><text x="150" y="250" font-family="Archivo Black" font-size="110" text-anchor="middle" fill="#2fb36a" stroke="${O}" stroke-width="5">$</text></svg>`;
+      const carro = `<svg viewBox="0 0 360 420"><rect x="60" y="40" width="200" height="150" fill="#d89a5a" stroke="${O}" stroke-width="10"/><rect x="80" y="190" width="180" height="140" fill="#c8843f" stroke="${O}" stroke-width="10"/>
+        <path d="M40 10 L40 360 L300 360" fill="none" stroke="${O}" stroke-width="22" stroke-linecap="round"/><path d="M40 10 L40 360 L300 360" fill="none" stroke="#e0282e" stroke-width="10" stroke-linecap="round"/><circle cx="90" cy="380" r="32" fill="#2a2f5e" stroke="${O}" stroke-width="10"/><circle cx="260" cy="380" r="32" fill="#2a2f5e" stroke="${O}" stroke-width="10"/></svg>`;
+      const mazo = `<svg viewBox="0 0 260 260"><line x1="70" y1="190" x2="170" y2="90" stroke="${O}" stroke-width="30" stroke-linecap="round"/><line x1="70" y1="190" x2="170" y2="90" stroke="#b37a4f" stroke-width="16" stroke-linecap="round"/>
+        <rect x="120" y="20" width="130" height="80" rx="16" fill="#8a5a3c" stroke="${O}" stroke-width="12" transform="rotate(45 185 60)"/></svg>`;
+      const estrado = `<svg class="bg" viewBox="0 0 1080 1920"><rect x="120" y="1180" width="840" height="360" rx="20" fill="#8a5a3c" stroke="${O}" stroke-width="14"/><rect x="120" y="1180" width="840" height="50" fill="#a86f48"/><circle cx="540" cy="1370" r="70" fill="#ffd23f" stroke="${O}" stroke-width="10"/></svg>`;
+      const voto = id => K.voto(id, T.dev, T.ren, "#3ad16b", "#ff4f8b", obj(id + "a", 63, 260, 360, 360, banco), obj(id + "b", 43, 200, 260, 330, carta) + obj(id + "c", 213, 360, 230, 245, bolsa));
+
+      document.getElementById("escenas").innerHTML = [
+        scene("s0", K.BG.tel() + pill("real", 380, T.real, "#ffd23f") + tel("t0", 250, 470, 580, 600, "n0", 150) + stamp("err", 640, T.error) + K.pawnDiv("w0", 260, 1103, 560)),
+        scene("s1", K.BG.bodega() + pill("chile", 380, T.chile, "#4fd3ff") + big("mes", 520, T.sueldoMes, T.sueldoMes.length > 14 ? 120 : 150) + obj("carro", 120, 1290, 330, 385, carro) + K.pawnDiv("w1", 470, 1190, 460)),
+        scene("s2", K.BG.tel("#2a0f3a", "#5a1a6e") + tel("t2", 140, 400, 800, 680, "n2", 190) + K.pawnDiv("w2", 260, 1103, 560)),
+        scene("s3", K.BG.oficina() + K.pawnDiv("j3", 60, 1170, 480) + K.pawnDiv("w3", 560, 1200, 460) + boom("voy", 0, 560, T.voy, T.voy.length > 14 ? 80 : 96, "#fff")),
+        scene("s4", K.BG.foco("#14204a", "#2a3d8c") + pill("com4", 352, T.comenta, "#fff") + voto("v4") + K.pawnDiv("w4", 360, 1300, 360)),
+        scene("s5", K.BG.bodega() + obj("carro5", 380, 1290, 330, 385, carro) + boom("q5", 470, 560, "?", 220, "#fff") + obj("cart5", 390, 500, 300, 380, carta)),
+        scene("s6", K.BG.oficina() + K.pawnDiv("j6", 260, 1103, 560) + stamp("den", 520, T.denuncia, "#e0282e")),
+        scene("s7", K.BG.tribunal() + pill("civil", 380, T.civil, "#4fd3ff") + K.pawnDiv("juez", 330, 600, 420) + obj("mz7", 680, 980, 220, 220, mazo) + estrado + stamp("abs", 1560, T.absuelto, "#2fb36a")),
+        scene("s8", K.BG.oficina() + pill("ape", 380, T.apel, "#ffd23f") + K.pawnDiv("j8", 260, 1103, 560) + stamp("rech", 560, T.rech, "#e0282e")),
+        scene("s9", K.BG.foco("#14204a", "#2a3d8c") + pill("com9", 352, T.comenta, "#fff") + voto("v9") + K.pawnDiv("w9", 360, 1300, 360)),
+      ].join("");
+      document.getElementById("hudHost").innerHTML = `<div id="hud" class="hud"><div class="lab" style="left:34px;top:16px">${T.hudL}</div><div class="val" style="left:30px;top:44px">$500${T.sep}000</div>
+        <div class="lab" style="left:470px;top:16px">${T.hudR}</div><div id="hudR" class="val" style="left:466px;top:44px">$0</div></div>`;
+      const pw = (id, c, x) => document.getElementById(id).innerHTML = P.pawn(id, c, x || {});
+      ["w0", "w1", "w2", "w3", "w4", "w9"].forEach(i => pw(i, P.GREEN, { cap: "#ffd23f" })); ["j3", "j6", "j8"].forEach(i => pw(i, P.GRAY, { tie: 1, thickBrows: 1 })); pw("juez", P.DARK, { thickBrows: 1 });
+
+      const tl = gsap.timeline({ paused: true }), H = K.helpers(tl);
+      H.scenes(["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"], [0, ...L.slice(1)], END);
+      H.life(["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"], [0, ...L.slice(1)], END, ["w0","w1","w2","w3","w4","w9","j3","j6","j8","juez"]);
+      // marcador: su sueldo contra lo que le depositaron (sube mientras se dice el gancho)
+      H.count(document.getElementById("hudR"), .2, 2.4, 0, 165398851, v => "$" + fmt(v));
+      // 0 — Le depositaron 27 años de sueldo… en un solo día. Por error.
+      H.pop("#real", .1, null, -2); H.face("w0", "eShock", "mO", 0); H.arms("w0", -150, -150, 0); H.brows("w0", 0, 0, -20, 0); tl.set("#w0-pup", { y: -18 }, 0);
+      H.count(document.getElementById("n0"), .2, 2.4, 500000, 165398851, v => "$" + fmt(v)); H.push("#s0cam", 0, L[1], 1.0, 1.06);
+      tl.to("#w0-cap", { y: -260, rotation: -30, duration: .35, ease: "power2.out" }, 2.6).to("#w0-cap", { y: -120, rotation: -60, duration: .3, ease: "power2.in" }, 2.95);
+      H.slam("#err", tw(C.error)); H.flash(tw(C.error)); H.shake("#s0cam", tw(C.error), 18); tl.set("#w0-sw", { opacity: 1 }, tw(C.error)); H.face("w0", "eShock", "mWob", tw(C.error));
+      // 1 — Chile, 2022. Ganaba unos $500.000 al mes.
+      H.pop("#chile", L[1] + .05, null, -3); H.face("w1", "eOpen", "mSmirk", L[1]); H.arms("w1", -100, -100, L[1]);
+      tl.fromTo(["#w1", "#carro"], { x: 400 }, { x: 0, duration: 1.2, ease: "power1.out" }, L[1]); H.pop("#mes", tw(C.sueldo), null, -2);
+      // 2 — Abre su cuenta: 165 millones
+      H.face("w2", "eOpen", "mSmirk", L[2]); H.arms("w2", -150, -150, L[2]); tl.set("#w2-pup", { y: -18 }, L[2]); document.getElementById("n2").textContent = "$165" + T.sep + "398" + T.sep + "851";
+      tl.fromTo("#t2", { scale: .6, rotation: -6 }, { scale: 1, rotation: 0, duration: .3, ease: "back.out(2)" }, L[2]);
+      H.face("w2", "eShock", "mO", tw(C.millones)); tl.fromTo("#w2-eShock", { scale: 1 }, { scale: 1.35, svgOrigin: "300 284", duration: .12, yoyo: true, repeat: 3 }, tw(C.millones)); H.flash(tw(C.millones)); H.hop("#w2", tw(C.millones), 40);
+      tl.fromTo("#n2", { scale: 1 }, { scale: 1.12, duration: .15, yoyo: true, repeat: 1 }, tw(C.millones));
+      // 3 — La empresa le pide que los devuelva. Él dice: "Voy al banco".
+      H.face("j3", "eOpen", "mWob", L[3]); H.brows("j3", 20, -20, 4, L[3]); H.arms("j3", -165, -70, L[3]); H.face("w3", "eOpen", "mSmirk", L[3]); H.arms("w3", -165, -165, L[3]);
+      H.pop("#voy", tw(C.banco) - .45, null, 3); H.face("w3", "eHappy", "mGrin", tw(C.banco) - .45); H.pose("w3", -165, -20, tw(C.banco) - .45);
+      tl.to("#w3", { x: 640, duration: .6, ease: "power2.in" }, L[4] - .7);
+      // 4 — ¿Tú qué harías? ¿Los devuelves… o renuncias? (1 s para pensar)
+      tl.set("#v4", { opacity: 1 }, L[4]).fromTo("#v4", { scale: .85 }, { scale: 1, duration: .25, ease: "back.out(2)" }, L[4]); H.pop("#com4", L[4] + .1, null, -2);
+      H.face("w4", "eOpen", "mSmirk", L[4]); H.arms("w4", -165, -90, L[4]);
+      tl.fromTo("#w4-pup", { x: -14 }, { keyframes: [{ x: 14 }, { x: -14 }, { x: 14 }, { x: -14 }], duration: L[5] - L[4], ease: "sine.inOut" }, L[4]);
+      tl.fromTo("#v4 .lado", { scale: 1 }, { scale: 1.04, duration: .25, yoyo: true, repeat: 3, stagger: .25, ease: "sine.inOut" }, tw(C.devuelves));
+      // 5 — Él no volvió. Días después… mandó su renuncia.
+      tl.set("#cart5", { opacity: 0 }, L[5]); H.pop("#q5", L[5] + .1, tw(C.renuncia, L[5]) - .3, 0);
+      tl.set("#cart5", { opacity: 1 }, tw(C.renuncia, L[5]) - .3).fromTo("#cart5", { x: 700, rotation: 40 }, { x: 0, rotation: -6, duration: .35, ease: "back.out(1.6)" }, tw(C.renuncia, L[5]) - .3);
+      // 6 — La empresa lo denunció.
+      H.face("j6", "eOpen", "mWob", L[6]); H.brows("j6", 24, -24, 6, L[6]); H.arms("j6", -40, -40, L[6]); H.hop("#j6", L[6] + .3, 30); H.slam("#den", L[6] + .45); H.shake("#s6cam", L[6] + .45, 16);
+      // 7 — En 2025, un juez lo absolvió: no fue delito. Era un pago indebido… que se reclama por otra vía.
+      H.face("juez", "eOpen", "mSmirk", L[7]); H.arms("juez", -165, -40, L[7]);
+      tl.fromTo("#mz7", { rotation: -50 }, { rotation: 15, duration: .12, ease: "power3.in", transformOrigin: "80% 80%" }, tw(C.absolvio)); H.slam("#abs", tw(C.absolvio) + .1); H.shake("#s7cam", tw(C.absolvio) + .1, 14);
+      H.pop("#civil", tw(C.indebido), null, -3);
+      // 8 — La empresa apeló… y volvió a perder.
+      H.pop("#ape", L[8] + .05, null, -2); H.face("j8", "eOpen", "mSmirk", L[8]); H.arms("j8", -40, -40, L[8]);
+      H.slam("#rech", tw(C.perder)); H.face("j8", "eShock", "mWob", tw(C.perder)); tl.set("#j8-sw", { opacity: 1 }, tw(C.perder)); H.brows("j8", 18, -18, -6, tw(C.perder)); H.shake("#s8cam", tw(C.perder), 16);
+      // 9 — ¿Tú qué habrías hecho? Comenta: DEVOLVER o RENUNCIAR.
+      tl.set("#v9", { opacity: 1 }, L[9]).fromTo("#v9", { scale: .85 }, { scale: 1, duration: .25, ease: "back.out(2)" }, L[9]); H.pop("#com9", L[9] + .1, null, -2);
+      H.face("w9", "eOpen", "mSmirk", L[9]); H.arms("w9", -165, -90, L[9]);
+      tl.fromTo("#w9-pup", { x: -14 }, { keyframes: [{ x: 14 }, { x: -14 }, { x: 14 }, { x: 0 }], duration: END - L[9], ease: "sine.inOut" }, L[9]);
+      tl.fromTo("#v9 .lado", { scale: 1 }, { scale: 1.04, duration: .25, yoyo: true, repeat: 5, stagger: .25, ease: "sine.inOut" }, tw(C.comenta));
+
+      K.captions(tl, document.getElementById("subs"), D.words, T.keys, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["video"] = tl;
+    })();
+  </script>
+</template>

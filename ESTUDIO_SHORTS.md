@@ -658,6 +658,90 @@ Fuentes: los primeros segundos de 5 Shorts que rompen, mirados cuadro a cuadro e
 - Hora: https://buffer.com/resources/best-time-to-post-on-youtube/ · https://metricool.com/best-time-to-post-on-youtube/
 - Cantidad de videos: https://outlierkit.com/resources/faceless-youtube-channels/
 
+## 20. Decimotercera ronda (23 nov): por qué le va tan bien a @le_quedan_30_dias (pedido del dueño: "no copies el estilo, estudia por qué le va tan bien")
+
+Cuenta de Instagram con **la misma idea que nuestra serie**: "Cada video termina con una elección. Tú votas, y pasa". 175 mil seguidores, 42 publicaciones; de los 28 reels que se cargaron, **54,3 M de vistas en total, ninguno bajo 571 mil**, el mejor 5,7 M. Un capítulo por día (Día 1 → Día 29) y dos "episodios especiales" fijados que resumen 10 días cada uno. Se miraron el Día 1 y los dos más vistos (cuadros y transcripción, solo para estudiar; no se guarda nada de ellos en el repositorio). No se ve su retención: lo que sigue es lo que se puede observar.
+
+### 20.1 Por qué funciona (lo que hacen distinto a nosotros)
+1. **Una persona, una meta y una fecha límite, dichas en el primer segundo:** "¡30 días! Es el tiempo que le queda a Diego antes de su cita con Lucía". Lo que está en juego es humano (amor, vergüenza) y se entiende sin contexto. Lo nuestro ("de $100 al millón", ahora "a los mil millones") es una cifra sin plazo y sin nadie a quien le importe.
+2. **El progreso se ve siempre:** "días restantes" que bajan y una barra de "glow-up" en %. La cuenta regresiva da urgencia y promete un final: la gente vuelve para ver si llega.
+3. **El voto cambia algo que se ve y es para siempre** en el personaje ("cada cambio es para siempre"). El que votó se ve reflejado. En nuestra serie el voto cambia un negocio, algo abstracto.
+4. **Votar es fácil: 2 opciones, UNA palabra** ("Comenta UNA palabra: DIENTES o PELO") y cada opción dibujada como resultado, lado a lado. Una palabra es un comentario natural; una letra A–D obliga a recordar qué era cada una.
+5. **Arranca reconociendo a los votantes y pinchando a los perdedores:** "Ustedes eligieron la ducha, por fin… Los que votaron caminar son crueles". Hace sentir que votar importa y abre la discusión en los comentarios.
+6. **Un chiste cada 2–3 segundos.** El narrador se burla del personaje (asco, vergüenza, mala suerte) y cada escena es un chiste nuevo. Lo nuestro es más informativo ("Dato real") que gracioso.
+7. **Cita fija:** "El día 2 sale mañana a las 7 p. m." y un capítulo por día durante 30 días. El público sabe cuándo volver.
+8. **Puerta de entrada para el que llega tarde:** "Empieza por el Día 1" en la bio y resúmenes fijados de 10 días. Cada capítulo igual se entiende solo.
+9. **Una segunda intriga:** los mensajes con Lucía (no la mostramos, ¿le contestará?) sostienen el interés aunque el voto del día sea chico.
+
+### 20.2 Qué podemos aplicar sin copiar su estilo (propuestas, falta que el dueño decida)
+- Darle a la T2 una **persona y un plazo** (por ejemplo, el de enfrente te apuesta algo con fecha) y un contador que se vea siempre. La prueba del mix ya tiene el marcador fijo "Tu dinero → meta" arriba.
+- **Votar con una palabra y 2 opciones**, cada una dibujada como resultado.
+- Abrir cada capítulo con **"Ustedes eligieron X"** + una broma para los que votaron lo otro.
+- Más humor: **un chiste cada 3 s** en el guion, con el rival burlándose.
+- **Hora fija** anunciada en el video (el dueño publica al momento: decidir con él si anunciar "mañana a esta hora").
+
+### 20.3 La prueba del mix (23 nov)
+El dueño: "algo como el anterior pero que se vea mil veces mejor". Prueba de 8,2 s en `pruebas/mix-8s/` (render `out/mix.mp4`), lado a lado con el Cap 12 y el T2 Cap 1 en `pruebas/comparacion_mix.mp4`, con la misma voz del T2 Cap 1. Se queda lo del Cap 12 (peones, neón, noche, contorno grueso) y cambia: mundo dibujado detrás (casa, ventana, banco, caja), peones con sombreado y caras con gestos (ojos de estrella, de susto, cejas, boca que tiembla, gota de sudor), un plano nuevo cada 1–2 s, golpes con temblor y destello, marcador fijo arriba y subtítulos grandes de 1–3 palabras con la palabra clave en amarillo, más arriba (ya no tapan la zona de abajo de YouTube).
+
+## 21. Decimocuarta ronda (23 nov, noche): estudiar más antes del Cap 2 y arreglar los videos sueltos (pedido del dueño: "estudia un poco más para despegar… y los otros videos, que no les está yendo muy bien")
+
+Fuentes nuevas de esta ronda: **Studio → Investigación** (YouTube muestra los Shorts que más rompen en el nicho que le asigna a cada canal, y lo que mira nuestro público), **Studio → Público** de los dos canales, el alcance de cada video suelto y 12 Shorts del nicho mirados en sus primeros 3 s y transcritos.
+
+### 21.1 Lo que dicen nuestros datos
+- **Los 23 videos siguen bajo ~1.300 vistas.** Las reglas del primer segundo (19.3) subieron el "se quedaron" del suelto en español de 38 % a 56 %, pero no llegaron al 70 %.
+- **Robo del siglo (ES): la historia funciona.** 92 % visto de promedio y la curva casi plana hasta el final, con repeticiones. Lo que lo frena es el primer segundo (44 % deslizó) y que **nadie lo compartió** (0).
+- **Melaza (EN): YouTube casi no lo probó.** Se lo mostró a **46 personas** (los Emúes: 469), aunque retuvo mejor (45 % contra 38 %). No tiene avisos, reclamos ni restricciones. Es distribución, no contenido: el canal en inglés tiene 13 suscriptores y 99 % de público nuevo, y YouTube le da pruebas chicas y desparejas (360, 858, 964, 1.302, 327, 1.265, 1.159, 199, 1.209, 93).
+- **Quién nos mira (español, 28 días):** **72 % tiene 25–44 años**, 63 % hombres; México 31 %, EE. UU. 12 %, Argentina 10 %, España 8 %, Perú 7 %. El 37 % del tiempo se ve en TV. **Nadie vuelve:** 98 % nuevos, 0 % habituales.
+- **Inglés:** EE. UU. 55 %, Filipinas 8 %; 30 % de 13–17 años y 50 % de 25–44.
+- **A qué hora está conectado nuestro público (Studio, hora de Caracas):** lunes a viernes de **5 a 9 p. m.** (lunes y viernes desde las 4); sábado y domingo de **1 o 2 a 8–9 p. m.** Nuestros últimos videos salieron a las **12:20 a. m.**, cuando ya casi no hay nadie.
+- **Los videos que traen gente que vuelve** (Studio, "videos que aumentan tu público") son los Caps 1–3, los que eran **una pregunta**: "¿llegas al millón?", "¿Revender zapatillas funciona?", "¿Ahorrar sirve de algo?".
+
+### 21.2 Lo que YouTube dice que rompe en nuestro nicho (Studio → Investigación)
+Dos familias dominan en los dos idiomas:
+
+**A. "Elige tú", y se decide ahí mismo** (el que mira juega dentro del video, no espera dos días):
+- "Which Money Pill Would You Choose" (Nibzos, 22 mil subs): **8,3 M**, más de 100× su canal. Dura 5 s: dos pastillas ($1 por segundo o $500 millones ya) y una cara reaccionando.
+- "¿Dinero o Relación? ¿Qué vas a elegir?" (Funny Honey): 4 M, 72×.
+- "Eres el rey y decides todo con sí o no" (Furia Games): 2 M, más de 100×. Decisiones rápidas con contadores que suben y bajan en pantalla.
+- "¿Qué sacrificas por ser millonario?" (Sebas2m, 13 mil subs): 481 mil, 31×. Arranca con la pregunta a cámara en el cuadro 0.
+- "Build Your Perfect Backyard" (Waterboyz): 9,4 M, 44×. Eligen una cosa por ronda con $20.
+
+**B. Historias de dinero con una paradoja en una línea:**
+- "Russia Guarded an Empty Lawn for 60 Years" (Segment Zero, 18,5 mil subs): **3,4 M**, 25×. **Personajes 2D simples en un mundo dibujado**, como el mix. La voz arranca en el cuadro 0 ("For over 60 years, soldiers guarded…"). El género de la melaza y los Emúes **sí rompe en inglés**.
+- "He Refused $30 Million Just To Hear One Admission" (Dommy): 830 mil, 28×. Cuadro 0: el inventor y "turned down a 30 million dollar check".
+- "El plan más loco para hacerse rico" (Historia Recargada): 4,9 M. 3D animado, arranca con "Si quieres hacerte rico…". No es real: es un plan absurdo contado como consejo, y el humor sostiene el video.
+- "El vendedor cometió un error que jamás imaginó": 2,3 M, 70×.
+
+**Las transcripciones lo confirman:** en todos los que tienen voz, la primera frase ya es la paradoja o la pregunta ("For over 60 years, Russian soldiers guarded an empty patch of grass", "So this inventor turned down a 30 million dollar check", "¿Qué estarías dispuesto a sacrificar por ser millonario?", "Ser rey suena facilísimo hasta que descubres que solo puedes contestar sí o no"). Ninguno arranca con contexto ni con fecha.
+
+**Lo que mira nuestro público, además:** humor, curiosidades y juegos para participar ("Adivina la película", "¿Qué prefieres, frutas o verduras?", "Da los milisegundos exactos", "¿Podrías sobrevivir a…?").
+
+### 21.3 La conclusión
+Nuestra serie le pide al público que **vote para el capítulo que sale en dos días**: el premio llega tarde y nadie vuelve (0 % habituales). Lo que rompe en nuestro nicho **te hace decidir ahora** y te da el resultado, o la discusión, en el mismo video. Además, la pregunta o la paradoja está en el primer segundo y el tema es dinero.
+
+### 21.4 Plan
+**Serie (T2, español), con el estilo del mix (20.3):**
+1. **Cada capítulo se juega entero en el video.** Primer segundo: cara + paradoja de dinero + una pregunta que el que mira contesta en su cabeza. En la mitad: "¿Tú qué harías?", con 1 s para pensar, y la respuesta. Al final, el voto del próximo, con **2 opciones de una palabra**, dibujadas lado a lado.
+2. **"Ustedes eligieron X"** como sello en el cuadro 0, con una broma para los que votaron lo otro (20.1.5).
+3. **Un chiste cada ~3 s** con el rival.
+4. **Tenerlo listo entre las 5 y las 9 p. m.** y subirlo apenas esté (sin programar, como quiere el dueño: lo que se mueve es la hora de terminar).
+
+**Videos sueltos: un formato propio, "Dilema real"** (junta las dos familias y el "la mayoría manda" del canal):
+- Una historia real de dinero que se corta en el momento de decidir: "Le pagaron 330 veces su sueldo por error. ¿Lo devuelves o renuncias?". Comenta UNA palabra. 1–2 s con las dos opciones dibujadas. Después, lo que pasó de verdad, con giro.
+- El título es la paradoja y la pregunta. Se entiende solo, hace comentar (la gente discute) y da ganas de mandárselo a alguien ("¿tú qué harías?").
+- **Español:** historias de Latinoamérica o de dinero que le importan a gente de 25–44 (sueldo, deudas, lotería, errores de banco, negocios absurdos).
+- **Inglés:** mismo formato, más historias raras con paradoja estilo Segment Zero, en EE. UU. de noche (7–10 p. m. de Caracas). Publicar seguido (uno cada 1–2 días): con pruebas tan chicas, hacen falta más tiros.
+- Ideas para comprobar antes de usar (skill comprobar-datos): el trabajador chileno al que le pagaron ~330 veces su sueldo por error y renunció (2022); el hombre que compró 12.150 pudines para ganar 1,25 millones de millas (1999); el estafador que "vendió" la Torre Eiffel (1925).
+
+**Cómo se mide** (48 h): "se quedaron" ≥ 65–70 %, **comentarios por cada 1.000 vistas** y **compartidos**. Antes de producir: prueba de 3 s de cada uno al lado del Cap 12 y del robo del siglo.
+
+### Fuentes de la sección 21
+- Studio de los dos canales (Público, Investigación, Alcance y Participación de cada video), 23 nov.
+- Shorts mirados: https://youtube.com/shorts/UFXy1iqCSY0 · https://youtube.com/shorts/wGbCNw1n-cI · https://youtube.com/shorts/kJNz2oTdWEM · https://youtube.com/shorts/HqzrZsPswOA · https://youtube.com/shorts/joGNAX2eP_A · https://youtube.com/shorts/0onFRmC_qJ8 · https://youtube.com/shorts/cQB_wugMVtk · https://youtube.com/shorts/qKuAFgJ538Q · https://youtube.com/shorts/5-ryfmvJ6v0 · https://youtube.com/shorts/Fiv-H4KT9LY · https://youtube.com/shorts/SaC_E_C6-10 · https://youtube.com/shorts/kvPiP5xre6M
+- Shorts que no salen en el feed (guías, no YouTube): https://cut.pro/en/blog/youtube-shorts-stuck-low-views-2026 · https://nerdbot.com/2026/09/21/youtube-shorts-not-getting-views/
+- Dilemas y "what would you do": https://clippie.ai/blog/what-if-stickman-videos-ideas · https://ghostshorts.com/blog/how-to-make-would-you-rather-videos-for-tiktok-2026
+- Doblaje automático (para más adelante): https://blog.youtube/creator-and-artist-stories/youtube-auto-dubbing-explained/ · https://support.google.com/youtube/answer/15569972
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.

@@ -1,0 +1,44 @@
+<template>
+  <style>
+    /* Subtítulos del mix: 1 a 3 palabras, letra alta y condensada, palabra clave en amarillo, sin caja. */
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "League Gothic", sans-serif; }
+    #root .grp { position: absolute; left: 0; top: 1110px; width: 1080px; text-align: center; white-space: nowrap; font-size: 168px; line-height: 1;
+      color: #ffffff; -webkit-text-stroke: 22px #16202e; paint-order: stroke fill; letter-spacing: 1px; opacity: 0;
+      text-shadow: 0 10px 0 #16202e; }
+    #root .grp span { display: inline-block; margin: 0 10px; }
+    #root .grp .k { color: #ffd23f; }
+    #root .grp .c { color: #ff9a4d; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-host" class="clip" data-start="0" data-duration="8.2" style="position:absolute;inset:0">
+      <div id="g0" class="grp"><span>TIENES</span></div>
+      <div id="g1" class="grp"><span>UN</span><span class="k">MILLÓN</span></div>
+      <div id="g2" class="grp"><span>DE DÓLARES…</span></div>
+      <div id="g3" class="grp"><span>Y TE LO PAGAN</span></div>
+      <div id="g4" class="grp"><span>EN</span><span class="c">MONEDAS</span></div>
+      <div id="g5" class="grp"><span>DE UN</span><span class="k">CENTAVO</span></div>
+      <div id="g6" class="grp"><span>FUE EL DE</span></div>
+      <div id="g7" class="grp"><span class="k">ENFRENTE</span></div>
+      <div id="g8" class="grp"><span>COMPRÓ TU</span></div>
+      <div id="g9" class="grp"><span class="k">BANCO…</span></div>
+      <div id="g10" class="grp"><span>Y AHORA</span></div>
+      <div id="g11" class="grp"><span>TE PAGA</span><span class="k">ASÍ.</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // [id, entra, sale, golpe] — tiempos de la voz (t2cap1/voice/cuerpo_words.json)
+      const G = [["g0",0.30,0.85],["g1",0.85,1.50],["g2",1.50,2.22],["g3",2.22,2.85],["g4",2.85,3.55],["g5",3.55,4.72,1],
+                 ["g6",4.74,5.06],["g7",5.06,5.72,1],["g8",5.72,6.40],["g9",6.40,6.98,1],["g10",7.00,7.40],["g11",7.40,8.15,1]];
+      G.forEach(([id, a, b, hit]) => {
+        const s = hit ? 1.45 : 1.18;
+        tl.set("#" + id, { opacity: 1 }, a);
+        tl.fromTo("#" + id, { scale: s, y: 10, rotation: hit ? -3 : 0 }, { scale: 1, y: 0, rotation: 0, duration: hit ? 0.22 : 0.14, ease: "back.out(3)" }, a);
+        tl.set("#" + id, { opacity: 0 }, b);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>
