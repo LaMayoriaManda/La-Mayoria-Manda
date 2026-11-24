@@ -742,6 +742,20 @@ Nuestra serie le pide al público que **vote para el capítulo que sale en dos d
 - Dilemas y "what would you do": https://clippie.ai/blog/what-if-stickman-videos-ideas · https://ghostshorts.com/blog/how-to-make-would-you-rather-videos-for-tiktok-2026
 - Doblaje automático (para más adelante): https://blog.youtube/creator-and-artist-stories/youtube-auto-dubbing-explained/ · https://support.google.com/youtube/answer/15569972
 
+## 22. Decimoquinta ronda (24 nov): dos videos que mandó el dueño ("con lo que te queda de límite estudia estos videos")
+
+### 22.1 The Coding Sloth, "I Have Spent 1000+ Hours With Claude Code. This Is What I Learned" (22 min, 1,3 M de vistas, ago 2026)
+Guía de cómo trabajar con Claude Code gastando menos límite. Lo que nos sirve:
+1. **Una sesión nueva por tarea.** El límite se mide en tokens, no en mensajes: cada mensaje, archivo y respuesta suma, y en una conversación larga cada paso cuesta más. Pasados ~100–200 mil tokens el modelo además rinde peor (la "zona tonta") y, si se compacta a mitad de tarea, pierde calidad. **Para el canal: un video o un estudio = una sesión.** La continuidad ya está en RECETA.md, ESTUDIO_SHORTS.md y la memoria, así que una sesión nueva no pierde nada.
+2. **Pedidos concretos y sin investigar de más:** cada página o archivo que se lee gasta. Decir qué archivo o qué fuente usar.
+3. **Modo plan para lo grande y verificar siempre** (pruebas, capturas, mirar los cuadros). Ya lo hacemos con check, snapshot y freezedetect, más la skill verificar-antes-de-terminar.
+4. **Pocas skills y pocos conectores:** solo los que se usan (lo mismo concluimos el 17 y el 23 nov). Entre sus recomendaciones está ponytail, que ya está instalada.
+5. **Planear con el modelo grande e implementar con uno más barato,** y `/loop` para tareas que se repiten (por ejemplo, medir a las 48 h). Las dos cosas gastan límite: usarlas solo si el dueño lo pide.
+
+### 22.2 Anton – IA para todos, "El setup de Claude Code que ganó un hackathon, gratis" (Short, 97 s, 102 mil vistas, nov 2026)
+Es el mismo paquete del TikTok del 23 nov (Everything Claude Code: 71 agentes, 314 skills). No se instala, por lo mismo: es para programar y llenaría el contexto de skills que no usamos.
+**Lo que sí sirve para el canal es cómo pide comentarios:** "Comenta GUIA y te mando la guía en PDF". Es una palabra a cambio de algo, como "Comenta EQUIPO" (TikTok del 23 nov) y "Comenta UNA palabra" de @le_quedan_30_dias. Refuerza el voto de una palabra que ya usamos desde el T2 Cap 2 y el Dilema real. Idea para probar (sin pedirle nada a mano al dueño): que el voto prometa algo concreto ("los que comenten salen en el próximo capítulo").
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
