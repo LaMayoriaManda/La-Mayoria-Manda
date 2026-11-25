@@ -811,6 +811,34 @@ Reel de Instagram de **Empty M** (@empty_msg), 22 nov 2026: "Adidas vs Puma: los
 - **Siguiente suelto: Ronald Wayne**, el tercer socio de Apple que vendió su 10 % por $800 (guion en `sueltos/apple-es/GUION.md`). La casa de Edith (`sueltos/casa-es/`, voz grabada) queda guardada para después: no es una marca conocida.
 - Pendiente aparte (pide permiso del dueño, porque es crear una cuenta): el reel viene de Instagram. Subir los sueltos también a Instagram Reels podría pesar tanto como el contenido.
 
+## 25. Decimoctava ronda (25 nov, ~1:30 a. m.): todo lo que rompe en nuestro nicho, no un solo video (dueño: "inspírate en todos los posibles… haz del nicho que se te dé la gana, el que despegue más")
+Fuente: **Studio → Investigación → Videos exitosos en mi nicho** (lo que YouTube le muestra a nuestro público): **95 Shorts** en `datos/investigacion_25nov_es.txt`. De esos, 16 de dinero e historias reales bajados y mirados (cuadro 0 en `datos/nicho_dinero_primer_cuadro_25nov.png`, primeras frases en `datos/nicho_dinero_25nov_primeras_frases.txt`, datos en `datos/nicho_dinero_25nov_meta.txt`). La búsqueda automática (`motor/outliers.py`) con temas de marcas no sirvió: devolvió canales de marcas que venden productos.
+
+### 25.1 Las familias que más rompen con NUESTRO público (95 videos)
+| Familia | Ejemplos (vistas, veces sobre su canal) | ¿La podemos hacer sin cara ni grabar? |
+|---|---|---|
+| **Elige / acertijo / juego** | Mecánica de Minecraft que elegirías 8,4 M (58x) · Dinero o relación 4,2 M (72x) · Rey con sí o no 2 M (>100x) · ¿Dónde está el dólar perdido? 1,1 M (40x, canal de 28 mil) · ¿Dónde pones los brazos? 2,4 M · ¿Cuál es el código? 1,7 M · Combo del cine 2 M | **Sí**, y es lo que dice el nombre del canal |
+| Humor animado de personajes | 10 M, 7,8 M, 6,3 M, 6,2 M, 3,9 M | Difícil: depende de actuación y chistes muy finos |
+| Curiosidad con personajes 3D | Candados de París 3,9 M (57x) · Llenar el Gran Cañón 1,5 M (43x) · Lámpara con lava real 918 mil | Sí |
+| Historias de dinero | Galletas con cartón 6,5 M · Vendedor 2,3 M · MrBeast 3,8 M · Shark Tank 2,8 M · Google y la aerolínea 2,7 M | 11 de 16 usan **una cara real a cámara o imágenes reales**; las animadas son minoría |
+
+### 25.2 Lo que se repite en los 16 de dinero
+- **La voz arranca contando, sin presentación:** "Cuando esta mujer llegó a la tienda…", "Cada vez que el ladrón robaba…", "El temporizador no había empezado…", "¿Por qué te pueden cobrar 3.000 dólares si bajas por esta duna?".
+- **Cuadro 0 = una cara o una acción en movimiento**, casi nunca un texto gigante: la letra es solo el subtítulo de la primera palabra. Lo que no falla es la cara.
+- **Duración:** los que más se multiplican duran **13–36 s** (galletas 29 s, vendedor 20 s, candados 25 s, duna 27 s, millonario en segundos 13 s). Hay largos que también rompen (Shark Tank 179 s), pero son entrevistas con cara real.
+- **Nuestra misma historia de Chile**, contada por @Chora con cara a cámara e imágenes reales: 140 mil vistas. A nosotros, en animación y 37 s: 96 (EN). La historia no era el problema.
+
+### 25.3 Decisión (el dueño dejó el nicho a criterio de Claude)
+**Formato principal nuevo, en los dos canales: "¿QUÉ ELIGES?", de 15–20 s.** Junta las dos familias que más rompen (elige + dinero real) y es literalmente "la mayoría manda":
+- **Cuadro 0:** las dos opciones dibujadas lado a lado (A / B) + una cara, y la voz ya preguntando: "¿Vendes tu 10 % de Apple por 800 dólares… o te lo quedas?".
+- **3 s con cuenta regresiva** para elegir (el que mira juega en su cabeza).
+- **La respuesta real con giro** en 1–2 frases ("Él vendió. Hoy valdría 400 mil millones.") o, si es un acertijo, la solución.
+- **"Comenta A o B"** y final que empalma con el inicio para que se repita solo.
+- Cortos = más baratos de hacer = **2 o 3 por día**. Con pruebas tan chicas de YouTube, hacen falta más tiros.
+- Una plantilla única de HyperFrames para todos (cambian textos, dibujos y voz), así cada video sale en minutos, no en horas.
+- Historias de 30–60 s (Apple, la casa de Edith): se convierten a este formato; la serie T2 y los sueltos largos quedan en pausa hasta medir.
+- **Se mide a las 48 h:** se quedaron ≥ 70 %, visto ≥ 100 % (repeticiones) y comentarios por cada 1.000 vistas. Si a los 10 videos no mejora, se prueba la familia de curiosidad 3D.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
