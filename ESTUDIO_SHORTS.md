@@ -906,6 +906,42 @@ Allí el dinero pesa todavía más, y lo que rompe es más barato de hacer que l
 4. Para el centavo: aclarar en pantalla que el día 20 todavía no llegas a $5.243 (0,01 × 2¹⁹) y el día 30 son $5.368.709: esa sorpresa es la pelea.
 5. Para **Majority Rules (inglés)**: el mismo diseño de pastilla y, aparte, la **tarjeta + fondo propio + voz** para historias de empresas famosas e hipotéticos de dinero (27.3).
 
+## 28. Vigesimoprimera ronda (25 nov, ~3:30 a. m.): ¿a quién le va bien SIEMPRE? (dueño: "sigue estudiando")
+Un video de 8 M puede ser suerte. Para no copiar a un afortunado, se miraron los últimos 40 Shorts de 10 canales del nicho (vistas con yt-dlp, 25 nov):
+
+| Canal (formato) | Mediana de sus últimos 40 | Más de 1 M | Más de 100 mil |
+|---|---|---|---|
+| edymoshoX3 (doblaje al español de cómics 2D en inglés) | **3,2 M** | 33 | 40 |
+| FunnyHoney (personajes animados que eligen camino: "¿dinero o relación?") | **312 mil** | 12 | 28 |
+| **Simpy (historias raras y de dinero con palitos 2D, en español)** | **208 mil** | 2 | 28 |
+| Fidaderu (encuesta de Minecraft + cara reaccionando) | 103 mil | 1 | 20 |
+| PureBusiness (historias de empresas, inglés) | 73 mil | 0 | 18 |
+| Behind the Fame (imagen fija con texto, inglés) | 38 mil | 0 | 3 |
+| Nibzos (la pastilla del dinero) | 38 mil | 1 | 5 |
+| HypoRaccoon (hipotéticos de dinero, inglés) | 20 mil | 0 | 0 |
+| Sebas2m ("¿qué sacrificas por ser millonario?") | 14 mil | 1 | 2 |
+| C. Villar (el centavo que se duplica) | 10 mil | 0 | 1 |
+| **Nosotros** | **~1 mil** | 0 | 0 |
+
+- **La pastilla sola es una lotería:** Nibzos y Sebas2m tienen medianas de 14–38 mil con un pegue de vez en cuando. Sirve para tirar muchos tiros baratos, no como único formato.
+- **Lo que rinde parejo es contar historias animadas simples y bien hechas** (Simpy) y **personajes animados que eligen** (FunnyHoney). edymosho dobla cómics ajenos: no se copia (contenido de otros).
+- **Simpy hace NUESTROS temas** ("Fingió su muerte y se arrepintió" 1,1 M, "Vendía piedras como mascotas" 117 mil, "El hombre que vendió la Torre Eiffel", "Enterraron diamantes para estafar millonarios", "Una gallina explica por qué los ricos son cada vez más ricos" 610 mil) con mediana de 208 mil. **El tema nunca fue el problema; la forma de contarlo, sí.**
+
+### 28.1 Cómo cuenta Simpy ("El comerciante que dejaba robar su oro… a propósito", 418 mil, 65 s; cuadros cada 2,5 s en `datos/simpy_comerciante_cada_2_5s.png`)
+1. **La primera frase es un misterio sin explicar:** "Cada vez que el ladrón robaba las monedas de oro que un comerciante dejaba en la ventana… al día siguiente aparecían todavía más." ¿Por qué alguien haría eso? Esa pregunta no se contesta hasta el **segundo 54**.
+2. **El medio sube la apuesta sin explicar:** una moneda, dos, tres; el ladrón se ríe ("nunca había visto un idiota tan grande"); carteles de "¡cuidado con los ladrones!"; el pueblo asustado; la ventana cerrada; una nota "gracias, hemos vendido todo".
+3. **El porqué llega al final, con giro y remate:** vendía cerraduras ("este mes instalé una en cada casa del pueblo… y el mes que viene abro otra tienda en el pueblo de al lado").
+4. **Voz rápida: 227 palabras por minuto.** Las nuestras: sueltos **164–166**, T2 Cap 2 180, **Cap 12 (el que más retuvo) 195**. Somos ~25–35 % más lentos.
+5. **Un plano nuevo cada ~2–2,5 s**, primeros planos de caras con expresión, fondos dibujados con luz cálida, subtítulo de una palabra en el centro. Personajes de palitos con cabeza grande: simples pero con mucha expresión.
+6. Sin título en pantalla, sin barra de datos, sin voto, sin "suscríbete". Diálogos cortos de los personajes ("¿Vendido todo?").
+
+**Nosotros hacemos lo contrario:** contamos en orden ("Seattle, 2006. Edith tenía…"), explicamos el porqué enseguida y el final es un voto en vez de un giro. Por eso la gente se va: la pregunta del principio se contesta en el segundo 10.
+
+### 28.2 Qué cambia (decidido)
+- **Historias (sueltos), formato "misterio al revés":** frase 1 = lo raro sin explicar; el medio sube la apuesta; el porqué y el giro en los últimos 5–10 s. Voz a **≥ 210 palabras por minuto** (tempo de Mako más alto y guion más corto por frase), plano nuevo cada 2–2,5 s, caras de cerca, dibujo 2D simple con mucha expresión.
+- Ejemplo con lo que ya tenemos: la casa de Edith contada así: "Le ofrecieron un millón de dólares por su casita… y no solo dijo que no: hizo que construyeran un centro comercial alrededor" → la obra, la pared, el obrero que la visita… → el giro final: le dejó la casa al jefe de la obra, que la vendió por menos de un tercio de lo que ella rechazó.
+- **Mezcla de formatos para tener muchos tiros:** pastillas (baratas, lotería) + historias de misterio al revés (parejas, como Simpy). Las dos con dibujo 2D simple. Medir cuál rinde mejor después de 5 de cada una.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
