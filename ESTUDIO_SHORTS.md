@@ -866,6 +866,33 @@ Fuente: **Studio → Investigación → Videos exitosos en mi nicho** (lo que Yo
 - Mismo diseño en inglés para Majority Rules (solo cambia el texto), porque la pastilla rompió en inglés.
 - Mañana se hacen las dos primeras "pastillas" y el dilema de Apple, se publican al momento y se miden a las 48 h: visto ≥ 150 % en las pastillas, ≥ 100 % en el dilema, y comentarios por cada 1.000 vistas (la pastilla: ~0,55 por cada 1.000; meta nuestra ≥ 5).
 
+## 27. Vigésima ronda (25 nov, ~2:30 a. m.): títulos, lo que mira nuestro público, el nicho en inglés y los comentarios (dueño: "sigue estudiando hasta acabar el límite")
+
+### 27.1 El análisis de títulos que hace YouTube (Studio → Investigación → "Analizar patrones en los títulos"; 50 videos, 148 M de vistas; texto en `datos/patrones_titulos_youtube_25nov.txt`)
+Tres patrones, los mismos que vimos a mano:
+1. **Pregunta de dilema o decisión directa** ("¿Qué mecánica de Minecraft elegirías…?", "¿Qué combo eliges?", "¿Qué sacrificarías por ser millonario?"): el que mira decide antes de empezar.
+2. **Giro inesperado** ("Se ganó la lotería, pero no le quieren pagar", "El vendedor cometió un error que jamás imaginó").
+3. **Cifras o secretos de ricos** ("MrBeast hizo que perdieran 5 millones", "Por qué los millonarios cobran $1").
+→ Los títulos de "¿Qué eliges?" son la pregunta con las cifras; los del dilema, la pregunta + el giro.
+
+### 27.2 Qué más mira nuestro público (pestaña "Qué miraron mis usuarios", 109 videos; `datos/investigacion_25nov_que_miraron.txt`)
+Aparte del humor y Minecraft, lo que se repite son **pruebas en las que el que mira juega**: "Adivina la película" (12 M, 13 M, 4,2 M), "Da los milisegundos exactos" (11 M), "¿Puede tu mente cambiar la dirección de las flechas?" (3,1 M, 53x), "Adivina el número de la otra persona" (7,5 M), "Completa la frase" (1,1 M, 21x), "¿Qué prefieres, frutas o verduras?". Y una curiosidad de algo famoso: "¿Cómo terminó una mujer siendo la voz del Pájaro Loco?" (Crónicas, 8,4 M, >100x).
+→ Variante nueva para la plantilla: **"Adivina la cifra"** (¿cuánto gana Apple por segundo? ¿cuánto costó…?), con 3 opciones y la respuesta a los 3 s.
+
+### 27.3 El nicho del canal en inglés (Majority Rules; 95 videos en `datos/investigacion_25nov_en.txt`; 9 mirados por dentro en `datos/nicho_en_25nov_cuadros.png`)
+Allí el dinero pesa todavía más, y lo que rompe es más barato de hacer que lo nuestro:
+- **Tarjeta tipo tuit + fondo de juego + voz leyendo:** "What If Humans Aged Backwards?" (7,2 M, >100x, canal de 37 mil), "Infinite Money Glitch?!" (4,3 M, >100x), "OnLy $10 Million?!" (1,6 M), "$250M, three nights with IT?!" (161 mil en un canal de 6 mil), "Microsoft Sued A Teenager Over His Own Name" (5,9 M, 45x: imágenes simples sobre el fondo).
+- **Una imagen fija con un bloque de texto, 8 s:** "Campbell's Was Dying. He Saved It with One Strange Idea." (1,2 M, 648 comentarios). La gente lo pausa o lo repite para leer: visto muy por encima del 100 %. Historia de marca famosa, cero animación.
+- **Historias de empresas famosas** contadas en una frase de arranque con una paradoja: Panasonic ("En 1918 las casas japonesas tenían un solo enchufe…", 3 M, 47x), Microsoft, Campbell's.
+- **Hipotéticos de dinero con trampa:** "$250M por quedarte 3 noches solo en casa… con algo adentro", la pastilla (8,3 M), "If they want too much, they lose everything" (8 M).
+- Los fondos de juego (Minecraft parkour) son **de otros**: para no caer en "contenido reutilizado" (impide monetizar), usar un fondo propio hecho por nosotros (un recorrido 3D de juguete en bucle, renderizado una vez y reutilizado).
+→ Para Majority Rules: **"Money hypothetical"** y **"Famous company story"** como tarjeta + fondo propio + voz Mako, 15–30 s; y probar la **imagen fija con texto de 8 s** (la más barata de todas).
+
+### 27.4 De qué hablan en los comentarios de los que más comentarios juntan
+- **La pastilla (4.600 comentarios):** los más votados son **chistes sobre la elección** ("—Son 250 dólares. —Espera un minuto", 6.500 me gusta) y **cuentas** ("con la verde ganas $360.000 por día"). Los comentarios salen de una elección que da para chistes y para hacer cuentas.
+- **Campbell's (648):** termina con "¿Cuál es tu sopa Campbell's favorita?" y los comentarios contestan eso ("crema de tomate con sándwich de queso") o critican la marca hoy. Una pregunta personal que cualquiera puede contestar.
+→ Cierre de nuestros videos: además de "A o B", una pregunta que dé para un chiste o una cuenta ("¿Y tú en cuántos días te gastarías el millón?").
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
