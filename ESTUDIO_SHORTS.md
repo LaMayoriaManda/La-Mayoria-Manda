@@ -857,7 +857,7 @@ Fuente: **Studio → Investigación → Videos exitosos en mi nicho** (lo que Yo
 ### 26.3 Ajuste a la plantilla de mañana: dos largos, una misma plantilla
 - **"Pastilla" (5–8 s, sin voz o con una sola frase):** tarjeta arriba "¿CUÁL ELIGES?" + las dos opciones dibujadas con su cifra + nuestro personaje abajo reaccionando ("El que eligió A:"). Música y un efecto, sin narrar. Elecciones de dinero con trampa, con las cuentas comprobadas:
   - Un centavo que se duplica cada día por 30 días **o** $1 millón hoy (el día 30 son $5.368.709).
-  - $1 por segundo para siempre **o** $500 millones hoy (se pasan a los 15,8 años).
+  - $50.000 al año durante 30 años **o** $1 millón hoy ($1,5 M contra $1 M; la pelea: invertido, el millón rinde más). (No usar "$1 por segundo o $500 millones": es la de Nibzos.)
   - $1.000 por día durante 10 años **o** $3 millones hoy ($3.652.500 contra $3 M: la pelea es si invertir los 3 M).
   - $10.000 al mes para siempre **o** $1 millón hoy (el millón se alcanza en 100 meses).
 - **"Dilema real" (15–20 s, con voz):** el de 25.3 (Apple, la casa de Edith): la pregunta escrita y dicha en el cuadro 0, 3 s para elegir y lo que pasó de verdad.
