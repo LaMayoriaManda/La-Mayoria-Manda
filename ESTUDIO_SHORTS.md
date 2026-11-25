@@ -839,6 +839,33 @@ Fuente: **Studio → Investigación → Videos exitosos en mi nicho** (lo que Yo
 - Historias de 30–60 s (Apple, la casa de Edith): se convierten a este formato; la serie T2 y los sueltos largos quedan en pausa hasta medir.
 - **Se mide a las 48 h:** se quedaron ≥ 70 %, visto ≥ 100 % (repeticiones) y comentarios por cada 1.000 vistas. Si a los 10 videos no mejora, se prueba la familia de curiosidad 3D.
 
+## 26. Decimonovena ronda (25 nov, ~2 a. m.): cómo están hechos por dentro los "elige" que rompen (dueño: "mañana haremos los caps, hoy continúa estudiando")
+14 Shorts de "elige / acertijo" de la lista de Investigación, bajados, transcritos y mirados al inicio, a la mitad y al final (`datos/elige_inicio_mitad_final_25nov.png`, datos en `datos/elige_25nov_meta.txt`).
+
+### 26.1 Los dos que más se multiplicaron duran 5 segundos
+- **"Which Money Pill Would You Choose"** (Nibzos, 22 mil subs): **8,4 M de vistas y 4.600 comentarios**, 5 s, sin voz. Arriba, una tarjeta tipo tuit: "Which One Would You Choose?". En el medio, dos pastillas en dos manos: roja "$1 por segundo" y azul "500 millones ya". Abajo, una cara reaccionando con un texto ("El que eligió la roja:"). La trampa: la opción "obvia" no es la que más paga ($1 por segundo pasa los 500 millones a los ~16 años). **Los comentarios son una pelea de cuentas.**
+- **"¿Qué mecánica de Minecraft elegirías para la vida real?"** (Fidaderu, 91 mil subs): **8,5 M**, 5 s, sin voz. Tarjeta tipo tuit con **una encuesta ya votada (88 %, 22 %, 10 %, 2 %)** y abajo una cara reaccionando a "Ese 88 %:" / "Ese 12 %:". Es exactamente "la mayoría manda", hecho en 5 segundos.
+- Con 5 s, el video se repite varias veces antes de que la persona deslice: visto 200–400 % y YouTube lo empuja.
+
+### 26.2 Lo que se repite en todos
+1. **La pregunta ya está en pantalla en el cuadro 0**, escrita (tarjeta tipo tuit o título grande arriba). La voz, si hay, la lee en el primer segundo ("Te ofrecen 20 mil dólares por cada semana que pases en coma inducido. ¿Cuánto tiempo aceptarías?", 21x).
+2. **Las opciones se ven, no se explican:** pastillas, caminos, botones, presupuestos ($20, $17, $3), una encuesta con barras.
+3. **Una cara reaccionando** en la mitad de abajo, que hace de "el que eligió eso".
+4. **La opción obvia es una trampa** o las dos duelen: eso hace comentar (la pastilla, el combo del cine "fuiste víctima de la mercadotecnia", dinero o relación).
+5. **Nada de contexto ni historia antes de la pregunta.** Si hay historia (Rico McPato, 31x), viene después de la pregunta.
+
+### 26.3 Ajuste a la plantilla de mañana: dos largos, una misma plantilla
+- **"Pastilla" (5–8 s, sin voz o con una sola frase):** tarjeta arriba "¿CUÁL ELIGES?" + las dos opciones dibujadas con su cifra + nuestro personaje abajo reaccionando ("El que eligió A:"). Música y un efecto, sin narrar. Elecciones de dinero con trampa, con las cuentas comprobadas:
+  - Un centavo que se duplica cada día por 30 días **o** $1 millón hoy (el día 30 son $5.368.709).
+  - $1 por segundo para siempre **o** $500 millones hoy (se pasan a los 15,8 años).
+  - $1.000 por día durante 10 años **o** $3 millones hoy ($3.652.500 contra $3 M: la pelea es si invertir los 3 M).
+  - $10.000 al mes para siempre **o** $1 millón hoy (el millón se alcanza en 100 meses).
+- **"Dilema real" (15–20 s, con voz):** el de 25.3 (Apple, la casa de Edith): la pregunta escrita y dicha en el cuadro 0, 3 s para elegir y lo que pasó de verdad.
+- **"La mayoría eligió" (5–8 s):** cuando un video junte comentarios, el siguiente muestra la encuesta con los **porcentajes reales de nuestros comentarios** (nunca inventados) + "Ese X %:" con la cara reaccionando + la pregunta nueva. Esto es la serie "La Mayoría Manda" en el formato que rompe.
+- Las caras de reacción son las de nuestros personajes (nada de memes con personas reales: derechos e imagen).
+- Mismo diseño en inglés para Majority Rules (solo cambia el texto), porque la pastilla rompió en inglés.
+- Mañana se hacen las dos primeras "pastillas" y el dilema de Apple, se publican al momento y se miden a las 48 h: visto ≥ 150 % en las pastillas, ≥ 100 % en el dilema, y comentarios por cada 1.000 vistas (la pastilla: ~0,55 por cada 1.000; meta nuestra ≥ 5).
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
