@@ -756,6 +756,26 @@ Guía de cómo trabajar con Claude Code gastando menos límite. Lo que nos sirve
 Es el mismo paquete del TikTok del 23 nov (Everything Claude Code: 71 agentes, 314 skills). No se instala, por lo mismo: es para programar y llenaría el contexto de skills que no usamos.
 **Lo que sí sirve para el canal es cómo pide comentarios:** "Comenta GUIA y te mando la guía en PDF". Es una palabra a cambio de algo, como "Comenta EQUIPO" (TikTok del 23 nov) y "Comenta UNA palabra" de @le_quedan_30_dias. Refuerza el voto de una palabra que ya usamos desde el T2 Cap 2 y el Dilema real. Idea para probar (sin pedirle nada a mano al dueño): que el voto prometa algo concreto ("los que comenten salen en el próximo capítulo").
 
+## 23. Decimosexta ronda (25 nov, ~12:40 a. m.): por qué cada video rinde menos (dueño: "cada video que haces le va peor que el anterior… va casi un mes y nada")
+
+### 23.1 El dato: "se quedaron" (no deslizaron en el 1.er segundo) según el estilo
+| Estilo | Videos | Se quedaron |
+|---|---|---|
+| Motor 2D de antes (peón rosado, tablero) | Cap 6, 7, 8, 9, 12 | 58 %, 62 %, 71 %, 68,5 %, **73,8 %** |
+| HyperFrames (mismo dibujo) | Cap 10, Ep 6 | 59,7 %, 60 % |
+| 3D de juguete | Emúes EN, melaza, robo | 38 %, 45 %, 56 % |
+| Mix (T2) | T2 Cap 1, **T2 Cap 2**, **Real Dilemma EN** | 51 %, **44,6 %**, **45,3 %** |
+
+T2 Cap 2 (Studio 25 nov, ~24 h): 538 vistas, 44,6 % se quedó, 0 subs, 5 me gusta, ~14 s vistos de 44 s. Real Dilemma EN: 96 vistas, 45,3 %, YouTube casi no lo mostró.
+
+### 23.2 Conclusión
+Cada vez que dejamos el estilo del motor 2D, el primer segundo empeoró, y con eso YouTube dio pruebas más chicas al video siguiente (1.200 → 1.040 → 538 → 96). El único comentario sobre el estilo ("prefería la animación antigua", T2 Cap 1) apunta a lo mismo. Las ideas del estudio 21 (decidir ahora, voto de una palabra) no se pudieron medir porque llegaron junto con un estilo nuevo: cambiar dos cosas a la vez no deja saber cuál falló.
+
+### 23.3 Propuesta (falta el OK del dueño)
+- Volver al dibujo del motor 2D (Cap 8–12) y **no cambiar el estilo por 2 semanas**. Lo que se prueba es una sola cosa por video (el primer segundo o el tema), nunca el estilo.
+- Un video por día, terminado entre las 5 y las 9 p. m.
+- Skills: se buscaron (25 nov) y no hay ninguna nueva que sirva; las de video ya instaladas no son el cuello de botella.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
