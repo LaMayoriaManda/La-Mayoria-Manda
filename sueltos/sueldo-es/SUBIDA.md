@@ -1,5 +1,5 @@
 # Video suelto 4 — "Dilema real" n.º 1: 27 años de sueldo por error (La Mayoría Manda)
-**Sin publicar todavía:** sale mañana (24 nov) en el canal en español, para no subir dos videos el mismo día en un canal (el Cap 2 salió el 24 nov a las ~12:40 a. m.).
+**Publicado:** https://youtube.com/shorts/7esb94RrOLE (25 nov, ~12:30 a. m.), con comentario fijado. Sin video relacionado (el campo no apareció en el formulario).
 
 Formato nuevo del estudio 21.4: historia real de dinero que se corta en el momento de decidir; el que mira contesta con UNA palabra; después, lo que pasó de verdad. Estilo mix. Guion de la mesa redonda (ver `GUION.md`, con los datos comprobados y sus fuentes).
 Voz: Mako (AI Studio), F0 157 Hz, 22,0 st; silencios a 0,25 s, pausa de 1,1 s para pensar tras "¿o renuncias?", tempo 1,08. 37,3 s.
