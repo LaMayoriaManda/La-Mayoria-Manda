@@ -9,7 +9,7 @@ import json, re, subprocess, sys
 sys.path.insert(0, 'motor'); from fa import align_words
 cap, lang = sys.argv[1], sys.argv[2]; toma = sys.argv[3] if len(sys.argv) > 3 else 'cuerpo'
 SAY = {'en': {'1919': 'nineteen nineteen', '2025': 'twenty twenty-five', '1932': 'nineteen thirty-two'},
-       'es': {'2006': 'dos mil seis', '2025': 'dos mil veinticinco', '2016': 'dos mil dieciséis'}}[lang]
+       'es': {'2006': 'dos mil seis', '2025': 'dos mil veinticinco', '2016': 'dos mil dieciséis', '2008': 'dos mil ocho', '1976': 'mil novecientos setenta y seis', '1994': 'mil novecientos noventa y cuatro', '2011': 'dos mil once'}}[lang]
 raw, wav = f'{cap}/voice/{toma}_raw.wav', f'{cap}/voice/{toma}.wav'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-ac', '1', '-ar', '44100', wav], check=True)
 shown = open(f'{cap}/voice/{toma}.txt', encoding='utf-8').read().split()

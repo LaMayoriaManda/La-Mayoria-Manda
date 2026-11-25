@@ -771,10 +771,45 @@ T2 Cap 2 (Studio 25 nov, ~24 h): 538 vistas, 44,6 % se quedó, 0 subs, 5 me gust
 ### 23.2 Conclusión
 Cada vez que dejamos el estilo del motor 2D, el primer segundo empeoró, y con eso YouTube dio pruebas más chicas al video siguiente (1.200 → 1.040 → 538 → 96). El único comentario sobre el estilo ("prefería la animación antigua", T2 Cap 1) apunta a lo mismo. Las ideas del estudio 21 (decidir ahora, voto de una palabra) no se pudieron medir porque llegaron junto con un estilo nuevo: cambiar dos cosas a la vez no deja saber cuál falló.
 
-### 23.3 Propuesta (falta el OK del dueño)
+### 23.3 Lo que de verdad separa a los que retienen: el primer cuadro (no el estilo)
+Hoja `datos/primer_cuadro_vs_retencion.png`: el cuadro a 0,1 s y a 1,5 s de 10 videos, ordenados por "se quedaron".
+- **Los que retienen (60–74 %: Cap 12, Cap 9, Cap 10, Ep 6):** UN mensaje gigante que se lee en medio segundo ("$999.999 · FALTA $1", "A TU PEOR ENEMIGO", "QUEDAN 22") + una cara con una emoción clara, fondo oscuro o liso, casi nada más.
+- **Los que pierden (38–51 %):** placa de título ("AUSTRALIA VS EMUS"), números chicos en una barra de arriba (salary: "$500,000 · $0", T2 Cap 2: "1943"), o una escena 3D cargada sin texto que diga de qué va (melaza, robo, T2 Cap 1). En el dilema, a los 0,1 s todavía dice "$0": la sorpresa llega tarde.
+- El dibujo 2D coincidió con los primeros cuadros buenos, pero la causa es el cuadro: sirve para cualquier estilo.
+
+### 23.4 Fórmula para los videos sueltos (decidida, el dueño no quiere que se le pregunte)
+- Los sueltos **no** usan el dibujo de la serie: siguen con su propio estilo (3D de juguete, el del robo del siglo, el suelto que más retuvo: 56 % y 92 % visto).
+- **Cuadro 0 obligatorio:** la paradoja en 2–4 palabras gigantes (≥ 150 px, fondo liso u oscuro detrás) + una cara con emoción de cerca. Nada de barras de datos, placas de título ni escenas sin texto.
+- Se comprueba antes de renderizar todo: snapshot a 0,1 s y 1,0 s; si el mensaje no se lee en el celular a esa altura, no sale.
+- Primer video con la fórmula: la casa de Edith Macefield ("RECHAZÓ $1.000.000"), `sueltos/casa-es/` (voz ya grabada).
+
+### 23.5 Propuesta anterior (reemplazada por 23.4 para los sueltos)
 - Volver al dibujo del motor 2D (Cap 8–12) y **no cambiar el estilo por 2 semanas**. Lo que se prueba es una sola cosa por video (el primer segundo o el tema), nunca el estilo.
 - Un video por día, terminado entre las 5 y las 9 p. m.
 - Skills: se buscaron (25 nov) y no hay ninguna nueva que sirva; las de video ya instaladas no son el cuello de botella.
+
+## 24. Decimoséptima ronda (25 nov, ~1 a. m.): un reel que va 30 veces mejor que nuestros sueltos (dueño: "hay cuentas que hacen cosas parecidas a los videos sueltos y van 30 veces mejor")
+Reel de Instagram de **Empty M** (@empty_msg), 22 nov 2026: "Adidas vs Puma: los hermanos Dassler se pelearon y partieron su pueblo en dos". **465.966 me gusta y 1.081 comentarios en 3 días.** 3 min (179,6 s). Cuadros en `datos/reel_adidas_puma_cuadros.png`.
+
+### 24.1 Lo que NO es la diferencia
+- **El estilo:** es 3D de bajo polígono con luz de atardecer, casi lo mismo que nuestro "3D de juguete". El estilo no nos frena.
+- La duración corta: dura 3 minutos y aun así engancha.
+
+### 24.2 Por qué le va tan bien
+1. **Tema que todos conocen:** dos marcas que el que mira tiene puestas. Nuestros sueltos fueron de cosas que nadie conocía (emúes, melaza, un sueldo en Chile, una señora de Seattle). Con una marca famosa la curiosidad ya viene de casa.
+2. **La primera frase es el conflicto entero y la consecuencia absurda:** "Dos hermanos se pelearon tan feo que partieron su pueblo en dos. De esa pelea nacieron Adidas y Puma… y ni muertos se juntaron." Marca + pelea humana + algo increíble, en 6 s.
+3. **Un dato nuevo cada 2–3 s, sin relleno:** la bicicleta para la luz, Jesse Owens, la frase en el refugio, el pueblo "de los cuellos doblados", las tres rayas compradas por 1.600 € y dos botellas de whisky, Pelé atándose los tenis. Cada dato abre el siguiente.
+4. **Guiños al público latino:** el Mundial de México 1970, Guadalajara, Pelé contra Perú; hashtags #latinosenusa #curiosidadesenespañol.
+5. **Cámara siempre en movimiento** y una etiqueta corta abajo por escena ("SIN LUZ", "HITLER", "A LA GUERRA"); subtítulo de 1–2 palabras resaltadas.
+6. **Sin voto ni "suscríbete":** el final es otro dato. Los comentarios salen solos porque la historia da para opinar.
+
+### 24.3 Qué cambia en nuestros sueltos (decidido)
+- **Tema:** historias de dinero de marcas o personas que todos conocen (Apple, Coca-Cola, Ferrari, Blockbuster, Nike…), no curiosidades desconocidas. Sin copiar la de Adidas y Puma.
+- **Primera frase** = marca famosa + cifra + paradoja, con el cuadro 0 de 23.4 (texto gigante + cara).
+- **Un dato cada 2–3 s** y un guiño latino cuando la historia lo tenga de verdad (nunca inventado).
+- Se mantiene el voto de una palabra al final, como pregunta para discutir ("¿Tú le crees? SÍ o NO"), porque da comentarios.
+- **Siguiente suelto: Ronald Wayne**, el tercer socio de Apple que vendió su 10 % por $800 (guion en `sueltos/apple-es/GUION.md`). La casa de Edith (`sueltos/casa-es/`, voz grabada) queda guardada para después: no es una marca conocida.
+- Pendiente aparte (pide permiso del dueño, porque es crear una cuenta): el reel viene de Instagram. Subir los sueltos también a Instagram Reels podría pesar tanto como el contenido.
 
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
