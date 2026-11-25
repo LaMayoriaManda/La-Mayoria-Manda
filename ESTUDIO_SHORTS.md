@@ -893,6 +893,19 @@ Allí el dinero pesa todavía más, y lo que rompe es más barato de hacer que l
 - **Campbell's (648):** termina con "¿Cuál es tu sopa Campbell's favorita?" y los comentarios contestan eso ("crema de tomate con sándwich de queso") o critican la marca hoy. Una pregunta personal que cualquiera puede contestar.
 → Cierre de nuestros videos: además de "A o B", una pregunta que dé para un chiste o una cuenta ("¿Y tú en cuántos días te gastarías el millón?").
 
+### 27.5 Lo que se está subiendo AHORA en el nicho (pestaña "Cargas recientes en mi nicho", 95 videos de los últimos días; `datos/investigacion_25nov_recientes.txt`; 4 mirados en `datos/recientes_25nov_cuadros.png`)
+- **"¿Cuál píldora escogerías?", en español y animado: 3,35 M y 1.000 comentarios en una semana** (16 s). Es un cómic 2D de palitos muy simple, con 3 frascos de pastillas (no enfermarse, volar, inmortalidad) y un remate con chiste. **La pastilla funciona en español y con dibujos simples**, no hace falta 3D.
+- "¿Qué prefieres, 1.000.000 € ahora o 1 céntimo que se dobla todos los días?" (Christian Villar): **ya hay otro subiendo la del centavo** → hacerla igual (es un clásico), pero con nuestra vuelta: la cifra exacta del día 30 y la trampa (al día 20 todavía no llegas ni a $5.300).
+- Historias cortas de dinero o marcas que arrancan fuerte en horas: "Pagó 5 dólares y valía un MILLÓN" (40 mil en 11 h), "Vendió su mansión por un dólar" (36 mil en 17 h), "Así se inventó la primera dona" (Brain Shot, **754 mil en 4 días**, 20 s, 3D tipo película generado con IA y la voz arrancando en plena acción: "Cortó el pastel por la mitad…"), "El concurso de Pepsi que puso a todo un país en su contra", "Rechazó 50 millones por salvar su isla".
+- "Adivina el monto" (118 mil) y "Solo tienes 10 $, ¿quién va contigo al Nether?" (81 mil en 1 día): elegir con un presupuesto.
+
+### 27.6 Lo que esto cambia para mañana (sumado a 26.3)
+1. La **pastilla** va con **dibujo 2D simple y gracioso** (palitos o nuestro peón), no 3D: es lo que rompió en español y se hace más rápido.
+2. Además de A/B, probar **3 opciones** (como los 3 frascos): da más pelea en los comentarios.
+3. **Remate con chiste** al final de la pastilla (la opción tonta que alguien elige igual), para que comenten el chiste.
+4. Para el centavo: aclarar en pantalla que el día 20 todavía no llegas a $5.243 (0,01 × 2¹⁹) y el día 30 son $5.368.709: esa sorpresa es la pelea.
+5. Para **Majority Rules (inglés)**: el mismo diseño de pastilla y, aparte, la **tarjeta + fondo propio + voz** para historias de empresas famosas e hipotéticos de dinero (27.3).
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
