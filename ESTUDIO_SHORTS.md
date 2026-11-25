@@ -942,6 +942,28 @@ Un video de 8 M puede ser suerte. Para no copiar a un afortunado, se miraron los
 - Ejemplo con lo que ya tenemos: la casa de Edith contada así: "Le ofrecieron un millón de dólares por su casita… y no solo dijo que no: hizo que construyeran un centro comercial alrededor" → la obra, la pared, el obrero que la visita… → el giro final: le dejó la casa al jefe de la obra, que la vendió por menos de un tercio de lo que ella rechazó.
 - **Mezcla de formatos para tener muchos tiros:** pastillas (baratas, lotería) + historias de misterio al revés (parejas, como Simpy). Las dos con dibujo 2D simple. Medir cuál rinde mejor después de 5 de cada una.
 
+### 28.3 Mismo canal, mismo dibujo: qué separa un 1,1 M de un 70 mil (corrige parte de 28.1)
+Se compararon 4 videos de Simpy (`datos/simpy_4_comparados_meta.txt`): dos que rompieron y dos que no, con el mismo dibujo y la misma voz.
+
+| Video | Vistas | Dura | Palabras/min | Qué es |
+|---|---|---|---|---|
+| "Fingió su muerte y se arrepintió" | **1,18 M** (48 mil me gusta) | 124 s | 166 | **Comedia inventada**: escucha su velorio desde el ataúd; el amigo le perdona una deuda de 200 €, el hermano pide el coche, la mujer contesta el celular ("cariño"), la madre le reclama que no pagaba, y el reloj de 3.000 € lo hace salir gritando. Remate: el amigo, el único que lo abraza, le pregunta por los 200 €. |
+| "Una gallina explica por qué los ricos se hacen más ricos" | **610 mil** | 85 s | 186 | **Una pregunta que todos se hacen** ("¿Por qué los ricos se hacen cada vez más ricos?") contestada con una **parábola** (todos pierden todo, a cada uno le dan una gallina: unos se la comen, otros comen huevos, otros juntan gallinas). |
+| "El hombre que vendió la Torre Eiffel" | 73 mil | 79 s | 183 | Historia real con nombre y fechas ("Se llama Victor Lustig…"), contada como dato. |
+| "Le dio un millón a un guardia y a un jugador de blackjack" | 69 mil | 72 s | 215 | Historia real con nombre y cifras (Richard Dennis y las "tortugas"), contada como lección. |
+
+**Corrección:** la velocidad no decide (el de 1,1 M va a 166 ppm y el de 69 mil a 215), y la duración tampoco (el de 124 s es el que más rompió). **Lo que decide es el tipo de historia:**
+- Rompen la **comedia con personajes que hablan y chistes que suben** (velorio, familia, deudas, cuernos: situaciones que cualquiera reconoce), con un remate que vuelve al principio, y las **preguntas universales sobre dinero** contadas con una **parábola**.
+- Rinden 4–15 veces menos las **historias reales con nombres, fechas y cifras**, incluso en este canal de 578 mil suscriptores. **Es justo lo que veníamos haciendo** (emúes, melaza, el robo, el sueldo de Chile, Apple, Edith): informativo, sin chistes ni personajes que hablen.
+- Nuestros mejores números de siempre (Cap 8 y Cap 12, 71–74 %) fueron también los que tenían personajes con chistes (el rival, el hermanito) y algo en juego.
+
+### 28.4 Lo que cambia (decidido; reemplaza la historia de Edith en la tarea de mañana)
+- Las historias dejan de ser "dato real": pasan a ser **comedias cortas de dinero con personajes que hablan** (herencias, deudas, el amigo que no paga, la lotería en la familia, el jefe, el vecino rico) o **parábolas que contestan una pregunta de dinero que todos se hacen** ("¿por qué el que más trabaja no es el que más gana?", "¿por qué los que ganan la lotería terminan pobres?").
+- Estructura: el conflicto en la frase 1, chistes que suben cada 5–8 s con diálogos cortos, y un remate que vuelve al principio.
+- Los datos reales quedan como chiste o detalle dentro de la historia, nunca como el centro.
+- **Humor apto para todo el canal**: sin las groserías de Simpy (que es de España y no le conviene a un canal que puede llegar a menores).
+- FunnyHoney (mediana de 312 mil) se apoya en personajes y memes de moda ajenos (Labubu, Huggy Wuggy, "6 7"): no se copia, pero sí la idea de **subirse a lo que está de moda con personajes propios**.
+
 ## 10. Notas por video (vidIQ, en el orden en que se estudiaron)
 1. **"Cómo escapar de TODA 'cárcel de vistas'"** (fEeZhVkvywI, 2 oct): cárceles de 0 / 1.000 / 10.000 / 30.000 y la salida de cada una. Resumen largo en RECETA.
 2. **Actualización del algoritmo de octubre 2026** (7vkhoCM67PU): favorece Shorts originales y recorta alcance a canales que resuben o recopilan. Los cambios en masa con plantilla y las voces que solo describen lo que se ve no cuentan como transformación; pide voz propia, historia y punto de vista.
